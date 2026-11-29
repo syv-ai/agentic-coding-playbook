@@ -45,7 +45,7 @@ Don't bolt on a test that merely passes. Write the test that would have caught t
 - **Expected values come from somewhere else.** Use literals or worked examples from the spec or by hand, not values computed the way the code computes them.
 - **Real code over mocks.** Mock only at system boundaries you don't control (network, time, randomness, third-party services).
 
-Details and examples: [tests.md](tests.md) for what makes a test good, [mocking.md](mocking.md) for when to mock and the mistakes mocks invite.
+Read [tests.md](tests.md) when a test passes too easily or you're unsure it can fail (tautologies, change detectors, the mutation check), and [mocking.md](mocking.md) before adding a mock.
 
 A test that is hard to write is a finding about the design: huge setup means the interface asks too much of callers, and mocks everywhere mean the code creates its own dependencies. Fix the interface before the test.
 
@@ -55,4 +55,4 @@ A test that is hard to write is a finding about the design: huge setup means the
 - The project's full test command passes and the output is clean. Report every failure by name, including ones you didn't cause.
 - Edge cases and error paths that matter to callers are covered, and nothing tests a case that cannot happen.
 
-Show the command and its output rather than asserting the tests pass. When a test exposes a bug whose cause isn't obvious, switch to **systematic-debugging**.
+Show the command and its output rather than asserting the tests pass. When a test exposes a bug whose cause isn't obvious, switch to **systematic-debugging** to find the root cause before fixing.

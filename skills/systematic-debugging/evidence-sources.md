@@ -18,7 +18,7 @@ On the mixed evidence for debuggers: in [debug-gym](https://arxiv.org/abs/2503.2
 ## Browser
 
 - **Chrome DevTools MCP** ([announcement](https://developer.chrome.com/blog/chrome-devtools-mcp)) gives the agent console messages, network requests, DOM and CSS inspection, and performance traces.
-- **Playwright** scripts reproduce UI bugs headlessly. Record a trace (`--trace on`) and read it from the terminal with `npx playwright trace` (open, actions, action, snapshot), available from Playwright 1.59.
+- **Playwright** scripts reproduce UI bugs headlessly. Record a trace (`--trace on`) and read it from the terminal with `npx playwright trace` (open, actions, action, snapshot) in recent Playwright versions; if `npx playwright trace --help` doesn't list them, open it with `npx playwright show-trace`.
 - A HAR export from the user's browser is a captured artifact: quote only the relevant entries, and redact cookies and auth headers.
 
 ## Time-travel debugging

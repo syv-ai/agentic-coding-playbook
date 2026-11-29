@@ -13,7 +13,7 @@ Use it when being wrong is expensive: multi-file changes where order matters, ar
 
 Skip it for routine fixes and small changes. If the plan fits in a few lines, write it in the conversation and move on.
 
-If the user needs to click something to decide, use **prototype** instead.
+If the user needs to click something to decide, use **prototype** (a throwaway runnable build) instead.
 
 ## Workflow
 

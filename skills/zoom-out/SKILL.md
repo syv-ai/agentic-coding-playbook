@@ -8,7 +8,7 @@ description: Maps an unfamiliar area of code one level of abstraction up — the
 Give a map of an area of code, one level up from the lines in front of you.
 
 1. **Scope the area.** Take it from the arguments or the conversation: a file, a feature, a symbol. If it's unclear or too broad to map usefully ("the backend"), ask.
-2. **Explore out of band.** Delegate the reading to an exploration subagent with a fresh context if your harness has one, so the file reads stay out of this conversation. Give it the scoped area and ask for the map below. Otherwise keep the exploration narrow: entry points, direct callers and callees, not the whole tree.
+2. **Explore out of band.** Delegate the reading to an exploration subagent with a fresh context if your harness has one, so the file reads stay out of this conversation. Give it the scoped area and ask for the map below. Either way, stop one hop out: the area's entry points and its direct callers and callees, not the whole tree.
 3. **Return a compact map:**
    - The modules involved, each with the one job it does.
    - Who calls in, and what the area calls out to.

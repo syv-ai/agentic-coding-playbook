@@ -56,7 +56,7 @@ As soon as you understand one part well enough to describe it, describe it back 
 
 Once you understand what they want, and before writing anything up, put the ways of building it in a message of their own. Come up with several real alternatives and drop the weak ones, including any that work against the why and any the existing work rules out. Sketch the two or three that remain, grounded in what the project actually does, with what each trades off. Recommend one and ask which way to go; if they've handed you the how, say you'll go with your pick. When there's only one sensible way, say so and why the others don't fit.
 
-If a question can only be settled by running something (does this state model hold up, which layout feels right), use the **prototype** skill and bring the result back here.
+If a question can only be settled by running something (does this state model hold up, which layout feels right), use the **prototype** skill (a throwaway build that answers one question) and bring the result back here.
 
 ## Size the work
 
@@ -85,7 +85,7 @@ Then hand over the spec with a short list of the calls you made.
 
 ## Next step
 
-Once the design is approved, continue with **writing-plans** in this session, or use **handoff** to start a fresh one. A small change with an approved short design can go straight to implementation.
+Once the design is approved, continue with **writing-plans** (which turns the design into an implementation plan) in this session, or use **handoff** (which writes the context down for a fresh session) to start a new one. A small change with an approved short design can go straight to implementation.
 
 ## Visual companion
 

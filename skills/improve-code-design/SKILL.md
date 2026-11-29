@@ -68,10 +68,10 @@ In Claude Code, the batch fan-out and the audit below can run as one dynamic wor
 
 ## 4. Judge
 
-Read FAMILIES.md, then apply three tests in order:
+Read FAMILIES.md, then apply three tests in order (use `git log` where a rule asks about history), and give each candidate a strength (Strong, Worth exploring or Speculative, defined in REPORT.md):
 
 1. **Reasons to change** — list the kinds of requirement that would force an edit. Two unrelated kinds means two jobs.
-2. **Two implementations** — before proposing a seam, does something actually vary? A conditional that hasn't gained a branch in two years is a conditional. Proposing a Strategy for it is the over-build you're meant to be naming.
+2. **Two implementations** — before proposing a seam, does something actually vary? Two implementations justify a seam; one does not. Proposing a Strategy for a conditional that hasn't gained a branch in years is the over-build you're meant to be naming.
 3. **Interface cost** — what must a caller understand, versus what the module does for them? A signature as complicated as its body is a wrapper with a name.
 
 ## 5. Gate
@@ -90,17 +90,17 @@ The eight rules, so you can draft against them. The auditor prompt owns their de
 
 ## 6. Report
 
-Two or more strong candidates → write the report. Fewer → say it in the conversation and stop. Never build the report to justify the review.
+Two or more candidates rated Strong after the gate → write the report. Fewer → say it in the conversation and stop. Never build the report to justify the review.
 
 The report is one self-contained page: published where the harness can (in Claude Code, the `Artifact` tool), where it stays private to the user until they share it; otherwise a local HTML file whose full absolute path you give the user. Delivery, contract, palette and card structure are in REPORT.md. Every candidate carries: a title in the codebase's own nouns · family · standard name · what it costs · the named remedy · what the remedy costs and how you'd know it was wrong. Coverage and the gate tally (drafted, kept, downgraded, dropped) go above the findings. No agent instructions in the report, and no refactoring yet.
 
 ## 7. Grill
 
-Ask which candidate to work through, then walk the tree: what varies and what doesn't, which callers are affected, what the tests look like afterwards, what the remedy costs. The **grill-me** skill is a good companion.
+Ask which candidate to work through, then walk the tree: what varies and what doesn't, which callers are affected, what the tests look like afterwards, what the remedy costs. The **grill-me** skill, a relentless interview through the decision tree, is a good companion.
 
-Duplication is cheaper than the wrong abstraction. When it's unclear whether two things are one thing, leaving them apart is the reversible choice — say so even if you proposed merging them.
+When it's unclear whether two things are one thing, leaving them apart is the reversible choice (LANGUAGE.md, on DRY and YAGNI); say so even if you proposed merging them.
 
-The instruction for a coding agent comes out of this conversation, not the report. Write it once decisions are settled: what to change, what to leave, what must not break.
+The instruction for a coding agent comes out of this conversation, not the report. The step is done when the user has settled what to change; then write it: what to change, what to leave, what must not break.
 
 ---
 

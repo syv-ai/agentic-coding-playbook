@@ -17,13 +17,13 @@ description: Executes a written implementation plan task by task, verifying each
 For each task:
 
 1. Mark it in progress and re-read the task's text, even if you remember it: your memory is a summary, the task has the exact names and values.
-2. Follow the steps. Where a step says to use a skill (for example **tdd**), use it.
+2. Follow the steps. Where a step says to use a skill (for example **tdd**, the test-first loop), use it.
 3. Run the verification the task specifies and read the output. Redirect long test output to a file and read its tail, so it doesn't fill your context.
 4. Mark it complete only when all of this is true, with evidence from this session: every test the task names exists, ran, and you read its output; the final run passed; each expected result in the task was compared against the real output; any deviation is recorded. Tick the progress record in the same step as the work (the same command as the commit, say), not in a batch later.
 
 **Small plan errors** (a misnamed function, a wrong path, a step that contradicts the spec in a minor way): choose the smallest change that satisfies the spec, record it in the progress record as `deviation: <what> — <why> — <cost if wrong>`, and continue.
 
-Use **systematic-debugging** when a verification failure isn't obvious.
+Use **systematic-debugging**, the root-cause process, when a verification failure isn't obvious.
 
 **Stop and ask** instead of guessing when you hit a real blocker (a missing dependency, an instruction you don't understand, a plan gap that prevents progress, a choice only the user can make) or when verification keeps failing. Return to section 1 if the user updates the plan or the approach needs rethinking.
 

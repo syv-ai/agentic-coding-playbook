@@ -15,7 +15,7 @@ A weak finding costs more than a missing one, and so does a remedy that over-bui
 
 - Reporting nothing is a valid result. Say so in one line and stop.
 - Every finding completes: *this test works; here is what it costs, here is the remedy, and here is how you would know I was wrong.*
-- **Generalise only on evidence of variation.** Two near-identical siblings make a seam worth naming; three make it a finding. One case alone is fine unless a test freezes its only value in a way that blocks a sibling already in sight. No evidence, no generalisation.
+- **Generalise only on evidence of variation.** The thresholds are in FAMILIES.md: three siblings make a finding, two are worth exploring, one is fine. Don't propose a plugin system for two cases.
 - Duplication is cheaper than the wrong abstraction. When it's unclear whether two things are one thing, leaving them apart is the reversible choice.
 
 `$SKILL_DIR` means the directory containing this SKILL.md (`${CLAUDE_SKILL_DIR}` in Claude Code).
@@ -45,7 +45,7 @@ Stdlib only, Python and TypeScript/JavaScript. `tells.py` finds internal mocks, 
 
 ## 3. Read and judge
 
-Read FAMILIES.md before judging. For each test in scope, read it next to the production code it calls and ask what the test claims the code *is*. Then place each candidate in one family:
+Read FAMILIES.md before judging, in particular each family's "Not an instance" list: boundary mocks, calls that are the contract, similar-looking tests of different rules and code reached by reflection or config are not findings. For each test in scope, read it next to the production code it calls and ask what the test claims the code *is*. Then place each candidate in one family:
 
 1. **Pinning design** — the test freezes how the code is built, not what it does.
 2. **Duplicated behaviour** — tests that are one test with the target renamed.
@@ -77,22 +77,14 @@ Give the auditor read-only tools where the harness lets you. Each candidate goes
 Read REPORT.md before writing. Each kept finding gets an ID (T1, T2…) that both outputs share.
 
 - **No findings:** say so in the conversation, with the coverage. Write nothing.
-- **One or more:** write the Markdown handoff where the project's instructions file (AGENTS.md or CLAUDE.md) says plans or reviews go, otherwise in the OS temp directory, and give the full absolute path. Test fixes and removals are written as tasks **executing-plans** can run; design fixes as leads **improve-code-design** can take as its scope.
+- **One or more:** write the Markdown findings file where the project's instructions file (AGENTS.md or CLAUDE.md) says plans or reviews go, otherwise in the OS temp directory, and give the full absolute path. Test fixes and removals are written as tasks **executing-plans** can run; design fixes as leads **improve-code-design** can take as its scope.
 - **Two or more Strong:** also the HTML page, published where the harness can (Claude Code's `Artifact` tool), otherwise a local file.
 
 Make no edits to tests or production code during the review.
 
 ## 6. Walk through it
 
-Ask which findings to act on, and walk each one: what varies and what doesn't, which callers move, what the tests look like afterwards, what must not break. The **grill-me** skill is a good companion. Then hand off: test fixes and removals to **executing-plans** with the handoff file, design leads to **improve-code-design** on the listed paths, or fix a small one in place with the **tdd** loop.
-
-## Gotchas
-
-- A mock of a real boundary (network, clock, randomness, filesystem, third-party API) is correct. Only internal collaborators count as pinning design.
-- An interaction assertion is right when the call is the contract: an emitted event, an outbound request, a message sent.
-- Similar shape is not the same behaviour. Read both bodies before calling tests duplicates; parametrised-looking tests for different rules stay apart.
-- "Only tests reference it" misses reflection, string registration, config files, other packages and public API. Check before calling it dead.
-- Don't propose a plugin system for two cases. The remedy for two siblings is usually Parameterize Function, not Strategy.
+Ask which findings to act on, and walk each one: what varies and what doesn't, which callers move, what the tests look like afterwards, what must not break. The **grill-me** skill, a relentless interview through the decision tree, is a good companion. Then hand off: test fixes and removals to **executing-plans** with the findings file, design leads to **improve-code-design** on the listed paths, or fix a small one in place with the **tdd** skill's red-green loop.
 
 ---
 

@@ -9,21 +9,7 @@ Surface architectural friction and propose **deepening opportunities**: refactor
 
 ## Glossary
 
-Use these terms exactly — consistent language is the point, so don't drift into "component", "service", "API" or "boundary". Full definitions and principles in [LANGUAGE.md](LANGUAGE.md).
-
-- **Module** — anything with an interface and an implementation (function, class, package, slice).
-- **Interface** — everything a caller must know: types, invariants, error modes, ordering, config.
-- **Implementation** — the code inside.
-- **Depth** — leverage at the interface. **Deep** = a lot of behaviour behind a small interface; **shallow** = interface nearly as complex as the implementation.
-- **Seam** — where an interface lives; a place behaviour can be altered without editing in place.
-- **Adapter** — a concrete thing satisfying an interface at a seam.
-- **Leverage** — what callers get from depth. **Locality** — what maintainers get: change, bugs and knowledge concentrated in one place.
-
-Three checks carry most of the weight:
-
-- **Deletion test** — imagine deleting the module. If complexity vanishes, it was a pass-through; if it reappears across N callers, it was earning its keep.
-- **The interface is the test surface.**
-- **One adapter = hypothetical seam. Two adapters = real seam.**
+Read [LANGUAGE.md](LANGUAGE.md) first and use its terms exactly: **module**, **interface**, **implementation**, **depth** (deep, shallow), **seam**, **adapter**, **leverage**, **locality**. Don't drift into "component", "service", "API" or "boundary". Its **deletion test** carries most of the weight: imagine deleting the module, and see whether complexity vanishes (a pass-through) or reappears across its callers (it was earning its keep).
 
 If the project keeps a domain glossary (e.g. GLOSSARY.md or CONTEXT.md) or architecture decision records (ADRs), let them inform the work: domain language names good seams, and ADRs record decisions not to re-litigate. Neither is required.
 
@@ -31,7 +17,7 @@ If the project keeps a domain glossary (e.g. GLOSSARY.md or CONTEXT.md) or archi
 
 Read the glossary and any ADRs in the area first.
 
-**Scope before you scan.** Deepening pays off where code keeps changing, so weight the areas that change most. If the user named an area or direction, take it. Otherwise walk back a good stretch of history (for example `git log --since=6.months --name-only --format=`, counted per file or directory) to find the hot spots, and start there. If changes are scattered with no clear hot spot, widen the scan.
+**Scope before you scan.** Deepening pays off where code keeps changing, so weight the areas that change most. If the user named an area or direction, take it. Otherwise walk back a good stretch of history (for example `git log --since=6.months --name-only --format=`, counted per file or directory) to find the hot spots, and start there. If changes are scattered with no clear hot spot, widen the scan, and stop once you have the few candidates worth a card: a long list of weak ones buries the strong.
 
 Then walk the code — delegate to an exploration subagent with a fresh context window if your harness has one; otherwise keep the exploration narrow. Explore organically and note where you feel friction:
 
@@ -66,7 +52,7 @@ Don't propose interfaces yet. Once the page is delivered, ask which candidate th
 
 ## 3. Grill
 
-When the user picks a candidate, walk the design tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, which tests survive. The **grill-me** skill is a good companion.
+When the user picks a candidate, walk the design tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, which tests survive. The **grill-me** skill, a relentless interview through the decision tree, is a good companion. This step is done when the user accepts a design for the candidate, rejects the candidate, or asks for it to be implemented.
 
 Record decisions as they settle:
 

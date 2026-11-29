@@ -18,7 +18,7 @@ If the user passed arguments, use them to pick the job and the source material. 
 
 Don't assume GitHub, PRDs or a `docs/` folder. Establish the conventions in this order and stop as soon as they are clear:
 
-1. **The project's instructions file** (AGENTS.md or CLAUDE.md). A section on work tracking settles it. If **setup-syv-skills** has been run, it is there.
+1. **The project's instructions file** (AGENTS.md or CLAUDE.md). A section on work tracking settles it. The **setup-syv-skills** skill records one there, if it has been run.
 2. **Best-effort inference** from the repo and tracker:
    - Issue references in commits and branch names: `#123` (GitHub), `AB#123` (Azure DevOps), `PROJ-123` (Jira or Linear).
    - Tracker config: `.github/ISSUE_TEMPLATE/`, `azure-pipelines.yml`, links in the README or CONTRIBUTING.md.

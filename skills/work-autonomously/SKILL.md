@@ -51,7 +51,7 @@ If accidental complexity is in the way (duplicated logic you would have to chang
 
 ## 5. Execute and verify
 
-Follow the **executing-plans** skill for the task loop, verification, and the final review against the plan. Use **tdd** where a task has a testable seam and **systematic-debugging** when a failure isn't obvious. Three differences apply in autonomous mode:
+Follow the **executing-plans** skill for the task loop, verification, and the final review against the plan. Use **tdd** (test first) where a task has a testable seam and **systematic-debugging** (find the root cause) when a failure isn't obvious. Three differences apply in autonomous mode:
 
 - **Blockers and ambiguities don't stop you.** Choose the most reasonable option, log it, and carry on. Mark anything you're unsure of as *provisional* in the log so the user reviews it first.
 - **Record plan deviations and "Declined to judge" outcomes** in `design-decisions.md` (format in [DECISIONS.md](DECISIONS.md)), not in a separate progress record.

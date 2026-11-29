@@ -102,8 +102,8 @@ These are gaps, not plans: "TBD", "add error handling", "handle edge cases", "wr
 
 ## Review
 
-Before showing the plan to the user, check it against the spec with the checklist in [plan-document-reviewer-prompt.md](plan-document-reviewer-prompt.md) and fix what you find. For a larger plan, hand that prompt to a reviewer subagent with a fresh context instead.
+Before showing the plan to the user, check it against the spec with the checklist in [plan-document-reviewer-prompt.md](plan-document-reviewer-prompt.md) and fix what you find. When another session or agent will execute the plan, or it spans several subsystems, hand that prompt to a reviewer subagent with a fresh context instead, and repeat until it approves.
 
 ## Next step
 
-Once the plan is saved, give its location and ask the user to read the plan itself before execution starts. Agreeing on the idea or the scope is not approving a plan they haven't read. Then continue with **executing-plans** in this session, or use **handoff** to run it in a fresh one. For a plan with real either/or decisions left open, **visual-plan** can render it for review first.
+Once the plan is saved, give its location and ask the user to read the plan itself before execution starts. Agreeing on the idea or the scope is not approving a plan they haven't read. If they want changes, revise and ask again. Then continue with **executing-plans** (which works through the plan task by task) in this session, or use **handoff** (which writes the context down for a fresh session) to run it in a new one. For a plan with real either/or decisions left open, **visual-plan** can render it for review first.

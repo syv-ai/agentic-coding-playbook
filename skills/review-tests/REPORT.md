@@ -1,8 +1,8 @@
 # Report
 
-Two outputs share one set of finding IDs (T1, T2…): a Markdown handoff that agents act on, and, at two or more Strong findings, an HTML page for the person. Write nothing when there are no findings, and don't build either to justify the review.
+Two outputs share one set of finding IDs (T1, T2…): a Markdown findings file that agents act on, and, at two or more Strong findings, an HTML page for the person. Write nothing when there are no findings, and don't build either to justify the review.
 
-## Markdown handoff
+## Markdown findings file
 
 Written whenever at least one finding survives the gate. Location: where the project's instructions file says plans or reviews go; otherwise the OS temp directory as `review-tests-<repo>-<YYYY-MM-DD>.md`. Give the user the resolved absolute path (not `$TMPDIR/…`, `~` or a relative path). Don't commit it unless asked.
 
@@ -65,7 +65,7 @@ Order findings within each section by strength, then by cost. Leave out a sectio
 
 ## HTML page
 
-Only at two or more Strong findings, named like the handoff (`review-tests-<repo>-<YYYY-MM-DD>.html`) when written locally. One self-contained page with the same findings and IDs, for reading rather than acting. Publish it where the harness can (in Claude Code, the `Artifact` tool; load its design guidance first), which keeps it private until the user shares it; publishing uploads the quoted code, so say so once. Otherwise write a self-contained HTML file to the OS temp directory, open it (`open` / `xdg-open` / `start ""`) and give the full absolute path. A published page is content only (the publisher adds the document skeleton); a local file is a complete HTML document.
+Only at two or more Strong findings, named like the findings file (`review-tests-<repo>-<YYYY-MM-DD>.html`) when written locally. One self-contained page with the same findings and IDs, for reading rather than acting. Publish it where the harness can (in Claude Code, the `Artifact` tool; load its design guidance first), which keeps it private until the user shares it; publishing uploads the quoted code, so say so once. Otherwise write a self-contained HTML file to the OS temp directory, open it (`open` / `xdg-open` / `start ""`) and give the full absolute path. A published page is content only (the publisher adds the document skeleton); a local file is a complete HTML document.
 
 Contract:
 
@@ -80,9 +80,9 @@ Structure:
 header            repo · date · scope (diff or suite)
 section#coverage  files read, not examined, scripts run, the gate tally
 section#findings  one card per finding
-section#next      the order to tackle them in, and which handoff each goes to
+section#next      the order to tackle them in, and which skill each goes to
 ```
 
 Each card: the ID and a title in the codebase's nouns; the family and remedy kind as small monospace labels; strength shown by a left stripe (solid for Strong, faded for Worth exploring); the evidence, with the test excerpt and the production excerpt side by side when they make the point together; the cost; the named remedy and what it costs; *wrong if*. Use one accent colour for strength and one warning tone for the cost, and nothing else colour-coded.
 
-No agent instructions on the page. The handoff file carries those.
+No agent instructions on the page. The findings file carries those.

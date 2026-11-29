@@ -70,7 +70,7 @@ Tag every line you add (for example `[DEBUG-a4f2]`) so cleanup is one search. To
 
 ## 6. Fix with a regression test
 
-Turn the minimised repro into a test at a seam that reproduces the real triggering pattern; use the **tdd** skill. A test too shallow to trigger the bug gives false confidence, and if no such seam exists, record that as a finding. Watch the test fail first. If you forced the red by changing code or a fixture, diff against a pristine copy to prove the change landed. Then apply one fix at the root cause, with no bundled refactoring.
+Turn the minimised repro into a test at a seam that reproduces the real triggering pattern; use the **tdd** skill's red-green loop. A test too shallow to trigger the bug gives false confidence, and if no such seam exists, record that as a finding. Watch the test fail first. If you forced the red by changing code or a fixture, diff against a pristine copy to prove the change landed. Then apply one fix at the root cause, with no bundled refactoring.
 
 Leave existing tests alone: don't weaken, skip, delete or edit a test to make it pass, and don't special-case test inputs in the code. If a test looks wrong, stop and ask the user. Flagging it for a human is always an acceptable way out; a test changed to go green is not.
 
@@ -85,7 +85,7 @@ Show the evidence rather than claiming the fix:
 - Compare old and new behaviour on a few nearby inputs. Passing tests don't prove a fix is correct.
 - If the user did the repro, they confirm the fix.
 
-Then remove the instrumentation (search for the tag; for a repro the user ran, only after they confirm the fix), delete throwaway harnesses, record the confirmed cause where the project records such things (commit, PR, work item), and delete the debug log. Ask what would have prevented the bug; if the answer is structural (no good seam, hidden coupling), suggest the **improve-codebase-architecture** skill.
+Then remove the instrumentation (search for the tag; for a repro the user ran, only after they confirm the fix), delete throwaway harnesses, record the confirmed cause where the project records such things (commit, PR, work item), and delete the debug log. Ask what would have prevented the bug; if the answer is structural (no good seam, hidden coupling), suggest the **improve-codebase-architecture** skill, which looks for shallow modules to deepen.
 
 ## When there's no root cause
 

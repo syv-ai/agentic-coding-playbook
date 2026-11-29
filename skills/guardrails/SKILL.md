@@ -13,7 +13,7 @@ If the user passed arguments, treat them as the task about to be worked on and f
 
 ## 1. Establish the harnesses and scope
 
-Find out which agents run in this repo: the project's instructions file (AGENTS.md or CLAUDE.md) may say, and config folders such as `.claude/`, `.dash`, `.codex/`, `.cursor/`, `.vscode/`, `.github/copilot/`, `.gemini/` and `.pi/` hint at it. Include the harness you are running in. Ask only if it is still unclear.
+Find out which agents run in this repo: the project's instructions file (AGENTS.md or CLAUDE.md) may say, and config folders such as `.claude/`, `.codex/`, `.cursor/`, `.vscode/`, `.github/copilot/`, `.gemini/` and `.pi/` hint at it. Include the harness you are running in. Ask only if it is still unclear.
 
 ## 2. Inventory the existing guardrails
 

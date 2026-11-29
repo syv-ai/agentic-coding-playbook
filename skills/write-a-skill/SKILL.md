@@ -81,14 +81,14 @@ These apply when adding to the Syv.ai skills collection; in another project, tre
 - **Scale to the task.** If a change fits in one sentence, the skill lets the agent skip the ceremony, and says so.
 - **Calm, direct tone.** Imperative instructions with the reason in a clause. No capitalised MUST/NEVER or lists of forbidden excuses; current models over-apply shouted rules.
 - **No recap, benefits or social-proof sections.** They cost context and change nothing. A rationale inside a discipline skill is different: it can be what holds the rule under pressure, so test before cutting it.
-- **Self-contained.** Depend only on other skills in this collection, named in bold (use the **tdd** skill), never with `@path` syntax, which force-loads the file.
+- **Self-contained.** Depend only on other skills in this collection, named in bold with a few words on what the other skill does ("use the **tdd** skill's red-green loop"), never with `@path` syntax, which force-loads the file. State each rule once, in the file where it is acted on, and point to it from elsewhere; a subagent prompt keeps its own copy, since the subagent sees nothing else.
 - **English bodies**, consistent terms, nothing time-sensitive, one good example rather than several weak ones.
 
 ## Review checklist
 
 - [ ] A baseline run showed the agent needs this skill
 - [ ] `name` matches the folder and the spec rules; spec frontmatter unless a harness field is needed
-- [ ] Passes `claude plugin validate` on the plugin root or the skills folder, where Claude Code is available
+- [ ] Passes `claude plugin validate <plugin root>`, where Claude Code is available
 - [ ] Description: key use case first, "Use when …", no workflow summary, says where it stops
 - [ ] Trigger evals pass on held-out requests, including near-misses
 - [ ] Manual-only skills: `disable-model-invocation: true`, `agents/openai.yaml` for Codex, and a description that's safe for Gemini CLI to see
