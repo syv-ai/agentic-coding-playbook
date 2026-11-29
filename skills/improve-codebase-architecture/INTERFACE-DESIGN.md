@@ -18,7 +18,7 @@ Show this to the user, then immediately proceed to Step 2. The user reads and th
 
 ### 2. Start subagents
 
-Start 3 or more subagents in parallel if your harness has them; otherwise draft each design yourself, one constraint at a time, before comparing. Each produces a **radically different** interface for the deepened module.
+Start 3 or more subagents in parallel, each with a fresh context window, if your harness has them; otherwise draft each design yourself, one constraint at a time, before comparing. Each produces a **radically different** interface for the deepened module.
 
 Prompt each subagent with a separate technical brief (file paths, coupling details, dependency category from [DEEPENING.md](DEEPENING.md), what sits behind the seam). The brief is independent of the user-facing problem-space explanation in Step 1. Give each agent a different design constraint:
 
@@ -27,7 +27,7 @@ Prompt each subagent with a separate technical brief (file paths, coupling detai
 - Agent 3: "Optimise for the most common caller — make the default case trivial."
 - Agent 4 (if applicable): "Design around ports & adapters for cross-seam dependencies."
 
-Include the [LANGUAGE.md](LANGUAGE.md) vocabulary in the brief — and, if the project keeps a domain glossary / CONTEXT.md, its vocabulary too — so each subagent names things consistently with the architecture language and the project's domain language.
+Include the [LANGUAGE.md](LANGUAGE.md) vocabulary in the brief — and, if the project keeps a domain glossary, its vocabulary too — so each subagent names things consistently with the architecture language and the project's domain language.
 
 Each subagent outputs:
 

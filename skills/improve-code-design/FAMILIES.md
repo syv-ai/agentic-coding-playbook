@@ -39,7 +39,7 @@ Remaining ties break in this order: Over-build · Rigidity · Make-it-work · Ch
 
 **Names:** Long Method, Large Class, Long Parameter List.
 
-**Test:** reasons to change. List the kinds of requirement that would force an edit. Two unrelated kinds means two jobs. The cost is blast radius — a tax rule change breaking PDF rendering.
+**Test:** reasons to change (Judge test 1 in SKILL.md). The cost is blast radius — a tax rule change breaking PDF rendering.
 
 **False positive:** two requirement kinds that always change together are one reason. Also: length alone. A long function doing one thing is a long function.
 
@@ -55,7 +55,7 @@ Remaining ties break in this order: Over-build · Rigidity · Make-it-work · Ch
 
 **Test:** to add the next case, do you edit working code or add new code?
 
-**False positive:** the seam nobody needs. Check that something varies *before* proposing one — two implementations justify a seam, one does not. A two-branch conditional stable for two years is not a violation.
+**False positive:** the seam nobody needs (Judge test 2). A two-branch conditional stable for two years is not a violation.
 
 Singleton belongs here and is a finding, never a remedy. Agents reach for it constantly — config, connections, caches. It is global mutable state with a respectable name: no seam, no substitution, no test that avoids the real thing. The question is never whether it was implemented correctly but what it cost in testability. Construct once at startup and pass it in.
 
@@ -69,7 +69,7 @@ Singleton belongs here and is a finding, never a remedy. Agents reach for it con
 
 **Names:** Speculative Generality, Dead Code, shallow module.
 
-**Test:** count implementations and callers. One of each is the finding. For a wrapper: what must a caller understand to use this, versus what it does for them? If the signature is as complicated as the body, the module is a namespace with a name.
+**Test:** count implementations and callers. One of each is the finding. For a wrapper, apply the interface-cost test (Judge test 3).
 
 Agents produce factory layers constantly because "factory" reads as good practice. Be readier to delete one than to add one.
 
@@ -87,7 +87,7 @@ Agents produce factory layers constantly because "factory" reads as good practic
 
 **Test:** where was the bad value produced, and where was it patched? Distance between the two is the finding. Silent defaults each remove a signal; the construct is not the problem, the location is.
 
-Fail loud and specifically. Broad catches swallow the failures nobody predicted along with the one that was expected. Catch only what the code can act on.
+Broad catches swallow the failures nobody predicted along with the one that was expected. Catch only what the code can act on.
 
 **False positive:** a deliberate boundary default with a comment saying why — a cache miss returning empty, a feature flag defaulting off. Check whether the value is *produced* here or *arriving* here.
 

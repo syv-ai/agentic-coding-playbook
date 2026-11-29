@@ -55,5 +55,3 @@ After a cycle passes, look for:
 - **Feature envy:** move logic to where the data lives.
 - **Primitive obsession:** introduce a small value type.
 - **Existing code** the new code shows to be awkward.
-
-Refactor in small steps, running the tests after each. Add no behaviour while refactoring.

@@ -11,9 +11,9 @@ You own this task end to end: planning, the design decisions that come up during
 
 ## 1. Kick-off: the only planned conversation
 
-1. **Find the input.** Use the plan, spec or PRD the user passed. If there is none, ask for it. If what you get is a rough idea rather than a spec, suggest the **brainstorming** or **writing-plans** skill first, because autonomy on an undefined goal produces confident work on the wrong thing.
+1. **Find the input.** Use the plan, spec or PRD the user passed. If there is none, ask for it. If what you get is a rough idea rather than a spec, suggest **brainstorming** or **writing-plans** first: autonomy on an undefined goal produces confident work on the wrong thing.
 2. **Understand the ground.** Delegate exploration of the affected code to subagents (see §3) and get back a compact map: the modules involved, the existing patterns for this kind of change, the tests, and the verification commands. The **zoom-out** skill describes the shape of that map.
-3. **Ask once, in one batch, before turning on any autonomous mode.** Once Copilot CLI's autopilot is running, it answers the agent's questions with its own best guess, and Codex offers its question tool only in Plan mode by default. Ask with your harness's question tool (`AskUserQuestion` in Claude Code, `ask_user` in Copilot CLI and Gemini CLI, `askQuestions` in VS Code, `request_user_input` in Codex Plan mode); if it has none, ask in plain text. Most take three or four questions per call, so split larger batches. Ask only about things the code, a rational assumption or established best practice can't settle: product intent, scope edges, trade-offs only the user can weigh, and actions that would need their permission (see §5). If nothing qualifies, say so and start. Don't ask about anything you could work out yourself.
+3. **Ask once, in one batch, before turning on any autonomous mode.** Once Copilot CLI's autopilot is running, it answers the agent's questions with its own best guess, and Codex offers its question tool only in Plan mode by default. Use your harness's question tool, or plain text. Ask only what the code, a reasonable assumption or established practice can't settle: product intent, scope edges, trade-offs only the user can weigh, and actions that need their permission (see §5). If nothing qualifies, say so and start.
 4. **Make sure routine work won't stall on permission prompts.** Confirm with the user that the harness can run the routine commands this task needs without asking: auto mode in Claude Code (`--permission-mode auto`, which still blocks risky actions), `approvals_reviewer = "auto_review"` with the `on-request` approval policy in Codex, the Auto-review run mode in Cursor, `/allow-all` or autopilot in Copilot CLI. The stop-for list in §5 still applies whatever the harness allows.
 5. **Set the goal** if the harness has a goal command (`/goal` in Claude Code and Codex; in Copilot CLI `/goal` starts autopilot with an objective): use the plan's end-to-end verification as the goal.
 6. **Keep the machine awake**, or run in the cloud. See §6.
@@ -25,7 +25,7 @@ From here on, work without check-ins.
 When a design question comes up, decide it yourself and keep going. Resolve it in this order:
 
 1. **Conform to the codebase.** Do it the way the code already does it. Reuse the existing helpers, patterns, libraries and naming, and don't build a second way of doing something the code already does.
-2. **Code design doubts:** use the reference files of the **improve-code-design** skill: FAMILIES.md for the named anti-patterns and their remedies, and NEGATIVES.md for the patterns that look wrong but aren't.
+2. **Code design doubts:** use the reference files of the **improve-code-design** skill (in its folder, next to this skill's): FAMILIES.md for the named anti-patterns and their remedies, and NEGATIVES.md for the patterns that look wrong but aren't.
 3. **Architecture doubts:** use the **improve-codebase-architecture** skill's LANGUAGE.md and DEEPENING.md: prefer deep modules, put seams where behaviour actually varies, and don't add layers that only pass calls through.
 4. **Otherwise,** use established best practice for the stack.
 
@@ -33,32 +33,29 @@ When a design question comes up, decide it yourself and keep going. Resolve it i
 
 ## 3. Your context is the budget
 
-You drive. Subagents do the reading and the bulk of the work. Your context has to last the whole task, so spend it on decisions, not on file contents.
+Your context has to last the whole task, so spend it on decisions and let subagents do the reading and the bulk of the work.
 
 - **Delegate** exploration, self-contained implementation tasks, test-failure investigations and reviews. Keep for yourself the plan, the decisions, the integration between tasks and the final judgement.
 - **Model:** run subagents on the strongest model available, and never a weaker one than the model you are running on. Set it explicitly where the harness allows, because an unset model may fall back to a default: the `model` parameter on each Agent call in Claude Code (`model: "opus"`), `agents.default_subagent_model` or a custom agent's `model` in Codex, a custom agent's `model` frontmatter or `/subagents` in Copilot CLI.
 - **Waiting:** in Claude Code, subagents may run in the background. Wait for their completion notifications instead of polling their output.
-- **Brief fully.** A subagent starts with no memory of this session. Give it the goal, the relevant files, the conventions to follow, the decisions already logged that affect its work, and how to verify it. Ask for a short result: what changed, the verification output, and anything that needs a decision. Don't ask for file dumps.
-- **Parallelise** independent tasks. Run tasks that touch the same files one after another.
-- Read a file yourself only when you are about to decide something that depends on its details.
+- **Brief fully.** Start each subagent with a fresh context window and give it the goal, the relevant files, the conventions to follow, the decisions already logged that affect its work, and how to verify it. Ask for a short result: what changed, the verification output, and anything that needs a decision. Don't ask for file dumps.
+- **Parallelise** independent tasks, and run tasks that touch the same files one after another.
 
 ## 4. Fix the foundation first
 
-Don't build on code that makes the task harder than it should be. If you find accidental complexity in the way, such as duplicated logic you would have to change in several places, a tangled module, or a shallow abstraction the feature would have to work around, fix it first:
+If accidental complexity is in the way (duplicated logic you would have to change in several places, a tangled module, a shallow abstraction the feature would have to work around), fix it first:
 
 - Keep the fix scoped to what blocks this task. The rest of the codebase's cleanup is not part of this job.
 - Behaviour must stay the same: tests pass before and after. If the area has no tests, add characterisation tests first.
 - Keep the refactor as a separate step (and commit, if you're committing) before the feature work, and log it in `design-decisions.md`.
 
-Essential complexity, meaning code that is hard because the problem is hard, stays.
-
 ## 5. Execute and verify
 
-Follow the **executing-plans** skill for the task loop, verification, and the final review against the plan. Use **tdd** where a task has a testable seam and **systematic-debugging** when a failure isn't obvious. Two differences apply in autonomous mode:
+Follow the **executing-plans** skill for the task loop, verification, and the final review against the plan. Use **tdd** (test first) where a task has a testable seam and **systematic-debugging** (find the root cause) when a failure isn't obvious. Three differences apply in autonomous mode:
 
 - **Blockers and ambiguities don't stop you.** Choose the most reasonable option, log it, and carry on. Mark anything you're unsure of as *provisional* in the log so the user reviews it first.
 - **Record plan deviations and "Declined to judge" outcomes** in `design-decisions.md` (format in [DECISIONS.md](DECISIONS.md)), not in a separate progress record.
-- **Stop only for:** destructive, irreversible or outward-facing actions the user didn't authorise at kick-off (pushing, deploying, migrating shared data, deleting things you didn't create); a discovery that invalidates the plan's goal; or verification that still fails after two genuinely different approaches. In those cases, finish everything else you can first and then ask, so the user comes back to one question rather than a stalled session.
+- **Stop only for:** destructive, irreversible or outward-facing actions the user didn't authorise at kick-off (pushing, deploying, migrating shared data, deleting things you didn't create); a discovery that invalidates the plan's goal; or verification that still fails after two genuinely different approaches. In those cases, finish everything else you can first, then put the question at the end of your report, so the user comes back to one question rather than a stalled session.
 
 ## 6. Keep the machine awake (macOS), or run in the cloud
 
@@ -83,9 +80,3 @@ The time cap stops it even if the session dies. `-s` only applies on AC power, a
 ## Scale to the task
 
 If the plan has only a few steps, skip the delegation and the caffeinate step and just do the work, but still log any decision you made on the user's behalf.
-
-## Related skills
-
-- **writing-plans** / **brainstorming**: to get from an idea to the plan this skill runs on.
-- **executing-plans**: the interactive version, with check-ins.
-- **handoff**: if the task outgrows one session despite delegating.

@@ -13,11 +13,11 @@ Run it as an interview in the style of **grill-me**: look first, ask only what i
 
 ## 1. Look before asking
 
-Read the instructions files (AGENTS.md, CLAUDE.md, GEMINI.md), any process docs (CONTRIBUTING.md, PR and issue templates), the tracker signs in commits and branch names, the agent config folders in the repo, and the check commands in package scripts, Makefiles and CI. Note whether a commit gate already runs them. Link to existing docs later rather than copying them.
+Read the instructions files (AGENTS.md, CLAUDE.md, GEMINI.md), any process docs (CONTRIBUTING.md, PR and issue templates), signs of the tracker in commits and branch names (`#123`, `AB#123`, `PROJ-123`), the agent config folders in the repo, and the check commands in package scripts, Makefiles and CI. Note whether a commit gate already runs them. Link to existing docs later rather than copying them.
 
 ## 2. Interview
 
-Ask with your harness's question tool (`AskUserQuestion` in Claude Code, `ask_user` in Copilot CLI and Gemini CLI, `askQuestions` in VS Code, `request_user_input` in Codex Plan mode); if it has none, ask in plain text. Most take three or four questions per call, so split larger batches. Put your recommended option first so the user can accept it in a word, and skip anything step 1 settled. Cover:
+Ask with your harness's question tool, or in plain text. Put your recommended option first so the user can accept it in a word, and skip anything step 1 settled. Cover:
 
 1. **Tracker**: GitHub Issues, Azure DevOps, Jira, Linear, markdown files in the repo, or none. If the agent lacks the CLI or MCP server it needs, that's an action item for the user; logins are theirs to run.
 2. **What describes a piece of work**: PRD, spec, feature description, epic, user stories, or nothing formal; whether it's broken into items, and what kind.
@@ -30,15 +30,13 @@ Stop when every point is answered or explicitly left open.
 
 ## 3. Add a commit gate, if wanted
 
-A gate runs the fast, deterministic checks on every commit and blocks on failure, so an agent reads the error and fixes it without you reviewing each attempt.
-
 - Use the project's native mechanism (the `pre-commit` framework, Husky with lint-staged, a plain git hook) and its existing tools. Propose a formatter, linter or test runner only where one is missing, in the ecosystem's standard form.
 - Order the checks cheapest first: format, then lint or type-check, then the fast test subset. Leave slow and end-to-end tests to CI, and mirror the gate in CI if the project has one.
-- Prove it works: make a commit that breaks a rule and watch it get blocked, then a clean one that passes. Report the output you saw.
+- Prove it works: make a commit that breaks a rule and watch it get blocked, then a clean one that passes. Undo the test changes afterwards so they don't stay in the history, and report the output you saw.
 
 ## 4. Record the answers
 
-Write a short section into the instructions file. Use AGENTS.md if it exists; if only CLAUDE.md exists and doesn't import AGENTS.md, write there and offer to move the content (step 5); if neither exists, recommend creating AGENTS.md, which most agents read.
+Write a short section into the instructions file. Use AGENTS.md if it exists; if only CLAUDE.md exists and doesn't import AGENTS.md, write there and offer to move the content to AGENTS.md, leaving `@AGENTS.md` in CLAUDE.md (step 5); if neither exists, recommend creating AGENTS.md, which most agents read.
 
 Name the heading after its content, not after this collection. Keep to what an agent couldn't work out itself, link rather than restate, and show the section before writing it. If a similar section exists, update it instead of adding a second one.
 
@@ -50,13 +48,13 @@ Name the heading after its content, not after this collection. Keep to what an a
 - Verify with `npm test` and `npm run lint`; the pre-commit hook runs both. Check UI changes with a screenshot.
 ```
 
-Personal preferences belong in the harness's local file, and only if the user asks. In Claude Code that's `CLAUDE.local.md`, whose presence stops Claude Code reading AGENTS.md directly, so it should start with `@AGENTS.md`. Updating the collection never touches this section; it belongs to the project.
+Personal preferences belong in the harness's local file, and only if the user asks. In Claude Code that's `CLAUDE.local.md`, whose presence stops Claude Code reading AGENTS.md directly, so start it with `@AGENTS.md` (or set the project-instructions setting to read both). Updating the collection never touches this section; it belongs to the project.
 
 ## 5. Make sure each agent reads it
 
 Copilot, Codex, Cursor and Pi read AGENTS.md directly. For the others in use:
 
-- **Claude Code** (v2.1.277 and later) reads AGENTS.md when there is no CLAUDE.md or CLAUDE.local.md in the working directory or above. Don't create a CLAUDE.md only for Claude. If one exists, make sure it imports `@AGENTS.md`; prefer the import to a symlink, which breaks on Windows without Developer Mode.
+- **Claude Code**, in recent versions, reads AGENTS.md when there is no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the working directory or above; older versions read only CLAUDE.md, so check `claude --version` against the memory docs if it isn't picked up. Don't create a CLAUDE.md only for Claude. If one exists, make sure it imports `@AGENTS.md`; prefer the import to a symlink, which breaks on Windows without Developer Mode.
 - **Gemini CLI** reads GEMINI.md by default. Offer `"context": { "fileName": ["AGENTS.md", "GEMINI.md"] }` in `.gemini/settings.json`, or a GEMINI.md containing `@AGENTS.md`.
 
 Don't generate a long instructions file, and don't run an init command that writes one.

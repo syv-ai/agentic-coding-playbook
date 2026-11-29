@@ -7,7 +7,7 @@ argument-hint: "[optional: which session, or what went wrong]"
 
 # Retro
 
-Look back at a coding session and propose changes to the agent's environment, not the code, so the next run goes better. The bug the agent shipped, the file it took twenty tool calls to find, the rule a reviewer missed: retro doesn't fix any of these. It asks what in the repo let them happen and proposes the check, pointer or rule that would prevent them. It only proposes. Nothing changes until the user picks a candidate.
+Look back at a coding session and propose changes to the agent's environment, not the code, so the next run goes better. Retro doesn't fix the bug the agent shipped or the file it took twenty tool calls to find; it asks what in the repo let that happen and proposes the check, pointer or rule that would prevent it. Nothing changes until the user picks a candidate.
 
 If the user passed arguments, treat them as which session to review or what went wrong, and start there.
 
@@ -17,7 +17,7 @@ Default to the current session: the struggles are still in context, which is the
 
 Also read what the next agent would read: the project's instructions file (AGENTS.md or CLAUDE.md) and any user-level one, wherever the project keeps review standards, the check commands (`package.json` scripts, `Makefile`, the build tool's lint/test tasks) and the CI config.
 
-If the session went smoothly, say so and stop. A smooth session has little to teach, and filling the categories anyway produces generic advice nobody needed.
+If the session went smoothly, say so and stop.
 
 ## 2. Find candidates
 
@@ -43,7 +43,7 @@ Order candidates by severity: how much each would change future runs, not how lo
 - **Where it goes**: file, config or tool.
 - **Cost**: effort to build, plus what it adds to every future session (context, run time, false positives).
 
-Then ask which to apply. Ask with your harness's question tool (`AskUserQuestion` in Claude Code, `ask_user` in Copilot CLI and Gemini CLI, `askQuestions` in VS Code, `request_user_input` in Codex Plan mode); if it has none, ask in plain text. Most take three or four questions per call, so split a longer list.
+Then ask which to apply, with your harness's question tool or in plain text.
 
 ## 4. Apply only what was chosen
 
@@ -52,9 +52,3 @@ Apply the chosen candidates and nothing else. A new check is code: run it agains
 ## Limits
 
 State these to the user with the list. Retro sees one session, so it can give too much weight to whatever that session was about; treat the order as a first draft. It never prunes old checks: it can't tell that a rule now fires too often or that the bug behind it is gone. A check that keeps failing on good code is the sign to remove it, and that is the user's call.
-
-## Related skills
-
-- **improve-codebase-architecture** and **improve-code-design** look at the code; retro looks at how the session went.
-- **setup-syv-skills** records how the team works and can add a commit gate.
-- **guardrails** covers safety controls: what an agent could damage and the harness settings that prevent it.

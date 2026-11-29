@@ -70,10 +70,3 @@ Refactorings: Extract Method, Extract Class, Replace Conditional with Polymorphi
 Spell names as the [catalogue](https://refactoring.guru/design-patterns/catalog) does, so they stay searchable: **Factory Method** and **Abstract Factory**, never "Factory". Other patterns are real and occasionally right; the nine above cover what agents produce. If a situation genuinely calls for another, name it and link the catalogue.
 
 Two costs worth stating whenever you propose one: **Adapter** — vendor types must not escape it, or the coupling moved rather than went away. **Facade** — the decay remains and is now harder to see; only propose it when the subsystem genuinely is not being rewritten, and say so rather than presenting it as a fix.
-
-## Rules
-
-- Two implementations justify a seam. One does not.
-- Duplication is the reversible choice when it is unclear whether two things are one thing.
-- Fail loud and specifically. Broad exception handling is the most common way agents hide problems.
-- Working code is not the counter-argument, and neither is your taste. The form is: *this works; here is what it costs, and here is how you would know I was wrong.*

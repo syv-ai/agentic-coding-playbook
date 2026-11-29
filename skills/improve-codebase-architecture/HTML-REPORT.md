@@ -156,10 +156,6 @@ One larger card. Candidate name, one sentence on why, anchor link to its card. T
 
 Plain English, concise — but the architectural nouns and verbs come straight from [LANGUAGE.md](LANGUAGE.md). Concision is not an excuse to drift.
 
-**Use exactly:** module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality.
-
-**Never substitute:** component, service, unit (for module) · API, signature (for interface) · boundary (for seam) · layer, wrapper (for module, when you mean module).
-
 **Phrasings that fit the style:**
 
 - "Order intake module is shallow — interface nearly matches the implementation."

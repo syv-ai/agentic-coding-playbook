@@ -1,6 +1,6 @@
 # Native controls by harness
 
-Last checked against each harness's documentation: 2026-10-16.
+Last checked against each harness's documentation: 2026-11-29. The Pi and Windsurf sections could not be re-checked then and date from 2026-10-16.
 
 Where each harness keeps its safety settings, what its controls can do, and how to confirm they are active. These features change often and several are in preview: check the harness's current documentation before configuring anything, and trust its own status views over this file.
 
@@ -46,12 +46,12 @@ Across harnesses, watch for four things:
 
 ## GitHub Copilot in VS Code
 
-**Settings:** `.vscode/settings.json` (project) and user `settings.json`; MCP in `.vscode/mcp.json`. Organisation policies can force many of these. Existing hooks in `.github/hooks/*.json` and `~/.copilot/hooks/`; Claude-format hooks in `.claude/settings*.json` load only when `chat.useClaudeHooks` is on (off by default). Red flags: `chat.tools.global.autoApprove` turned on, or the default permission level (`chat.permissions.default`) set to Allow all.
+**Settings:** `.vscode/settings.json` (project) and user `settings.json`; MCP in `.vscode/mcp.json`. Organisation policies can force many of these. Existing hooks in `.github/hooks/*.json` and `~/.copilot/hooks/`; Claude-format hooks in `.claude/settings*.json` load only in the deprecated Local harness, and only when `chat.useClaudeHooks` is on (off by default). Red flags: `chat.tools.global.autoApprove` turned on, or the starting permission level set to Allow all: `"approvals": "allowAll"` in `chat.defaultConfiguration`, or `chat.permissions.default` set to `autoApprove` or `autopilot` for the Local harness.
 
-- **Permission level** — Manual (uses the approval settings below), Assisted (experimental: an LLM judge assesses each tool call), Allow all (no confirmations). Autopilot also auto-approves and answers the agent's questions itself. Managed settings can hide Assisted and Allow all.
+- **Permission level** — Manual (the default; uses the approval settings below), Assisted (an LLM judge assesses each tool call), Allow all (no confirmations). The starting level is the `approvals` value in `chat.defaultConfiguration` (`manual`, `assisted` or `allowAll`). Autopilot is a mode, not a permission level: it keeps working and answers the agent's questions itself. Managed settings can hide Assisted and Allow all.
 - **Terminal approval** — `chat.tools.terminal.autoApprove`, e.g. `{ "rm": false }`, with `/regex/` keys allowed. `false` requires approval; it does not block. Every subcommand must match a `true` rule, and `false` wins.
 - **Edit approval** — `chat.tools.edits.autoApprove`, e.g. `{ "**/.env": false }`.
-- **Sandbox** (preview; off by default) — `chat.agent.sandbox.enabled: "on"`. Paths in `chat.agent.sandbox.fileSystem.userConfiguredPaths` with `readwritePaths`, `readonlyPaths` and `deniedPaths`. Network in `chat.agent.sandbox.network.allowNetwork` (default `true`), `allowedDomains` and `deniedDomains`. `chat.agent.sandbox.allowUnsandboxedCommands` defaults to `true`, which offers to run a failing command outside the sandbox. OS-enforced for terminal commands only; Linux and WSL2 need bubblewrap and socat, Windows is experimental.
+- **Sandbox** (off by default) — `chat.agent.sandbox.enabled: "on"`. Paths in `chat.agent.sandbox.fileSystem.userConfiguredPaths` with `readwritePaths`, `readonlyPaths` and `deniedPaths`. Network in `chat.agent.sandbox.network.allowNetwork` (default `true`), `allowedDomains` and `deniedDomains`. `chat.agent.sandbox.allowUnsandboxedCommands` defaults to `true`, which offers to run a failing command outside the sandbox. OS-enforced for terminal commands and their child processes, and by default for the session's MCP and language servers (`chat.agent.sandbox.mcpServers`, `lspServers`); other tools are not covered. Linux (glibc) and WSL2 need bubblewrap, slirp4netns, a recent util-linux and iptables tools; macOS needs nothing extra; Windows is experimental; musl distributions and WSL1 are unsupported.
 
 **Verify:** the Permissions menu shows the level and the "Sandboxing for terminal" toggle; an auto-approved command shows a message linking to the setting that approved it.
 

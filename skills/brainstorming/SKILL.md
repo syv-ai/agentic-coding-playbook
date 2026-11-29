@@ -1,96 +1,92 @@
 ---
 name: brainstorming
-description: Turns an idea into an agreed design through collaborative dialogue — purpose, constraints, approaches and trade-offs — before any code is written. Use when a feature, component or behaviour change is underspecified, when several approaches are plausible, or when the user wants to think a design through before building.
+description: Turns an idea into an agreed design through dialogue — intent, constraints, approaches and trade-offs — before any code is written. Use when a feature or behaviour change is underspecified, when several approaches are plausible, or when the user wants to think a design through before building.
 ---
 
 # Brainstorming
 
-Turn an idea into a design the user has agreed to, then hand over to planning. The point is to catch wrong assumptions while they are cheap to change. Your picture of what the user wants is usually thinner than it feels; once you understand why they want it, you can make the many small decisions they never mention the way they would.
+Find out what the user wants, and why, before anything gets built. Your picture of it is usually thinner than it feels; once you know the why, you can make the many decisions they never mention the way they would.
 
-## Scale to the task
+Before you reply, ask yourself what you actually know about what they want and why.
 
-Before you reply, ask yourself privately: what do I actually know about what they want, and why?
+- **Everything that matters is in the request** ("make the error banner red"): do it, and say what you did.
+- **Something that matters is missing:** start the conversation below.
 
-- **Everything that matters is in the request** ("make the error banner red"). Do it, and say what you did.
-- **Something that matters is missing.** Start the conversation below.
+Until the user has approved a design, don't write product code, scaffold, install dependencies or create projects. Reading and exploring are fine, and so is a prototype they said yes to. If your harness has a plan mode, brainstorming fits inside it.
 
-Until the user has agreed to the design, don't write code, scaffold, install dependencies or create projects. Reading and exploring are fine. Building on an unagreed design is the expensive mistake this skill exists to prevent. If your harness has a plan mode, brainstorming fits inside it: in Claude Code, plan mode keeps the session read-only until you leave it.
+## Look before you ask
 
-## Process
+In an existing project, or when they've given you a spec, plan, handoff or files, read those and the code they connect to before your first message, until you can explain how the relevant parts work today and what the change would touch. Delegate the reading to an exploration subagent with a fresh context if your harness has one. Never ask what the project or their material already answers, and don't reopen what they've already decided.
 
-1. **Explore the context.** Look at the relevant files, docs and recent commits. Delegate to an exploration subagent if your harness has one (`Explore` in Claude Code and Cursor, the `explorer` role in Codex, `codebase_investigator` in Gemini CLI); otherwise keep the exploration narrow and targeted.
-2. **Open the conversation.** In your first message, offer in one line that they can skip the questions and have you just start, and ask how they'd like to be asked (see below). If they skip, state any significant how-it-gets-made choice (platform, language, medium) in one line, then proceed. Otherwise ask your first questions, starting with what they want this for.
-3. **Find the intent first.** Learn why they want it, what success looks like, what would make it a failure even if it technically works, and what exists already, before you propose features. A guess they can correct ("I'm guessing this is because X keeps breaking?") often works better than an abstract question.
-4. **Settle how it gets made.** Early on, find out which choices they want to make themselves (platform, language, libraries, hosting), which they hand to you, and what they already have to build on. Where there's existing work, build on what it uses. A choice you make goes in the design as your call, never as something they agreed to. A session that designs an iOS app without asking about platform can end up building a web app.
-5. **Play back as you go** (see below).
-6. **Size the work** once the intent is clear (see below).
-7. **Check the scope.** If this is really several independent projects ("a platform with chat, billing and analytics"), say so, agree on an order, and brainstorm the first one; each gets its own design → plan → build cycle.
-8. **Choose an approach.** Privately come up with several ideas and drop the weak ones, including any that work against the why they gave you. Show 2–3 approaches with trade-offs, recommendation first, only when the comparison helps them decide; if one approach is clearly right, present it and say why.
-9. **Present the design** in sections scaled to their complexity, covering what applies: architecture, components, data flow, error handling, testing. Check each section with the user before moving on.
-10. **Record the spec**, if the size calls for one, and run the builder check (see below).
-11. **Choose the next step** with the user.
+## Your first message
 
-Approval covers what you showed them. A default they never heard is one they couldn't reject, so say your defaults out loud.
+- **They've said what they want** (a spec, a detailed request): in about 200 words, play the request back in your own words, add what you found that bears on it, and say plainly if you found a constraint, conflict or cheaper path they may not have considered. Invite corrections. Then:
+  - if they haven't said why they want it, ask that, even if you can guess;
+  - otherwise, if something is open whose answer would change what gets built, ask about the one that would change it most;
+  - otherwise there's one sensible way: end with the short design itself (the approach, a line on why the alternatives don't fit, the design in a few lines) and ask them to approve it. That approval stands in for the approaches and sizing steps below.
+- **They haven't:** ask one question about the biggest thing the request leaves unsettled, and say what the answer would change. For "a website for my bakery": "If it's mostly for people deciding whether to stop by, I'd lead with hours and what's in the case today; taking orders is a different site. What do you want someone to do when they land on it?"
+
+If more questions will follow, end the same message by asking how they'd like to be asked (below). If they didn't ask for brainstorming and you started it yourself, end with a one-line offer to skip the questions and just start. If they take it, state any significant how-it-gets-made choice (platform, language, medium) in one line and do the work.
 
 ## Asking questions
 
-Before the first question, ask once which way they'd like to be asked, with a one-line note on each:
+**Ask only when the answer would change what gets built and neither the request nor the project answers it.** Otherwise state your call and your reason as a proposal they can correct, and keep moving. Process steps are your calls: writing things up, where files go, whether to look further, how to show something. Do them and say so.
 
-- **Menus**: through your harness's question tool (`AskUserQuestion` in Claude Code, `ask_user` in Copilot CLI and Gemini CLI, `askQuestions` in VS Code, `request_user_input` in Codex Plan mode), recommended option first. Quick to answer, but preset options can steer them toward your assumptions.
-- **Open questions**: plain text, answered in their own words. Slower, but more likely to bring out what they actually want.
+Ask once which way they'd like the questions, with a one-line note on each, and keep to it for the session:
 
-Keep to their choice for the rest of the session, and don't ask again if they already chose earlier in it. If your harness has no question tool, use open questions without asking. Either way, visual choices (layouts, mockups) can still go through the visual companion.
+- **Menus**, through your harness's question tool, recommended option first. Quick to answer, but preset options can steer them toward your assumptions.
+- **Open questions** in plain text, answered in their own words. Slower, but more likely to bring out what they actually want.
 
-With menus, put your recommended option first and leave room for an answer in their own words; most tools take three or four questions per call, so split larger batches. Questions that don't depend on each other can go together. Ask dependent questions in sequence, since each answer changes the next question. If the codebase can answer a question, look instead of asking.
+Without a question tool, use open questions without asking. Whichever they choose:
+
+- **The why is always an open question**, with no example answers attached. Their own words carry intent that your options can't.
+- Once you know why, a decision with choices you can name gets those choices sketched concretely, with what each trades off and which you'd pick. A bare "which one?" isn't a question.
+- Build each question on their last answer or on something you found ("Voting closes before the meeting, and two members joined this month. Does someone who joins mid-round get a vote?").
+- Independent questions can go together; dependent ones go in sequence.
+
+Ground to cover, as territory rather than a script: what this is and why now, what success looks like, what would make it a failure even if it technically works, what exists already, what they've seen elsewhere and liked or hated.
+
+**How it gets made.** Read from how they talk which choices about platform, language, libraries and hosting they want to make. Someone who raises the how wants the options with your pick; someone who talks about outcomes is handing you the how, so make those calls and state each in a line. Build on what existing work already uses. A choice you make goes in the design as your call, never as something they agreed to.
 
 ## Play it back
 
-As soon as you understand one part well enough to describe it (what it's for and who it serves, or how one piece behaves), describe it back in about 200–300 words, then return to questions about the next part. Mark anything you're guessing as your guess; only what they said goes in as theirs. End each chunk by asking what's wrong or missing.
+As soon as you understand one part well enough to describe it, describe it back in 200–300 words, then return to questions about the next part. Only what they said goes in as theirs; anything you filled in is marked as your proposal, with your reason. End each chunk by asking what's wrong or missing.
+
+## Lay out the approaches
+
+Once you understand what they want, and before writing anything up, put the ways of building it in a message of their own. Come up with several real alternatives and drop the weak ones, including any that work against the why and any the existing work rules out. Sketch the two or three that remain, grounded in what the project actually does, with what each trades off. Recommend one and ask which way to go; if they've handed you the how, say you'll go with your pick. When there's only one sensible way, say so and why the others don't fit.
+
+If a question can only be settled by running something (does this state model hold up, which layout feels right), use the **prototype** skill (a throwaway build that answers one question) and bring the result back here.
 
 ## Size the work
 
-Once the intent is clear, pick a size and say it in plain words. The user can override it.
+Once they've picked an approach, say how big the work is in plain words. They can override it.
 
-| Size | Where the design lives | Then |
-|------|------------------------|------|
-| Quick task | the request itself | do it |
-| Small change | agreed in chat | build it |
-| Project | a written spec | plan it with **writing-plans** |
+| Size | The design |
+|------|------------|
+| Small change | a short one: what you covered together, written down in a few lines |
+| Project | the full written spec, with a builder check |
 
-If the work grows mid-task, stop, say so, and step up a size.
-
-## Designing
-
-- **Isolation and clarity.** Break the system into units that each have one purpose, a clear interface, and can be understood and tested on their own. For each unit you should be able to say what it does, how it is used and what it depends on.
-- **Focused files.** Smaller, well-bounded files are easier to reason about and edit reliably; a file that keeps growing is usually doing too much.
-- **Existing codebases.** Follow the established patterns. Include targeted improvements where existing problems get in the way of the work, but don't propose unrelated refactoring.
-- **YAGNI.** Remove features nobody asked for.
-
-If a design question can only be settled by running something — does this state model hold up, which of these layouts feels right — use the **prototype** skill to answer it, then return here with the result.
+Short or full, it names the approaches considered and which they picked, and nothing gets built until they approve it. Approval covers what you showed them: "sounds good" to an idea doesn't approve a design they haven't seen. If the work grows mid-task, say so and step up a size. If it's really several independent projects, agree an order and brainstorm them one at a time.
 
 ## The spec
 
-Where the spec goes, and whether it is kept at all, comes from the project's instructions file (AGENTS.md or CLAUDE.md). If it says nothing, look for an existing convention in the repo (a specs folder, design docs attached to issues). If that is still unclear, ask — and offer to record the answer as a short section in the instructions file so the next session doesn't have to ask. A spec can live only in the conversation when nothing needs to persist; only commit it if the project commits specs.
+Where the spec goes, and whether it is kept at all, comes from the project's instructions file (AGENTS.md or CLAUDE.md), then from an existing convention in the repo. If neither settles it, pick a sensible place, say where, and offer to record the choice in the instructions file. A short design can live only in the conversation; commit a spec only if the project commits specs.
 
-Write it so a capable builder in the domain could plan from it without going back to the user: the intent and the why; goals and non-goals; constraints; the parts of the how the user decided, as they decided them; your calls, marked as yours; what's out of scope; and how to verify the feature end to end. Reread it once for placeholders ("TBD"), contradictions and requirements that could be read two ways, and fix them inline.
+Write it so a capable builder could plan from it without going back to the user: the intent and the why; goals, non-goals and what would count as failure; constraints; the approaches and the pick; the parts of the how the user decided; your calls, marked as yours; and how to verify the result end to end.
 
-**Builder check.** Have a fresh reader, acting as that builder, list the questions they'd still need answered, using [builder-check-prompt.md](builder-check-prompt.md). Without subagents, read the spec as that builder yourself. Sort what comes back:
+**Builder check** (projects only). Have a fresh subagent, acting as that builder, list the questions it would still need answered, using [builder-check-prompt.md](builder-check-prompt.md). Without subagents, read the spec as that builder yourself. Sort what comes back:
 
 - **Already answered** by the conversation or the project: write the answer into the spec.
-- **Minor**, a sensible builder could settle it without changing what gets built: decide it and mark it in the spec as your call.
-- **Theirs**, only the user can answer it and the answer changes what gets built: bring these to the user in one batched set of questions, most important first.
+- **Minor**, a sensible builder could settle it without changing what gets built: decide it and mark it as your call.
+- **Theirs**, only the user can answer and the answer changes what gets built: bring these in one message, most important first.
 
-Then ask the user to review the spec, pointing out the calls you made so they can check those while reading.
+Then hand over the spec with a short list of the calls you made.
 
 ## Next step
 
-Once the design is agreed, ask the user how to continue:
-
-- **Continue in this session** (default) with the **writing-plans** skill.
-- **Start fresh** — use the **handoff** skill so a new session picks up with clean context.
-
-For a small change agreed in chat, going straight to implementation is fine.
+Once the design is approved, continue with **writing-plans** (which turns the design into an implementation plan) in this session, or use **handoff** (which writes the context down for a fresh session) to start a new one. A small change with an approved short design can go straight to implementation.
 
 ## Visual companion
 
-Some questions are easier to answer by seeing than by reading: a screen or page, a layout, a flow or sequence of steps, options that would look different from each other, or a structure such as a diagram, timeline or map. For those you can show static HTML pages (published where your harness can, otherwise local files in their browser) and capture the answer with the question tool. Offer it the first time such a question comes up, as its own message. If they accept, decide per question: conceptual choices, requirements and trade-offs stay in text. See [visual-companion.md](visual-companion.md) for the loop and the template's classes.
+When the look itself is theirs to decide (a screen, a layout, a flow, options that look different, a diagram), show static HTML pages and capture the answer with the question tool. Offer it the first time such a question comes up, as its own message, and don't offer again if they decline. Requirements, trade-offs and conceptual choices stay in text. Read [visual-companion.md](visual-companion.md) before the first page.

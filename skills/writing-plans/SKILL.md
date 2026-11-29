@@ -5,17 +5,17 @@ description: Writes an implementation plan from a spec or agreed requirements â€
 
 # Writing plans
 
-Write a plan that someone with no context on this codebase could follow: which files to touch, in what order, what behaviour each task produces, and how to check it. Assume a skilled engineer who doesn't know the toolset, the domain or the project's test habits.
+Write a plan that a skilled engineer with no context on this codebase could follow: which files to touch, in what order, what behaviour each task produces, and how to check it.
 
 ## Scale to the task
 
-If the change can be described in one sentence, skip the written plan and just do it (or say the steps in a line or two). Write a full plan when the change spans several files, the order of work matters, the approach needs agreement, or another session will execute it. Match the detail to the risk: a three-task change needs a short list, not a document.
+If the change fits in one sentence, skip the written plan and do it. Write a full plan when the change spans several files, the order of work matters, the approach needs agreement, or another session will execute it. A three-task change needs a short list, not a document.
 
 Don't build or scratch-implement while planning. Read the code you need to decide files, names and tests, and write those decisions down.
 
 ## Where the plan goes
 
-Where plans are saved, and whether they are kept at all, comes from the project's instructions file (AGENTS.md or CLAUDE.md). If it says nothing, look for an existing convention (a plans folder, plans attached to work items). If still unclear, ask with your harness's question tool (`AskUserQuestion` in Claude Code, `ask_user` in Copilot CLI and Gemini CLI, `askQuestions` in VS Code, `request_user_input` in Codex Plan mode; plain text if it has none) and offer to record the answer as a short section in the instructions file. A plan can live only in the conversation when it won't be executed elsewhere.
+Where plans are saved, and whether they are kept at all, comes from the project's instructions file (AGENTS.md or CLAUDE.md). If it says nothing, look for an existing convention (a plans folder, plans attached to work items). If still unclear, ask with your harness's question tool (plain text if it has none) and offer to record the answer as a short section in the instructions file. A plan can live only in the conversation when it won't be executed elsewhere.
 
 ## Scope check
 
@@ -25,9 +25,8 @@ If the spec covers several independent subsystems, suggest one plan per subsyste
 
 **Map the files first.** Before the tasks, list the files to create or modify and what each is responsible for. This is where decomposition gets decided:
 
-- One clear responsibility per file; files that change together live together.
-- Split by responsibility, not by technical layer.
-- In an existing codebase, follow its patterns. Only include a split if a file you are changing has become unwieldy.
+- One responsibility per file, split by responsibility rather than technical layer; files that change together live together.
+- In an existing codebase, follow its patterns. Split a file only if one you are changing has become unwieldy.
 
 **Then name one owner per rule.** A file map splits work by file, so a rule that several files need can end up written into each of them. List every rule the plan introduces or relies on that more than one file needs: a format (what counts as a link, an id, a valid name), a lookup (where a folder or record is found), an invariant (what must hold after every write), an ordering or a constant. Name the one function or module that owns each; every other file calls it. A rule both sides of a boundary need (client and server, two processes, two services) lives in code both sides import.
 
@@ -58,7 +57,7 @@ exercise, most likely to bite a user first, each with the behaviour a user would
 expect.>
 ```
 
-The executor reads the spec alongside the plan, and conflicts inside the plan resolve against the spec. Global constraints copy what the spec says; don't invent process rules there.
+The executor reads the spec alongside the plan, and conflicts inside the plan resolve against the spec (with no spec, against what the user asked for). Global constraints copy what the spec says; don't invent process rules there.
 
 Write the review focus with the spec in front of you: its silence on an input (empty, a duplicate, a very large file, a second run) is not permission for that input to break the program, and each line gets a test in the task that owns the code.
 
@@ -85,7 +84,7 @@ def test_rejects_expired_token():
 
 The Interfaces line gives the exact signatures this task uses from earlier tasks and the exact names and types later tasks rely on. An implementer often sees only their own task; this is how they learn what the neighbours call things.
 
-Use checkboxes (`- [ ]`) so progress can be tracked. Add a commit step per task only if the project commits per task.
+Add a commit step per task only if the project commits per task.
 
 **End with end-to-end verification:** the commands or actions that prove the whole feature works as a user would use it, with the expected result.
 
@@ -103,13 +102,8 @@ These are gaps, not plans: "TBD", "add error handling", "handle edge cases", "wr
 
 ## Review
 
-After writing the plan, check it against the spec with the checklist in [plan-document-reviewer-prompt.md](plan-document-reviewer-prompt.md), reading it as if someone else wrote it, and fix what you find. For a larger plan, also hand that prompt to a reviewer with fresh context.
+Before showing the plan to the user, check it against the spec with the checklist in [plan-document-reviewer-prompt.md](plan-document-reviewer-prompt.md) and fix what you find. When another session or agent will execute the plan, or it spans several subsystems, hand that prompt to a reviewer subagent with a fresh context instead, and repeat until it approves.
 
 ## Next step
 
-Once the plan is saved, give its location and ask the user to read the plan itself before execution starts. Agreeing on the idea or the scope is not approving a plan they haven't read. Then ask how to continue:
-
-- **Continue in this session** (default) with the **executing-plans** skill.
-- **Start fresh** â€” use the **handoff** skill, then run **executing-plans** in a new session with clean context.
-
-For plans with real either/or decisions left open, the **visual-plan** skill can render the plan for review first.
+Once the plan is saved, give its location and ask the user to read the plan itself before execution starts. Agreeing on the idea or the scope is not approving a plan they haven't read. If they want changes, revise and ask again. Then continue with **executing-plans** (which works through the plan task by task) in this session, or use **handoff** (which writes the context down for a fresh session) to run it in a new one. For a plan with real either/or decisions left open, **visual-plan** can render it for review first.

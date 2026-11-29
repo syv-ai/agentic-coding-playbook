@@ -1,8 +1,6 @@
 # Negatives
 
-Candidates that look like findings and are not. Precision decides whether this skill gets used twice — a review at high recall and low precision gets skimmed, and the two findings that mattered go with the rest.
-
-Read these before any review. They matter more than the positive examples, because "be ruthless" is an adjective and models generalise from cases.
+Candidates that look like findings and are not. Read these before any review: "be ruthless" is an adjective, and models generalise from cases.
 
 ---
 

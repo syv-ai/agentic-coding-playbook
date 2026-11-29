@@ -2,30 +2,11 @@
 
 ## Where mocks belong
 
-Mock at **system boundaries** you don't control:
-
-- External APIs (payments, email, third-party services)
-- Time and randomness
-- Databases and the file system, when a test instance isn't practical
-
-Don't mock your own modules or internal collaborators. A test that replaces them checks the wiring you wrote, not the behaviour callers rely on.
+At system boundaries you don't control: external APIs, time and randomness, and databases or the file system when a test instance isn't practical. Mocking your own modules checks the wiring you wrote, not the behaviour callers rely on.
 
 ## Designing boundaries that are easy to mock
 
-**Pass dependencies in.**
-
-```typescript
-// Easy to mock
-function processPayment(order, paymentClient) {
-  return paymentClient.charge(order.total);
-}
-
-// Hard to mock
-function processPayment(order) {
-  const client = new StripeClient(process.env.STRIPE_KEY);
-  return client.charge(order.total);
-}
-```
+Pass dependencies in (see [interface-design.md](interface-design.md)), and:
 
 **Prefer one function per operation over a generic fetcher.** Each mock then returns one known shape, with no branching in test setup.
 
@@ -54,11 +35,3 @@ const api = {
 **Incomplete mock data.** A response mocked with only the fields this test reads hides assumptions; downstream code that reads `metadata.requestId` fails only in production. Mirror the real response shape, using the API's documentation or a captured example.
 
 **Mocks that outgrow the test.** When setup is longer than the test, or the mock needs methods the real component has, ask whether a test with real components would be simpler. It often is.
-
-## Warning signs
-
-- Assertions on `*-mock` test ids
-- Methods called only from test files
-- Mock setup is most of the test
-- The test fails when you remove the mock, but the behaviour is fine
-- You can't say why the mock is needed

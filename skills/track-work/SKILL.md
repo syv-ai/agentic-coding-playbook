@@ -18,13 +18,13 @@ If the user passed arguments, use them to pick the job and the source material. 
 
 Don't assume GitHub, PRDs or a `docs/` folder. Establish the conventions in this order and stop as soon as they are clear:
 
-1. **The project's instructions file** (AGENTS.md or CLAUDE.md). A section on work tracking settles it. If **setup-syv-skills** has been run, it is there.
+1. **The project's instructions file** (AGENTS.md or CLAUDE.md). A section on work tracking settles it. The **setup-syv-skills** skill records one there, if it has been run.
 2. **Best-effort inference** from the repo and tracker:
    - Issue references in commits and branch names: `#123` (GitHub), `AB#123` (Azure DevOps), `PROJ-123` (Jira or Linear).
    - Tracker config: `.github/ISSUE_TEMPLATE/`, `azure-pipelines.yml`, links in the README or CONTRIBUTING.md.
    - Existing artefacts: folders of specs, PRDs, ADRs or markdown issues, and their structure.
    - Available tools: `gh`, `az boards`, a Jira or Linear CLI or MCP server.
-3. **Ask** only what is still unclear. Ask with your harness's question tool (`AskUserQuestion` in Claude Code, `ask_user` in Copilot CLI and Gemini CLI, `askQuestions` in VS Code, `request_user_input` in Codex Plan mode); if it has none, ask in plain text. Most take three or four questions per call, so split larger batches. Put your best guess first:
+3. **Ask** only what is still unclear. Use your harness's question tool, or plain text, with your best guess first:
    - Where do work items live?
    - What describes a piece of work here (PRD, spec, feature description, epic, user stories, nothing formal)?
    - What are items broken into, and which fields or item types matter (area path, labels, parent links, story points)?
@@ -35,13 +35,13 @@ If the project tracks nothing, say so and offer to keep the result in the conver
 
 ## 2. Gather the source material
 
-Work from what is already known: the conversation, a plan or spec, or an existing item the user points to (fetch it with the tracker's tool and read its body and comments). If you haven't explored the relevant code, do it now so the write-up matches reality. Delegate to an exploration subagent if your harness has one; otherwise keep the exploration narrow. Respect recorded decisions (ADRs), and use the project's domain glossary if it has one.
+Work from what is already known: the conversation, a plan or spec, or an existing item the user points to (fetch it with the tracker's tool and read its body and comments). If you haven't explored the relevant code, do it now so the write-up matches reality. Delegate to an exploration subagent with a fresh context if your harness has one. Respect recorded decisions (ADRs), and use the project's domain glossary if it has one.
 
 Don't interview the user about the feature itself; that is what **grill-me** and **brainstorming** are for. Ask only where the material has a gap that would change the write-up.
 
 ## 3. Describe
 
-Follow [DESCRIBE.md](DESCRIBE.md). Draft in the project's format, show it to the user, then publish it to the agreed place.
+Follow [DESCRIBE.md](DESCRIBE.md). Draft in the project's format, show it to the user, then publish it to the agreed place. When both jobs run, publish the description first so the items can link to it as their parent.
 
 ## 4. Break down
 

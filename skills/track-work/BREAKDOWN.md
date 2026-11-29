@@ -46,7 +46,7 @@ Adapt to the tracker's own item type and fields. Use native parent and dependenc
 
 ```markdown
 ## Parent
-Link to the parent item, if there is one.
+The parent item's title followed by its link or reference ("Checkout redesign #12"), if there is one.
 
 ## What to build
 The end-to-end behaviour of this slice, not a layer-by-layer implementation.

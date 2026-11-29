@@ -1,6 +1,6 @@
 ---
 name: improve-code-design
-description: Find named design problems in a codebase — the anti-patterns coding agents produce most — and name the remedy for each. Use for a design review, when asked whether code violates SOLID/DRY/YAGNI, when assessing agent-generated code, when someone says changing one thing keeps breaking another, or when anyone shares more than one file and asks for an opinion on it. Most requests for a code opinion are design reviews in disguise; reach for this even when the word "design" is absent. Not for single-function bug hunts, formatting, or performance work.
+description: Finds named design problems in a codebase — the anti-patterns coding agents produce most — and names the remedy for each. Use for a design review, when assessing agent-generated code, when changing one thing keeps breaking another, or when someone shares more than one file and asks for an opinion on it, even if they never say "design". Not for single-function bug hunts, formatting or performance work.
 ---
 
 # Improve Code Design
@@ -50,13 +50,13 @@ Don't delegate "find design problems in X". It's open-ended search with no stopp
 python3 "$SKILL_DIR/scripts/inventory.py" plan PATH --batch 8
 ```
 
-Hand each batch to the **design-inventory** subagent. It returns a factual table per file and evaluates nothing. Pass the batch and nothing else; adding "and note anything problematic" reintroduces the satisficing this step removes. How to run it depends on the harness:
+Hand each batch to the **design-inventory** subagent, started with a fresh context window. It returns a factual table per file and evaluates nothing. Pass the batch and nothing else; adding "and note anything problematic" reintroduces the satisficing this step removes. How to run it depends on the harness:
 
 - **Named agent registered:** the prompts ship inside this skill, in `$SKILL_DIR/subagents/`. The Claude Code and Cursor plugins register them as named agents, so say "Use the design-inventory subagent on batch 3: `<paths>`".
 - **Other harnesses with subagents:** start a subagent whose instructions are the prompt in `$SKILL_DIR/subagents/design-inventory.md` (the text below its frontmatter), and give it the batch. To keep it as a named agent, save it in Gemini CLI as a Markdown file in `.gemini/agents/` with only `name` and `description` frontmatter (the Claude Code `tools` and `model` values don't apply there), or in Codex as a TOML file in `.codex/agents/` with `name`, `description` and the prompt as `developer_instructions`.
 - **No subagents:** run that prompt in a fresh chat per batch and paste the tables back, rather than doing the work inline here.
 
-Below ~15 files, skip delegation and read them yourself. Then prove coverage:
+Below ~15 files, skip delegation and read them yourself. Either way, write the path of every file that was read, one per line, to `covered.txt`, then prove coverage:
 
 ```
 python3 "$SKILL_DIR/scripts/inventory.py" check PATH --covered covered.txt
@@ -68,15 +68,17 @@ In Claude Code, the batch fan-out and the audit below can run as one dynamic wor
 
 ## 4. Judge
 
-Read FAMILIES.md, then apply three tests in order:
+Read FAMILIES.md, then apply three tests in order (use `git log` where a rule asks about history), and give each candidate a strength (Strong, Worth exploring or Speculative, defined in REPORT.md):
 
 1. **Reasons to change** — list the kinds of requirement that would force an edit. Two unrelated kinds means two jobs.
-2. **Two implementations** — before proposing a seam, does something actually vary? A conditional that hasn't gained a branch in two years is a conditional. Proposing a Strategy for it is the over-build you're meant to be naming.
+2. **Two implementations** — before proposing a seam, does something actually vary? Two implementations justify a seam; one does not. Proposing a Strategy for a conditional that hasn't gained a branch in years is the over-build you're meant to be naming.
 3. **Interface cost** — what must a caller understand, versus what the module does for them? A signature as complicated as its body is a wrapper with a name.
 
 ## 5. Gate
 
-You can't reliably gate your own findings — by now each one has an advocate. Hand the drafted list to the **design-auditor** subagent (same three routes as above, with `$SKILL_DIR/subagents/design-auditor.md`):
+You can't reliably gate your own findings — by now each one has an advocate. Hand the drafted list to the **design-auditor** subagent, also with a fresh context (same three routes as above, with `$SKILL_DIR/subagents/design-auditor.md`):
+
+Expand `$SKILL_DIR` to an absolute path in the request; the subagent doesn't know it.
 
 > Use the design-auditor subagent on these candidates: `<list>`. Comment mode: `<Trusted|Untrusted>`. Worked suppressions: `$SKILL_DIR/NEGATIVES.md`. Language list: `$SKILL_DIR/LANGUAGE.md`.
 
@@ -88,17 +90,17 @@ The eight rules, so you can draft against them. The auditor prompt owns their de
 
 ## 6. Report
 
-Two or more strong candidates → write the report. Fewer → say it in the conversation and stop. Never build the report to justify the review.
+Two or more candidates rated Strong after the gate → write the report. Fewer → say it in the conversation and stop. Never build the report to justify the review.
 
 The report is one self-contained page: published where the harness can (in Claude Code, the `Artifact` tool), where it stays private to the user until they share it; otherwise a local HTML file whose full absolute path you give the user. Delivery, contract, palette and card structure are in REPORT.md. Every candidate carries: a title in the codebase's own nouns · family · standard name · what it costs · the named remedy · what the remedy costs and how you'd know it was wrong. Coverage and the gate tally (drafted, kept, downgraded, dropped) go above the findings. No agent instructions in the report, and no refactoring yet.
 
 ## 7. Grill
 
-Ask which candidate to work through, then walk the tree: what varies and what doesn't, which callers are affected, what the tests look like afterwards, what the remedy costs. The **grill-me** skill is a good companion.
+Ask which candidate to work through, then walk the tree: what varies and what doesn't, which callers are affected, what the tests look like afterwards, what the remedy costs. The **grill-me** skill, a relentless interview through the decision tree, is a good companion.
 
-Duplication is cheaper than the wrong abstraction. When it's unclear whether two things are one thing, leaving them apart is the reversible choice — say so even if you proposed merging them.
+When it's unclear whether two things are one thing, leaving them apart is the reversible choice (LANGUAGE.md, on DRY and YAGNI); say so even if you proposed merging them.
 
-The instruction for a coding agent comes out of this conversation, not the report. Write it once decisions are settled: what to change, what to leave, what must not break.
+The instruction for a coding agent comes out of this conversation, not the report. The step is done when the user has settled what to change; then write it: what to change, what to leave, what must not break.
 
 ---
 
