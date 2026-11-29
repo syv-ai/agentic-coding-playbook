@@ -16,23 +16,25 @@ The next agent will see the code and the problem with fresh eyes, and it can onl
 - **Cover the whole of ongoing work, not only the next step.** If work is ongoing (for example, you are orchestrating a multi-step plan), fitting the handoff solely to the next immediate steps can be detrimental: the next agent finishes those steps and has lost the thread. Give the overall goal, where the work stands in it, what remains, and how you have been running it.
 - **Check it before you send it.** Reread the document against the conversation and the repo: paths, names, states ("tests pass", "merged") and decisions should be true now, not as you remember them.
 
-Every handoff loses something: the next agent gets your summary, not the reasoning behind it. When the next phase needs that reasoning verbatim, continuing in the same session is usually better. Hand off when the work moves to another harness, machine or person, when this context has degraded (several failed attempts, a lot of noise), or to fork off a side task.
+## Before you write
 
-Some harnesses can fork the conversation itself, which keeps the full history instead of a summary: in Claude Code, `/fork` (or `/subtask` for a side task, in recent versions); in Codex, `codex fork`; in Pi, `/fork` or `/clone`. Use those when the next session runs in the same harness and needs everything said so far.
+Every handoff loses something: the next agent gets your summary, not the reasoning behind it. When the next phase needs that reasoning verbatim, continuing in the same session is usually better. Hand off when the work moves to another harness, machine or person, when this context has degraded (several failed attempts, a lot of noise), or to split off a side task.
 
-Save the document in a shared `handoffs` folder in the OS temp directory (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows), with a name that says what it is (`handoffs/checkout-redesign.md`). Don't write it into the repo or commit a copy. If the next session won't run on this machine (a cloud session, a teammate's laptop), paste the document's content into that task instead.
+If the next session runs in the same harness and needs everything said so far, the harness may be able to fork the conversation itself, which keeps the full history: `/fork` in Claude Code (or `/subtask` for a side task, in recent versions), `codex fork` in Codex, `/fork` or `/clone` in Pi. Tell the user that is the better route and write no document.
 
-Before writing, ask the user the questions whose answers would make the next session clearer: decisions still open, priorities between remaining tasks, what is out of scope, constraints or context that never made it into the conversation. Ask with your harness's question tool; if it has none, ask in plain text. Ask only what the conversation and repo cannot answer, skip this step when nothing is unclear, and fold the answers into the document.
+Otherwise, ask the user the questions whose answers would make the next session clearer: decisions still open, priorities between remaining tasks, what is out of scope, constraints that never made it into the conversation. Use your harness's question tool, or plain text. Ask only what the conversation and repo cannot answer, and skip this step when nothing is unclear.
 
-Include a "suggested skills" section naming the skills from this collection the next agent should invoke for where the work stands (for example **executing-plans** to carry out an existing plan, or **systematic-debugging** for an open bug).
+If the user passed arguments, treat them as what the next session will focus on and tailor the document to it.
 
-Do not duplicate content already captured in other artifacts (specs, plans, ADRs, work items, commits, diffs). Reference them by path or URL instead.
+## The document
 
-If this session was harder than it should have been, suggest that the user run the **retro** skill (`/retro` in Claude Code) before handing off, so the environment improves for the next session. Suggest it; don't run it.
+- Reference what is already captured elsewhere (specs, plans, ADRs, work items, commits, diffs) by path or URL instead of repeating it. What exists only in this conversation, such as a spec or plan that was never saved, goes in in full.
+- Include a "suggested skills" section naming the skills from this collection that fit where the work stands (for example **executing-plans** to carry out an existing plan, or **systematic-debugging** for an open bug).
+- Redact secrets and personal data.
 
-Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
+Save it in a shared `handoffs` folder in the OS temp directory (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows), with a name that says what it is (`handoffs/checkout-redesign.md`). Don't write it into the repo or commit a copy.
 
-If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+If this session was harder than it should have been, suggest that the user run the **retro** skill before clearing it, so the environment improves for the next session. Suggest it; don't run it.
 
 ## Deliver it
 
@@ -43,3 +45,5 @@ Read @/tmp/handoffs/checkout-redesign.md
 ```
 
 Don't summarise the handoff in the conversation: nothing you write here carries over to the next session, so it is work done twice. Before the line, add a few lines only if there is something the user needs to know before clearing this session (a decision still theirs to make, something left running, uncommitted work). Otherwise the line is the whole message.
+
+If the next session won't run on this machine (a cloud session, a teammate's laptop), a temp file can't reach it: give the document itself in a code block for the user to paste into that task, in place of the line.

@@ -41,7 +41,7 @@ Don't interview the user about the feature itself; that is what **grill-me** and
 
 ## 3. Describe
 
-Follow [DESCRIBE.md](DESCRIBE.md). Draft in the project's format, show it to the user, then publish it to the agreed place.
+Follow [DESCRIBE.md](DESCRIBE.md). Draft in the project's format, show it to the user, then publish it to the agreed place. When both jobs run, publish the description first so the items can link to it as their parent.
 
 ## 4. Break down
 

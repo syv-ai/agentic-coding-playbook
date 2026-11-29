@@ -57,7 +57,7 @@ exercise, most likely to bite a user first, each with the behaviour a user would
 expect.>
 ```
 
-The executor reads the spec alongside the plan, and conflicts inside the plan resolve against the spec. Global constraints copy what the spec says; don't invent process rules there.
+The executor reads the spec alongside the plan, and conflicts inside the plan resolve against the spec (with no spec, against what the user asked for). Global constraints copy what the spec says; don't invent process rules there.
 
 Write the review focus with the spec in front of you: its silence on an input (empty, a duplicate, a very large file, a second run) is not permission for that input to break the program, and each line gets a test in the task that owns the code.
 
@@ -102,7 +102,7 @@ These are gaps, not plans: "TBD", "add error handling", "handle edge cases", "wr
 
 ## Review
 
-Check the plan against the spec with the checklist in [plan-document-reviewer-prompt.md](plan-document-reviewer-prompt.md) and fix what you find. For a larger plan, hand that prompt to a reviewer subagent with a fresh context instead.
+Before showing the plan to the user, check it against the spec with the checklist in [plan-document-reviewer-prompt.md](plan-document-reviewer-prompt.md) and fix what you find. For a larger plan, hand that prompt to a reviewer subagent with a fresh context instead.
 
 ## Next step
 

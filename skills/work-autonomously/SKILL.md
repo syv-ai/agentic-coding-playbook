@@ -25,7 +25,7 @@ From here on, work without check-ins.
 When a design question comes up, decide it yourself and keep going. Resolve it in this order:
 
 1. **Conform to the codebase.** Do it the way the code already does it. Reuse the existing helpers, patterns, libraries and naming, and don't build a second way of doing something the code already does.
-2. **Code design doubts:** use the reference files of the **improve-code-design** skill: FAMILIES.md for the named anti-patterns and their remedies, and NEGATIVES.md for the patterns that look wrong but aren't.
+2. **Code design doubts:** use the reference files of the **improve-code-design** skill (in its folder, next to this skill's): FAMILIES.md for the named anti-patterns and their remedies, and NEGATIVES.md for the patterns that look wrong but aren't.
 3. **Architecture doubts:** use the **improve-codebase-architecture** skill's LANGUAGE.md and DEEPENING.md: prefer deep modules, put seams where behaviour actually varies, and don't add layers that only pass calls through.
 4. **Otherwise,** use established best practice for the stack.
 
@@ -51,11 +51,11 @@ If accidental complexity is in the way (duplicated logic you would have to chang
 
 ## 5. Execute and verify
 
-Follow the **executing-plans** skill for the task loop, verification, and the final review against the plan. Use **tdd** where a task has a testable seam and **systematic-debugging** when a failure isn't obvious. Two differences apply in autonomous mode:
+Follow the **executing-plans** skill for the task loop, verification, and the final review against the plan. Use **tdd** where a task has a testable seam and **systematic-debugging** when a failure isn't obvious. Three differences apply in autonomous mode:
 
 - **Blockers and ambiguities don't stop you.** Choose the most reasonable option, log it, and carry on. Mark anything you're unsure of as *provisional* in the log so the user reviews it first.
 - **Record plan deviations and "Declined to judge" outcomes** in `design-decisions.md` (format in [DECISIONS.md](DECISIONS.md)), not in a separate progress record.
-- **Stop only for:** destructive, irreversible or outward-facing actions the user didn't authorise at kick-off (pushing, deploying, migrating shared data, deleting things you didn't create); a discovery that invalidates the plan's goal; or verification that still fails after two genuinely different approaches. In those cases, finish everything else you can first and then ask, so the user comes back to one question rather than a stalled session.
+- **Stop only for:** destructive, irreversible or outward-facing actions the user didn't authorise at kick-off (pushing, deploying, migrating shared data, deleting things you didn't create); a discovery that invalidates the plan's goal; or verification that still fails after two genuinely different approaches. In those cases, finish everything else you can first, then put the question at the end of your report, so the user comes back to one question rather than a stalled session.
 
 ## 6. Keep the machine awake (macOS), or run in the cloud
 

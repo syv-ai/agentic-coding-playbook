@@ -48,7 +48,7 @@ The agent sees only names and descriptions when it picks a skill, and descriptio
 - A capability clause, then "Use when …" framed by what the user is trying to do, including requests that don't name the domain. One trigger per distinct case; synonyms for the same case add length without reach.
 - Lean towards triggering, and say where the skill stops when a neighbouring skill covers the next case.
 - Don't summarise the workflow. An agent given the steps in the description tends to follow those and skip the body.
-- A manual-only skill gets a one-line description for the person browsing the slash menu, since harnesses that honour manual-only keep it out of the model's listing. Gemini CLI still shows it to the model, so keep it accurate.
+- A manual-only skill gets a one-line description of what it does, with no "Use when" clause, for the person browsing the slash menu, since harnesses that honour manual-only keep it out of the model's listing. Gemini CLI still shows it to the model, so keep it accurate.
 
 ```yaml
 # Summarises the workflow: agents follow this and skip the body
@@ -70,6 +70,8 @@ description: Test-driven development with red-green-refactor. Use when implement
 Read [references/writing-the-body.md](references/writing-the-body.md) when choosing how to phrase a rule, when a draft isn't changing behaviour, or when designing a bundled script.
 
 ## Conventions for this collection
+
+These apply when adding to the Syv.ai skills collection; in another project, treat them as defaults.
 
 - **Portable first.** Write for any harness. Say "the project's instructions file (AGENTS.md or CLAUDE.md)"; don't assume CLAUDE.md, `.claude/`, `docs/`, GitHub or git unless the project's instructions say so. For questions: "ask with your harness's question tool, or in plain text if it has none", without listing each harness's tool name. For exploration: "delegate to an exploration subagent with a fresh context if your harness has one"; some harnesses fork the conversation into a subagent by default, which throws away the clean context it exists for.
 - **Harness features as notes.** `context: fork`, `${CLAUDE_SKILL_DIR}`, hooks and workflows appear only as short "In Claude Code, …" notes beside a portable default.

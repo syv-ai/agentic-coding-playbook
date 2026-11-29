@@ -20,7 +20,7 @@ The **frontier** is every decision whose prerequisites are already settled. Ask 
 
 **Finding facts is your job, never mine.** When a frontier question needs a fact from the code or the environment, look it up, or send a subagent with a fresh context window if your harness has them, instead of asking me. Don't block on it: only the questions downstream of a running lookup wait; ask the rest of the frontier now. The decisions are mine: put each to me and wait.
 
-**You're done when the frontier is empty**: every branch visited, nothing silently assumed. Don't act on the plan until I confirm we've reached a shared understanding.
+**You're done when the frontier is empty**: every branch visited, nothing silently assumed. Then list the decisions we reached and ask me to confirm them. Don't start implementing until I do.
 
 ## Sharpen the language as you go
 

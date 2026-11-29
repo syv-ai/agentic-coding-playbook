@@ -29,5 +29,5 @@ The two branches produce very different artifacts. If the question is genuinely 
 
 Capture two things:
 
-- **The answer**, with the question it settled, wherever the project records decisions (a commit message, an ADR, a work item), or in a `NOTES.md` next to the prototype. If the user is around, that's a quick conversation; if not, leave the placeholder so they (or you, on the next pass) can fill in the verdict.
+- **The answer**, with the question it settled, wherever the project records decisions (a commit message, an ADR, a work item), or in a `NOTES.md` next to the prototype. If the user is around, that's a quick conversation; if not, write down the question with the verdict left open, so they (or you, on the next pass) can fill it in.
 - **The prototype itself.** It's the evidence behind the decision, so don't throw it away. Where the project uses git, commit it to a throwaway branch (for example `prototype/<name>`), off main, and leave a pointer to that branch next to the recorded answer. Without git, ask where to keep it.

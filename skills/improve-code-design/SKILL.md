@@ -56,7 +56,7 @@ Hand each batch to the **design-inventory** subagent, started with a fresh conte
 - **Other harnesses with subagents:** start a subagent whose instructions are the prompt in `$SKILL_DIR/subagents/design-inventory.md` (the text below its frontmatter), and give it the batch. To keep it as a named agent, save it in Gemini CLI as a Markdown file in `.gemini/agents/` with only `name` and `description` frontmatter (the Claude Code `tools` and `model` values don't apply there), or in Codex as a TOML file in `.codex/agents/` with `name`, `description` and the prompt as `developer_instructions`.
 - **No subagents:** run that prompt in a fresh chat per batch and paste the tables back, rather than doing the work inline here.
 
-Below ~15 files, skip delegation and read them yourself. Then prove coverage:
+Below ~15 files, skip delegation and read them yourself. Either way, write the path of every file that was read, one per line, to `covered.txt`, then prove coverage:
 
 ```
 python3 "$SKILL_DIR/scripts/inventory.py" check PATH --covered covered.txt
@@ -77,6 +77,8 @@ Read FAMILIES.md, then apply three tests in order:
 ## 5. Gate
 
 You can't reliably gate your own findings — by now each one has an advocate. Hand the drafted list to the **design-auditor** subagent, also with a fresh context (same three routes as above, with `$SKILL_DIR/subagents/design-auditor.md`):
+
+Expand `$SKILL_DIR` to an absolute path in the request; the subagent doesn't know it.
 
 > Use the design-auditor subagent on these candidates: `<list>`. Comment mode: `<Trusted|Untrusted>`. Worked suppressions: `$SKILL_DIR/NEGATIVES.md`. Language list: `$SKILL_DIR/LANGUAGE.md`.
 

@@ -11,7 +11,7 @@ The job of a test is to catch the codebase drifting from its intended behaviour.
 
 ## Be ruthless, both ways
 
-A weak finding costs more than a missing one, and so does the opposite over-build. Your default failure is to report too much and to "fix" duplication by proposing an abstraction nobody needs.
+A weak finding costs more than a missing one, and so does a remedy that over-builds. Your default failure is to report too much and to "fix" duplication by proposing an abstraction nobody needs.
 
 - Reporting nothing is a valid result. Say so in one line and stop.
 - Every finding completes: *this test works; here is what it costs, here is the remedy, and here is how you would know I was wrong.*
@@ -22,16 +22,18 @@ A weak finding costs more than a missing one, and so does the opposite over-buil
 
 ## 1. Scope
 
-- **After changes** (the branch or working tree differs from the default branch): review the changed and added tests, plus the production code they exercise. Compare them against the whole suite, since a new test often duplicates an old one. Build the focus list with git when the project uses it: `git diff --name-only $(git merge-base HEAD <default-branch>)` plus `git ls-files --others --exclude-standard`, written one path per line to a temp file.
+- **After changes** (the branch or working tree differs from the default branch): review the changed and added tests, plus the production code they exercise. Compare them against the whole suite, since a new test often duplicates an old one. Build the focus list with git when the project uses it: `git diff --name-only $(git merge-base HEAD <default-branch>)` plus `git ls-files --others --exclude-standard`, written one path per line to a temp file that you pass as `--focus @<that file>`.
 - **Fresh session, no diff:** the whole suite, or the path the user names. Track which test files you read, and list anything unread as not examined.
 
 Run the project's test command once for the scope, if it has one and it's cheap. A test that fails or is skipped without anyone noticing is a finding in itself: report it in one line and don't develop it. If the runner isn't installed, say so, and check suspicious expectations by evaluating the production call directly when that is a one-liner.
 
-Under ~5 tests or a single test file, skip the scripts and the gate: read them and answer in the conversation.
+Under ~5 tests or a single test file, skip the scripts, the gate and the written report: read them and answer in the conversation.
 
 ## 2. Mechanical pass
 
 Run before reading tests; the hits are candidates, not findings.
+
+`ROOT` is the repo root.
 
 ```
 python3 "$SKILL_DIR/scripts/tells.py" ROOT [--focus @focus.txt]

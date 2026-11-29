@@ -13,7 +13,7 @@ Run it as an interview in the style of **grill-me**: look first, ask only what i
 
 ## 1. Look before asking
 
-Read the instructions files (AGENTS.md, CLAUDE.md, GEMINI.md), any process docs (CONTRIBUTING.md, PR and issue templates), the tracker signs in commits and branch names, the agent config folders in the repo, and the check commands in package scripts, Makefiles and CI. Note whether a commit gate already runs them. Link to existing docs later rather than copying them.
+Read the instructions files (AGENTS.md, CLAUDE.md, GEMINI.md), any process docs (CONTRIBUTING.md, PR and issue templates), signs of the tracker in commits and branch names (`#123`, `AB#123`, `PROJ-123`), the agent config folders in the repo, and the check commands in package scripts, Makefiles and CI. Note whether a commit gate already runs them. Link to existing docs later rather than copying them.
 
 ## 2. Interview
 
@@ -32,11 +32,11 @@ Stop when every point is answered or explicitly left open.
 
 - Use the project's native mechanism (the `pre-commit` framework, Husky with lint-staged, a plain git hook) and its existing tools. Propose a formatter, linter or test runner only where one is missing, in the ecosystem's standard form.
 - Order the checks cheapest first: format, then lint or type-check, then the fast test subset. Leave slow and end-to-end tests to CI, and mirror the gate in CI if the project has one.
-- Prove it works: make a commit that breaks a rule and watch it get blocked, then a clean one that passes. Report the output you saw.
+- Prove it works: make a commit that breaks a rule and watch it get blocked, then a clean one that passes. Undo the test changes afterwards so they don't stay in the history, and report the output you saw.
 
 ## 4. Record the answers
 
-Write a short section into the instructions file. Use AGENTS.md if it exists; if only CLAUDE.md exists and doesn't import AGENTS.md, write there and offer to move the content (step 5); if neither exists, recommend creating AGENTS.md, which most agents read.
+Write a short section into the instructions file. Use AGENTS.md if it exists; if only CLAUDE.md exists and doesn't import AGENTS.md, write there and offer to move the content to AGENTS.md, leaving `@AGENTS.md` in CLAUDE.md (step 5); if neither exists, recommend creating AGENTS.md, which most agents read.
 
 Name the heading after its content, not after this collection. Keep to what an agent couldn't work out itself, link rather than restate, and show the section before writing it. If a similar section exists, update it instead of adding a second one.
 

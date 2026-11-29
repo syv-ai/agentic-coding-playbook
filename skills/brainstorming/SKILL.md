@@ -23,10 +23,10 @@ In an existing project, or when they've given you a spec, plan, handoff or files
 - **They've said what they want** (a spec, a detailed request): in about 200 words, play the request back in your own words, add what you found that bears on it, and say plainly if you found a constraint, conflict or cheaper path they may not have considered. Invite corrections. Then:
   - if they haven't said why they want it, ask that, even if you can guess;
   - otherwise, if something is open whose answer would change what gets built, ask about the one that would change it most;
-  - otherwise there's one sensible way: end with the short design itself (the approach, a line on why the alternatives don't fit, the design in a few lines) and ask them to approve it.
+  - otherwise there's one sensible way: end with the short design itself (the approach, a line on why the alternatives don't fit, the design in a few lines) and ask them to approve it. That approval stands in for the approaches and sizing steps below.
 - **They haven't:** ask one question about the biggest thing the request leaves unsettled, and say what the answer would change. For "a website for my bakery": "If it's mostly for people deciding whether to stop by, I'd lead with hours and what's in the case today; taking orders is a different site. What do you want someone to do when they land on it?"
 
-If more questions will follow, also ask once how they'd like to be asked (below). If they didn't ask for brainstorming and you started it yourself, end with a one-line offer to skip the questions and just start. If they take it, state any significant how-it-gets-made choice (platform, language, medium) in one line and do the work.
+If more questions will follow, end the same message by asking how they'd like to be asked (below). If they didn't ask for brainstorming and you started it yourself, end with a one-line offer to skip the questions and just start. If they take it, state any significant how-it-gets-made choice (platform, language, medium) in one line and do the work.
 
 ## Asking questions
 
@@ -85,7 +85,7 @@ Then hand over the spec with a short list of the calls you made.
 
 ## Next step
 
-Once the design is approved, continue with **writing-plans** in this session, or use **handoff** to start a fresh one. A small change can go straight to implementation.
+Once the design is approved, continue with **writing-plans** in this session, or use **handoff** to start a fresh one. A small change with an approved short design can go straight to implementation.
 
 ## Visual companion
 

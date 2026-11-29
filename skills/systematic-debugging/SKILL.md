@@ -74,7 +74,7 @@ Turn the minimised repro into a test at a seam that reproduces the real triggeri
 
 Leave existing tests alone: don't weaken, skip, delete or edit a test to make it pass, and don't special-case test inputs in the code. If a test looks wrong, stop and ask the user. Flagging it for a human is always an acceptable way out; a test changed to go green is not.
 
-**If the fix doesn't hold,** return to step 2 with what you learned. **After two failed fixes, stop.** Repeated failures usually mean the approach or the architecture is wrong, not the latest hypothesis. Talk it through with the user, and suggest continuing in a fresh session that starts from the debug log (the **handoff** skill writes that summary), because a context full of failed attempts steers the next attempt.
+**If the fix doesn't hold,** revert it, note it in the debug log, and return to step 4 with the new evidence (to step 2 if the repro itself was wrong). **After two failed fixes, stop.** Repeated failures usually mean the approach or the architecture is wrong, not the latest hypothesis. Talk it through with the user, and suggest continuing in a fresh session that starts from the debug log (the **handoff** skill writes that summary), because a context full of failed attempts steers the next attempt.
 
 ## 7. Verify and clean up
 
@@ -85,7 +85,7 @@ Show the evidence rather than claiming the fix:
 - Compare old and new behaviour on a few nearby inputs. Passing tests don't prove a fix is correct.
 - If the user did the repro, they confirm the fix.
 
-Then remove the instrumentation (search for the tag), delete throwaway harnesses, record the confirmed cause where the project records such things (commit, PR, work item), and delete the debug log. Ask what would have prevented the bug; if the answer is structural (no good seam, hidden coupling), suggest the **improve-codebase-architecture** skill.
+Then remove the instrumentation (search for the tag; for a repro the user ran, only after they confirm the fix), delete throwaway harnesses, record the confirmed cause where the project records such things (commit, PR, work item), and delete the debug log. Ask what would have prevented the bug; if the answer is structural (no good seam, hidden coupling), suggest the **improve-codebase-architecture** skill.
 
 ## When there's no root cause
 

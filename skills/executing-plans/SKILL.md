@@ -23,7 +23,9 @@ For each task:
 
 **Small plan errors** (a misnamed function, a wrong path, a step that contradicts the spec in a minor way): choose the smallest change that satisfies the spec, record it in the progress record as `deviation: <what> — <why> — <cost if wrong>`, and continue.
 
-**Stop and ask** instead of guessing when you hit a real blocker (a missing dependency, an instruction you don't understand, a plan gap that prevents progress, a choice only the user can make) or when verification keeps failing. Return to step 1 if the user updates the plan or the approach needs rethinking.
+Use **systematic-debugging** when a verification failure isn't obvious.
+
+**Stop and ask** instead of guessing when you hit a real blocker (a missing dependency, an instruction you don't understand, a plan gap that prevents progress, a choice only the user can make) or when verification keeps failing. Return to section 1 if the user updates the plan or the approach needs rethinking.
 
 **After two failed attempts at the same fix**, stop. Tell the user what you learned and suggest continuing in a fresh session; the **handoff** skill writes the starting point down.
 
@@ -56,6 +58,5 @@ Summarise what was built, the verification evidence, every deviation and decisio
 ## Harness notes
 
 - **Keep going until verification passes:** a goal command (`/goal <condition>` in Claude Code and Codex; in Copilot CLI `/goal` starts autopilot with an objective) or, in Claude Code, a Stop hook as a deterministic gate.
+- **No check-ins:** the user can start **work-autonomously** to run a plan end to end; it is a command only they can start.
 - **Workflows:** in Claude Code, a large plan with independent tasks can run as a workflow, but only when the user opts in, by typing `ultracode` in a prompt or asking for a workflow.
-
-Use **systematic-debugging** when a verification failure isn't obvious, and **work-autonomously** to run a plan end to end without check-ins.

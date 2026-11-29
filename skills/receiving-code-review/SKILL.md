@@ -22,7 +22,7 @@ If you can't verify a claim, say so and ask whether to investigate or leave it.
 
 ## Don't chase every finding
 
-A reviewer asked to find problems will usually find some, even in sound work. Treat findings that affect correctness or stated requirements as required and the rest as optional, and say which is which.
+A reviewer asked to find problems will usually find some, even in sound work. Treat findings that affect correctness or stated requirements as required. List the rest as optional for the user to accept or decline, and don't implement them unasked.
 
 A reviewer's severity label is advice. Grade each finding by what a user would get if it shipped. A finding marked minor only because the spec didn't mention the input (an empty file, a duplicate entry, a second run) may still be required: the spec's silence doesn't make a crash acceptable.
 
@@ -36,7 +36,7 @@ Push back when a suggestion breaks existing behaviour, adds unused features, is 
 
 > "Checked: the build targets 10.15, and this API needs 13. The legacy path stays. The bundle id it uses is wrong, though. Fix that, or drop pre-13 support?"
 
-If you pushed back and turn out to be wrong, say so in a line and fix it.
+Leave a contested item unchanged until the reviewer or user answers, and carry on with the others. If you pushed back and turn out to be wrong, say so in a line and fix it.
 
 ## Responding
 
