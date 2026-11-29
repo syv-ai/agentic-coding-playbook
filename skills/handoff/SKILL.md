@@ -5,6 +5,17 @@ description: Compacts the current conversation into a handoff document so anothe
 
 Write a handoff document summarising the current conversation so a fresh agent can continue the work.
 
+The handoff is a very important task, possibly the most important one. One of the main ways our work gets derailed is a handoff whose instructions, information and context are inaccurate, too opinionated, or give too little insight into the context of the work.
+
+## Inform, don't railroad
+
+The next agent will see the code and the problem with fresh eyes, and it can only use them if the handoff leaves it room to.
+
+- **Match the specificity to the work.** A mechanical remainder (apply the agreed rename to the last three files) can be spelled out step by step. Open-ended work (a design still forming, a bug not yet understood, a programme with many tasks ahead) gets the goal, the context and the constraints, not a script of steps or success criteria you made up while writing the handoff.
+- **Separate what is settled from what you think.** Decisions the user made, facts you verified and criteria the user or the spec set go in as such. Your hunches, your preferred approach and anything you didn't check are marked as yours, so the next agent can weigh them instead of obeying them.
+- **Cover the whole of ongoing work, not only the next step.** If work is ongoing (for example, you are orchestrating a multi-step plan), fitting the handoff solely to the next immediate steps can be detrimental: the next agent finishes those steps and has lost the thread. Give the overall goal, where the work stands in it, what remains, and how you have been running it.
+- **Check it before you send it.** Reread the document against the conversation and the repo: paths, names, states ("tests pass", "merged") and decisions should be true now, not as you remember them.
+
 Every handoff loses something: the next agent gets your summary, not the reasoning behind it. When the next phase needs that reasoning verbatim, continuing in the same session is usually better. Hand off when the work moves to another harness, machine or person, when this context has degraded (several failed attempts, a lot of noise), or to fork off a side task.
 
 Some harnesses can fork the conversation itself, which keeps the full history instead of a summary: in Claude Code, `/fork` (or `/subtask` for a side task, in recent versions); in Codex, `codex fork`; in Pi, `/fork` or `/clone`. Use those when the next session runs in the same harness and needs everything said so far.
