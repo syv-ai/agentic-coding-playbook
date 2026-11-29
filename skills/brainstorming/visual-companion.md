@@ -6,10 +6,13 @@ Show the user mockups, diagrams and option comparisons as **static HTML files** 
 
 Decide per question: **would the user understand this better by seeing it than by reading it?**
 
-- **Browser:** UI mockups and wireframes, layouts, architecture and data-flow diagrams, side-by-side visual comparisons, look and feel, state machines.
-- **Text:** requirements and scope, conceptual A/B/C choices, trade-off lists, API and data-model decisions.
+- **Browser, for how it looks:** UI mockups and wireframes, layouts, side-by-side visual comparisons, look and feel.
+- **Browser, for how it hangs together:** a map of the idea and its angles, the decision tree with settled and open branches, several approaches compared on several dimensions, architecture and data-flow diagrams, state machines.
+- **Text:** a single either-or choice, a short trade-off list, anything with fewer than about five parts.
 
 A question *about* a UI topic isn't automatically visual. "What kind of wizard do you want?" is conceptual. "Which of these wizard layouts feels right?" is visual.
+
+A page that maps the thinking may have no decision in it. Skip step 3 of the loop for those and ask what's wrong or missing instead.
 
 ## The loop
 
@@ -64,7 +67,14 @@ Then ask "Which layout?" with options **A — Single column** and **B — Two co
 
 ## Diagrams
 
-For flowcharts, state machines and entity relationships, use Mermaid. A published artifact renders `<pre class="mermaid">` natively, so don't load the library there. A local file loads it from a CDN when the user is online:
+Choose by whether position carries meaning.
+
+- **Position means something** (a map of the idea with its angles grouped, a decision tree where settled and open branches should read at a glance, options placed on two axes): draw it by hand as inline SVG, coloured with the template's tokens so it works in both themes. You decide where everything sits, which an automatic layout can't do for you.
+- **A standard graph** (flowchart, state machine, entity relationships, sequence): use Mermaid and let it do the layout.
+
+In Claude Code, load the `artifact-diagramming` skill before drawing any diagram and follow it where it differs from this section.
+
+A published artifact renders `<pre class="mermaid">` natively, so don't load the library there. A local file loads it from a CDN when the user is online:
 
 ```html
 <script type="module">
@@ -74,7 +84,7 @@ For flowcharts, state machines and entity relationships, use Mermaid. A publishe
 <pre class="mermaid">graph TD; A--&gt;B; A--&gt;C;</pre>
 ```
 
-Offline, build diagrams from plain HTML and CSS (`.mockup`, `.placeholder`).
+Offline, inline SVG still works; simple structures can also be plain HTML and CSS (`.mockup`, `.placeholder`).
 
 ## Tips
 

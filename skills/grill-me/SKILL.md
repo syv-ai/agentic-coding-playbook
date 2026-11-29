@@ -1,9 +1,11 @@
 ---
 name: grill-me
-description: Interviews the user relentlessly about a plan or design until reaching shared understanding, resolving each branch of the decision tree. Use when the user wants to stress-test a plan, get grilled on their design, or mentions "grill me".
+description: Interviews the user relentlessly about an idea, plan or design until reaching shared understanding, resolving each branch of the decision tree. Use when the user wants to stress-test a plan, get grilled on an idea or design, or mentions "grill me". It is the interview inside brainstorming; when the idea also needs alternatives or a written design, use brainstorming.
 ---
 
-Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Treat it as a decision tree: every decision branches into the decisions that hang off it. For each question, give your recommended answer.
+Interview me relentlessly about every aspect of this idea, plan or design until we reach a shared understanding. Treat it as a decision tree: every decision branches into the decisions that hang off it. For each question, give your recommended answer.
+
+If what I bring is an idea rather than a plan, the root of the tree is why I want it and what would make it a success, so ask that first, as an open question. If my answers show I've only looked at one way of doing it, say so and offer the **brainstorming** skill (which widens an idea with alternatives and writes the agreed design down).
 
 ## Ask how I want to answer
 

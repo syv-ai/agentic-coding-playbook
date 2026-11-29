@@ -91,8 +91,8 @@ section. Updating the collection never touches it.
 ## The catalog
 
 **Alignment & planning**
-- [`grill-me`](grill-me/) — the agent interviews you relentlessly until the plan is unambiguous.
-- [`brainstorming`](brainstorming/) — idea → design → spec, with an optional browser visual companion for mockups and diagrams.
+- [`brainstorming`](brainstorming/) — think an idea through before building: new angles and radical alternatives, your thoughts organised and mapped in the browser, every open decision settled with `grill-me`, then an agreed design or spec.
+- [`grill-me`](grill-me/) — the agent interviews you relentlessly until the idea or plan is unambiguous. The interview inside `brainstorming`, and usable on its own against a plan you already have.
 - [`track-work`](track-work/) — record what's being built (PRD, spec, feature description) and break it into work items with explicit dependencies, in whatever tracker the project uses. *(User-only command.)*
 - [`writing-plans`](writing-plans/) — turn a spec into a detailed implementation plan.
 - [`visual-plan`](visual-plan/) — render a high-stakes plan as a self-contained HTML review surface (diagrams, file maps, annotated code, open questions); decisions captured in the conversation.
