@@ -1,6 +1,6 @@
 ---
 name: review-tests
-description: Critically reviews the design of a test suite — tests that pin a poor production design, near-duplicate tests that reveal duplicated code, tests that freeze an over-specialised design, and tests that keep dead code alive — and reports each with a named remedy and a handoff file. Use after an agent has added or changed tests, in a fresh session to audit a suite, when asked whether tests are any good or test the right thing, or when tests break on every refactor. Not for writing tests (tdd) or for production design with no test angle (improve-code-design).
+description: Critically reviews what a test suite says about the design — tests that pin implementation, near-duplicates, tests that freeze an over-specialised design, and tests that keep dead code alive — and names a remedy for each. Use after an agent has added or changed tests, to audit a suite, when asked whether tests are any good, or when tests break on every refactor. Not for writing tests (tdd) or production design with no test angle (improve-code-design).
 ---
 
 # Review Tests
@@ -62,7 +62,7 @@ Weak assertions in general (tautologies, change detectors) belong to the **tdd**
 
 ## 4. Gate
 
-You can't reliably gate your own findings. Hand the drafted list to the **test-auditor** subagent, with prompt `$SKILL_DIR/subagents/test-auditor.md`:
+You can't reliably gate your own findings. Hand the drafted list to the **test-auditor** subagent, started with a fresh context window, with prompt `$SKILL_DIR/subagents/test-auditor.md`:
 
 - **Named agent registered** (Claude Code and Cursor plugins): "Use the test-auditor subagent on these candidates: `<list>`. Families: `$SKILL_DIR/FAMILIES.md`."
 - **Other harnesses with subagents:** start one whose instructions are the text below that file's frontmatter.

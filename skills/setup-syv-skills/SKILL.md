@@ -17,7 +17,7 @@ Read the instructions files (AGENTS.md, CLAUDE.md, GEMINI.md), any process docs 
 
 ## 2. Interview
 
-Ask with your harness's question tool (`AskUserQuestion` in Claude Code, `ask_user` in Copilot CLI and Gemini CLI, `askQuestions` in VS Code, `request_user_input` in Codex Plan mode); if it has none, ask in plain text. Most take three or four questions per call, so split larger batches. Put your recommended option first so the user can accept it in a word, and skip anything step 1 settled. Cover:
+Ask with your harness's question tool, or in plain text. Put your recommended option first so the user can accept it in a word, and skip anything step 1 settled. Cover:
 
 1. **Tracker**: GitHub Issues, Azure DevOps, Jira, Linear, markdown files in the repo, or none. If the agent lacks the CLI or MCP server it needs, that's an action item for the user; logins are theirs to run.
 2. **What describes a piece of work**: PRD, spec, feature description, epic, user stories, or nothing formal; whether it's broken into items, and what kind.
@@ -29,8 +29,6 @@ Ask with your harness's question tool (`AskUserQuestion` in Claude Code, `ask_us
 Stop when every point is answered or explicitly left open.
 
 ## 3. Add a commit gate, if wanted
-
-A gate runs the fast, deterministic checks on every commit and blocks on failure, so an agent reads the error and fixes it without you reviewing each attempt.
 
 - Use the project's native mechanism (the `pre-commit` framework, Husky with lint-staged, a plain git hook) and its existing tools. Propose a formatter, linter or test runner only where one is missing, in the ecosystem's standard form.
 - Order the checks cheapest first: format, then lint or type-check, then the fast test subset. Leave slow and end-to-end tests to CI, and mirror the gate in CI if the project has one.

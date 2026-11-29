@@ -1,6 +1,6 @@
 ---
 name: improve-code-design
-description: Find named design problems in a codebase — the anti-patterns coding agents produce most — and name the remedy for each. Use for a design review, when asked whether code violates SOLID/DRY/YAGNI, when assessing agent-generated code, when someone says changing one thing keeps breaking another, or when anyone shares more than one file and asks for an opinion on it. Most requests for a code opinion are design reviews in disguise; reach for this even when the word "design" is absent. Not for single-function bug hunts, formatting, or performance work.
+description: Finds named design problems in a codebase — the anti-patterns coding agents produce most — and names the remedy for each. Use for a design review, when assessing agent-generated code, when changing one thing keeps breaking another, or when someone shares more than one file and asks for an opinion on it, even if they never say "design". Not for single-function bug hunts, formatting or performance work.
 ---
 
 # Improve Code Design
@@ -50,7 +50,7 @@ Don't delegate "find design problems in X". It's open-ended search with no stopp
 python3 "$SKILL_DIR/scripts/inventory.py" plan PATH --batch 8
 ```
 
-Hand each batch to the **design-inventory** subagent. It returns a factual table per file and evaluates nothing. Pass the batch and nothing else; adding "and note anything problematic" reintroduces the satisficing this step removes. How to run it depends on the harness:
+Hand each batch to the **design-inventory** subagent, started with a fresh context window. It returns a factual table per file and evaluates nothing. Pass the batch and nothing else; adding "and note anything problematic" reintroduces the satisficing this step removes. How to run it depends on the harness:
 
 - **Named agent registered:** the prompts ship inside this skill, in `$SKILL_DIR/subagents/`. The Claude Code and Cursor plugins register them as named agents, so say "Use the design-inventory subagent on batch 3: `<paths>`".
 - **Other harnesses with subagents:** start a subagent whose instructions are the prompt in `$SKILL_DIR/subagents/design-inventory.md` (the text below its frontmatter), and give it the batch. To keep it as a named agent, save it in Gemini CLI as a Markdown file in `.gemini/agents/` with only `name` and `description` frontmatter (the Claude Code `tools` and `model` values don't apply there), or in Codex as a TOML file in `.codex/agents/` with `name`, `description` and the prompt as `developer_instructions`.
@@ -76,7 +76,7 @@ Read FAMILIES.md, then apply three tests in order:
 
 ## 5. Gate
 
-You can't reliably gate your own findings — by now each one has an advocate. Hand the drafted list to the **design-auditor** subagent (same three routes as above, with `$SKILL_DIR/subagents/design-auditor.md`):
+You can't reliably gate your own findings — by now each one has an advocate. Hand the drafted list to the **design-auditor** subagent, also with a fresh context (same three routes as above, with `$SKILL_DIR/subagents/design-auditor.md`):
 
 > Use the design-auditor subagent on these candidates: `<list>`. Comment mode: `<Trusted|Untrusted>`. Worked suppressions: `$SKILL_DIR/NEGATIVES.md`. Language list: `$SKILL_DIR/LANGUAGE.md`.
 

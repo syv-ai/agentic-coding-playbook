@@ -21,7 +21,7 @@ Before looking for risks, read what is already configured for each harness, at e
 
 ## 3. Assess the risk surface
 
-Read the project rather than assuming. Delegate the sweep to an exploration subagent (`Explore` in Claude Code and Cursor, the `explorer` role in Codex, `codebase_investigator` in Gemini CLI); if your harness has none, keep it targeted. Look for:
+Read the project rather than assuming. Delegate the sweep to an exploration subagent with a fresh context; if your harness has none, keep it targeted. Look for:
 
 - **Data** — connection strings and database config (`.env*`, `docker-compose.yml`, app config). Do they point at remote or production systems, or only local fixtures?
 - **Infrastructure** — Terraform, Kubernetes or Helm, cloud CLIs, deploy scripts, CI/CD that can change production.
@@ -44,11 +44,11 @@ Show one table, and judge coverage against step 2:
 - **Partial** — covered in some harnesses or for some routes but not others (for example, a command deny rule while file reads stay open).
 - **Not covered** — nothing handles it.
 
-If everything is covered, say so, summarise the controls in place, and stop. Asking questions about a setup that already works wastes the developer's time.
+If everything is covered, say so, summarise the controls in place, and stop.
 
 ## 5. Ask about each open finding
 
-For each partial or uncovered finding, ask whether and how to address it. Ask with your harness's question tool (`AskUserQuestion` in Claude Code, `ask_user` in Copilot CLI and Gemini CLI, `askQuestions` in VS Code, `request_user_input` in Codex Plan mode); if it has none, ask in plain text. Batch findings that don't depend on each other; most question tools take three or four questions per call, so split larger batches.
+For each partial or uncovered finding, ask whether and how to address it. Use your harness's question tool, or plain text.
 
 Stay neutral: don't label an option as recommended. Offer only options the team's harnesses actually support, and state each one's trade-off in a clause:
 
@@ -78,7 +78,3 @@ Report what you ran and what came back.
 ## 8. Report
 
 End with the table from step 4, updated with the decision for each finding, the control now in place and whether it was verified. Then say plainly what remains unenforced: harnesses in the team that have no equivalent control (Pi, unless it runs in a container or VM), routes a rule doesn't cover (text-matched command rules can be reworded; shell sandboxes don't cover other tools) and anything the developer chose to leave.
-
-## Related skills
-
-- **setup-syv-skills** recommends running this skill once the repo is ready for agents.

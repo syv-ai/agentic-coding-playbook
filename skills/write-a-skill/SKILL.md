@@ -11,10 +11,10 @@ A skill is a folder with a `SKILL.md` that a future agent loads when a task matc
 
 ## Process
 
-1. **Start from real material.** The user's expertise, a session where the work went well, runbooks, review comments, past failures. Ask what it must handle and where it stops. Ask with your harness's question tool (`AskUserQuestion` in Claude Code, `ask_user` in Copilot CLI and Gemini CLI, `askQuestions` in VS Code, `request_user_input` in Codex Plan mode); if it has none, ask in plain text. Most take three or four questions per call, so split larger batches. Done when you can name two or three realistic tasks the skill must change.
+1. **Start from real material.** The user's expertise, a session where the work went well, runbooks, review comments, past failures. Ask what it must handle and where it stops. Done when you can name two or three realistic tasks the skill must change.
 2. **Watch a baseline.** Run one of those tasks with a fresh agent and no skill, and record what it does. If it already does the task well, stop: there is nothing to write. When revising, the baseline is the current version.
 3. **Draft** the smallest skill that fixes what you saw: `SKILL.md` first, depth in references, scripts for deterministic steps.
-4. **Evaluate** with the same tasks, plus one where the skill shouldn't apply and one small task it should scale down for. See [references/testing.md](references/testing.md).
+4. **Evaluate** with the same tasks, plus one where the skill shouldn't apply and one small task it should scale down for. Repeat each several times, because single runs mislead. Read [references/testing.md](references/testing.md) before evaluating a new skill or a revision.
 5. **Review with the user**: cases covered, gaps, sections too thin or too heavy. Done when they agree it's ready.
 
 ## Structure and frontmatter
@@ -59,7 +59,7 @@ description: Test-driven development with red-green-refactor. Use when implement
 
 ## Writing the body
 
-- **Only what the agent lacks.** Every line costs context on every turn after the skill loads. Cut what the model does by default and what it can look up (`package.json` scripts, `--help`). Keep the unwritten convention, the reason behind a choice, and the gotcha.
+- **Only what the agent lacks.** Every line costs context on every turn after the skill loads. Cut what the model does by default and what it can look up (`package.json` scripts, `--help`, its own tool names). Keep the unwritten convention, the reason behind a choice, and the gotcha. Models improve, so re-run the baseline when revising an old skill and cut what it no longer needs.
 - **A gotchas section** for the specific mistakes you saw in the baseline.
 - **Defaults, not menus.** Name the approach to use and when to switch; a list of five equal options leaves the agent to guess.
 - **Instructions that hold for the whole task:** "run the tests after every edit", not "run the tests". The skill is read once and isn't re-read on later turns.
@@ -71,7 +71,7 @@ Read [references/writing-the-body.md](references/writing-the-body.md) when choos
 
 ## Conventions for this collection
 
-- **Portable first.** Write for any harness. Say "the project's instructions file (AGENTS.md or CLAUDE.md)"; don't assume CLAUDE.md, `.claude/`, `docs/`, GitHub or git unless the project's instructions say so. For questions, use the question-tool sentence in step 1. For exploration: "delegate to an exploration subagent if your harness has one; otherwise keep the exploration narrow."
+- **Portable first.** Write for any harness. Say "the project's instructions file (AGENTS.md or CLAUDE.md)"; don't assume CLAUDE.md, `.claude/`, `docs/`, GitHub or git unless the project's instructions say so. For questions: "ask with your harness's question tool, or in plain text if it has none", without listing each harness's tool name. For exploration: "delegate to an exploration subagent with a fresh context if your harness has one"; some harnesses fork the conversation into a subagent by default, which throws away the clean context it exists for.
 - **Harness features as notes.** `context: fork`, `${CLAUDE_SKILL_DIR}`, hooks and workflows appear only as short "In Claude Code, …" notes beside a portable default.
 - **Reports: artifact if possible, local file otherwise.** A page for a person is published where the harness can (Claude Code's `Artifact` tool) and otherwise written as a self-contained HTML file. Share full absolute paths for anything written for a person to read.
 - **Work with the harness.** For permissions, safety or automation, configure the harness's own features rather than custom hooks, wrappers or shims. If the harness can't do it, say so.
@@ -81,10 +81,6 @@ Read [references/writing-the-body.md](references/writing-the-body.md) when choos
 - **No recap, benefits or social-proof sections.** They cost context and change nothing. A rationale inside a discipline skill is different: it can be what holds the rule under pressure, so test before cutting it.
 - **Self-contained.** Depend only on other skills in this collection, named in bold (use the **tdd** skill), never with `@path` syntax, which force-loads the file.
 - **English bodies**, consistent terms, nothing time-sensitive, one good example rather than several weak ones.
-
-## Testing
-
-Watch a baseline, write the smallest fix, re-run, and repeat each scenario several times because single runs mislead. Check triggering with realistic should- and shouldn't-trigger requests, and output quality with and without the skill. Read [references/testing.md](references/testing.md) before evaluating a new skill or a revision.
 
 ## Review checklist
 
@@ -96,5 +92,4 @@ Watch a baseline, write the smallest fix, re-run, and repeat each scenario sever
 - [ ] Manual-only skills: `disable-model-invocation: true`, `agents/openai.yaml` for Codex, and a description that's safe for Gemini CLI to see
 - [ ] `SKILL.md` around 100 lines, most important first; each reference has a "read when" pointer
 - [ ] Scripts run through their interpreter and work non-interactively
-- [ ] No hard-coded CLAUDE.md, `.claude/`, `docs/`, GitHub or single-harness tool names without a neutral default
-- [ ] Scales down for small tasks; calm tone
+- [ ] Follows the collection conventions above

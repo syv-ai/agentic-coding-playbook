@@ -25,7 +25,7 @@ Three checks carry most of the weight:
 - **The interface is the test surface.**
 - **One adapter = hypothetical seam. Two adapters = real seam.**
 
-If the project keeps a domain glossary (e.g. CONTEXT.md) or architecture decision records (ADRs), let them inform the work: domain language names good seams, and ADRs record decisions not to re-litigate. Neither is required.
+If the project keeps a domain glossary (e.g. GLOSSARY.md or CONTEXT.md) or architecture decision records (ADRs), let them inform the work: domain language names good seams, and ADRs record decisions not to re-litigate. Neither is required.
 
 ## 1. Explore
 
@@ -33,7 +33,7 @@ Read the glossary and any ADRs in the area first.
 
 **Scope before you scan.** Deepening pays off where code keeps changing, so weight the areas that change most. If the user named an area or direction, take it. Otherwise walk back a good stretch of history (for example `git log --since=6.months --name-only --format=`, counted per file or directory) to find the hot spots, and start there. If changes are scattered with no clear hot spot, widen the scan.
 
-Then walk the code — delegate to an exploration subagent if your harness has one (`Explore` in Claude Code and Cursor, the `explorer` role in Codex, `codebase_investigator` in Gemini CLI); otherwise keep the exploration narrow. Explore organically and note where you feel friction:
+Then walk the code — delegate to an exploration subagent with a fresh context window if your harness has one; otherwise keep the exploration narrow. Explore organically and note where you feel friction:
 
 - Where does understanding one concept mean bouncing between many small modules?
 - Where are modules shallow — interface nearly as complex as the implementation?

@@ -9,20 +9,16 @@ Interview me relentlessly about every aspect of this plan until we reach a share
 
 Before the first round, ask me once which way I'd like the questions, with a one-line note on each:
 
-- **Menus**: through your harness's question tool (`AskUserQuestion` in Claude Code, `ask_user` in Copilot CLI and Gemini CLI, `askQuestions` in VS Code, `request_user_input` in Codex Plan mode), recommended answer first. Quick to answer and cleanly recorded, but preset options can steer me toward your assumptions.
+- **Menus**: through your harness's question tool, recommended answer first. Quick to answer, but preset options can steer me toward your assumptions.
 - **Open questions**: plain text, answered in my own words. Slower, but more likely to bring out what I actually think.
 
-Keep to my choice for the rest of the session, and don't ask again if I already chose earlier in it. If your harness has no question tool, use open questions without asking.
-
-With menus, label your recommended answer and put it first, list the other plausible answers as options, and word each question so "yes" accepts your recommendation. With open questions, ask each round as a short numbered list and give your recommendation after each question.
+Keep to my choice for the session. If your harness has no question tool, use open questions without asking. Either way, word each question so "yes" accepts your recommendation.
 
 ## Work the tree in rounds
 
-The **frontier** is every decision whose prerequisites are already settled: the questions you can ask now without guessing at answers you haven't heard yet. Ask the whole frontier in one round. Most question tools take three or four questions per call, so split a larger round across calls. A question that depends on another question still open belongs to a later round, not this one.
+The **frontier** is every decision whose prerequisites are already settled. Ask the whole frontier in one round; a question that depends on one still open belongs to a later round. After each round of answers, recompute the frontier and ask the next.
 
-Each round of answers reshapes the tree: settled decisions unblock the questions that depended on them. Recompute the frontier and ask the next round.
-
-**Finding facts is your job, never mine.** When a frontier question needs a fact from the code or the environment, look it up, or send an exploration subagent if your harness has one, instead of asking me. Don't block on it: only the questions downstream of a running lookup wait; ask the rest of the frontier now. The decisions are mine: put each to me and wait.
+**Finding facts is your job, never mine.** When a frontier question needs a fact from the code or the environment, look it up, or send a subagent with a fresh context window if your harness has them, instead of asking me. Don't block on it: only the questions downstream of a running lookup wait; ask the rest of the frontier now. The decisions are mine: put each to me and wait.
 
 **You're done when the frontier is empty**: every branch visited, nothing silently assumed. Don't act on the plan until I confirm we've reached a shared understanding.
 
@@ -35,7 +31,7 @@ Each round of answers reshapes the tree: settled decisions unblock the questions
 
 ## Keep the glossary current
 
-If the project keeps a domain glossary (for example a CONTEXT.md, or a glossary section in its docs or instructions file), update it as terms get settled, right when each term is resolved rather than in a batch at the end. Keep it a glossary and nothing else: no implementation details, specs or scratch notes. If the project has no glossary, don't create one unless I ask.
+If the project keeps a domain glossary (a GLOSSARY.md or CONTEXT.md, or a glossary section in its docs or instructions file), update it right when each term is settled rather than in a batch at the end. When a definition mentions another glossary term, bold it and let the sentence say how the two relate ("A request for payment for an **Order**, sent to its **Customer**"). Keep it a glossary and nothing else: no implementation details, specs or scratch notes. If the project has no glossary, don't create one unless I ask.
 
 ## Offer ADRs sparingly
 
