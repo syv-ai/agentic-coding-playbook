@@ -20,7 +20,7 @@ Every handoff loses something: the next agent gets your summary, not the reasoni
 
 Some harnesses can fork the conversation itself, which keeps the full history instead of a summary: in Claude Code, `/fork` (or `/subtask` for a side task, in recent versions); in Codex, `codex fork`; in Pi, `/fork` or `/clone`. Use those when the next session runs in the same harness and needs everything said so far.
 
-Save the document to the OS temp directory (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows), unless the project's instructions file (AGENTS.md or CLAUDE.md) says where such documents go. Give the user the file's full absolute path, resolved (for example with `realpath`) rather than `$TMPDIR/…`, `~` or a relative path, so they can open it and pass it to the next session. If the next session won't run on this machine (a cloud session, a teammate's laptop), put the document where it can reach it instead: on the working branch, or pasted into the task itself.
+Save the document in a shared `handoffs` folder in the OS temp directory (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows), with a name that says what it is (`handoffs/checkout-redesign.md`). Don't write it into the repo or commit a copy. If the next session won't run on this machine (a cloud session, a teammate's laptop), paste the document's content into that task instead.
 
 Before writing, ask the user the questions whose answers would make the next session clearer: decisions still open, priorities between remaining tasks, what is out of scope, constraints or context that never made it into the conversation. Ask with your harness's question tool; if it has none, ask in plain text. Ask only what the conversation and repo cannot answer, skip this step when nothing is unclear, and fold the answers into the document.
 
@@ -33,3 +33,13 @@ If this session was harder than it should have been, suggest that the user run t
 Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
 
 If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+
+## Deliver it
+
+When the document is ready, end your message with one line the user can copy and paste as the next session's first prompt, using the file's full absolute path, resolved (for example with `realpath`), never a relative path or `$TMPDIR/…`:
+
+```
+Read @/tmp/handoffs/checkout-redesign.md
+```
+
+Don't summarise the handoff in the conversation: nothing you write here carries over to the next session, so it is work done twice. Before the line, add a few lines only if there is something the user needs to know before clearing this session (a decision still theirs to make, something left running, uncommitted work). Otherwise the line is the whole message.
