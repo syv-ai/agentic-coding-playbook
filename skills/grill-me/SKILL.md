@@ -20,7 +20,7 @@ Keep to my choice for the session. If your harness has no question tool, use ope
 
 The **frontier** is every decision whose prerequisites are already settled. Ask the whole frontier in one round; a question that depends on one still open belongs to a later round. After each round of answers, recompute the frontier and ask the next.
 
-**Finding facts is your job, never mine.** When a frontier question needs a fact from the code or the environment, look it up, or send a subagent with a fresh context window if your harness has them, instead of asking me. Don't block on it: only the questions downstream of a running lookup wait; ask the rest of the frontier now. The decisions are mine: put each to me and wait.
+**Finding facts is your job, never mine.** When a frontier question needs a fact from the code or the environment, look it up, or send a subagent with a fresh context window if your harness has them, instead of asking me. The decisions are mine: put each to me and wait.
 
 **You're done when the frontier is empty**: every branch visited, nothing silently assumed. Then list the decisions we reached and ask me to confirm them. Don't start implementing until I do.
 
