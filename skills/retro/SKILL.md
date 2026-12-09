@@ -31,6 +31,7 @@ Every candidate cites a specific moment in the session: what happened, and rough
 | **Instructions file bloat** | The instructions file is large, or steered the agent badly. | Move steering that belongs in a check or in review standards out of the file, and delete lines that don't change what the agent does. |
 | **Tool economy** | A tool call cost a lot for what it returned, or a CLI or MCP server is token-heavy. | A narrower command, a flag that trims output, a wrapper script, or a different tool. |
 | **Information access** | The agent needed information it couldn't reach. | Tee the dev server's log to a file the agent can read, give read-only access to a service, document where the logs are. |
+| **Skills** | A skill the agent followed steered it wrong, missed a step, or was the cause of the friction, including this collection's skills. | The skill itself, at its source. A project or user skill is edited in place. A skill from a plugin goes back upstream: propose the change to the plugin's repository (a pull request or an issue), not a local copy that drifts from it. Keep what only fits this project in a local skill that builds on the upstream one. |
 
 The instructions file loads into every session, so a repeated mistake rarely earns a new line there: each line competes with the rest and goes stale as the code changes. Prefer a check that fails, then a review standard read at review time. The instructions file is mainly for pointers.
 
@@ -47,7 +48,7 @@ Then ask which to apply, with your harness's question tool or in plain text.
 
 ## 4. Apply only what was chosen
 
-Apply the chosen candidates and nothing else. A new check is code: run it against the whole repo before letting it block anything, and fix or narrow it if it fails on code that is fine. Report each change with its full path.
+Apply the chosen candidates and nothing else. A change to a plugin's skill is made in the plugin's own repository, on a branch, ready as a pull request; ask before pushing it. A new check is code: run it against the whole repo before letting it block anything, and fix or narrow it if it fails on code that is fine. Report each change with its full path.
 
 ## Limits
 
