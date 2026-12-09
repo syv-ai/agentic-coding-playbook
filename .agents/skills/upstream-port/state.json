@@ -24,7 +24,34 @@
         "skills/engineering/setup-matt-pocock-skills": ["setup-syv-skills"],
         "skills/misc/setup-pre-commit": ["setup-syv-skills"]
       },
-      "considered": {}
+      "considered": {
+        "skills/engineering/ask-matt": { "verdict": "Not adopted", "reason": "A router over the upstream repo's own skills; meaningless for our collection.", "at": "9169c92" },
+        "skills/engineering/code-review": { "verdict": "Not adopted", "reason": "Standards-plus-spec review in parallel subagents. executing-plans already requires a fresh-context review of the diff against plan and spec, and harnesses ship review commands.", "at": "9169c92" },
+        "skills/engineering/codebase-design": { "verdict": "Not adopted", "reason": "Deep-module vocabulary; improve-codebase-architecture and improve-code-design already carry it.", "at": "9169c92" },
+        "skills/engineering/domain-modeling": { "verdict": "Not adopted", "reason": "GLOSSARY/ADR upkeep; grill-me already folds in the glossary idea and project conventions live in the instructions file.", "at": "9169c92" },
+        "skills/engineering/implement": { "verdict": "Not adopted", "reason": "Thin wrapper over the upstream spec/ticket flow; executing-plans and work-autonomously cover implementation.", "at": "9169c92" },
+        "skills/engineering/implement-spec": { "verdict": "Not adopted", "reason": "Same as implement: tied to upstream /to-spec and /to-tickets commands; covered by executing-plans.", "at": "9169c92" },
+        "skills/engineering/pr": { "verdict": "Not adopted", "reason": "PR-body guidance tied to one maintainer's conventions; PR format belongs in the project instructions file.", "at": "9169c92" },
+        "skills/engineering/research": { "verdict": "Watch", "reason": "Primary-source research delegated to a background agent is a plausible gap, but it writes into upstream's own repo layout; revisit when it can be made layout-agnostic.", "at": "9169c92" },
+        "skills/engineering/triage": { "verdict": "Not adopted", "reason": "Issue-triage state machine for maintainers of a public repo; outside the planning-to-handoff scope.", "at": "9169c92" },
+        "skills/engineering/wayfinder": { "verdict": "Watch", "reason": "Decision-ticket map for work too big for one session overlaps track-work and handoff; watch whether it proves distinct.", "at": "9169c92" },
+        "skills/engineering/wizard": { "verdict": "Not adopted", "reason": "Generates bash wizards for human-only steps; narrow, and a harness can walk a user through such steps directly.", "at": "9169c92" },
+        "skills/in-progress/chief-of-staff": { "verdict": "Watch", "reason": "In upstream in-progress/; subagent delegation plus a dated wiki. Overlaps work-autonomously and handoff.", "at": "9169c92" },
+        "skills/in-progress/claude-handoff": { "verdict": "Not adopted", "reason": "In in-progress/ and tied to Claude background agents; handoff is the portable version.", "at": "9169c92" },
+        "skills/in-progress/loop-me": { "verdict": "Not adopted", "reason": "In in-progress/; workspace-specific workflow interviews, tied to one person's setup.", "at": "9169c92" },
+        "skills/in-progress/perfect-docs": { "verdict": "Watch", "reason": "In in-progress/; documentation-site target state for libraries. Out of scope for now; revisit if it matures.", "at": "9169c92" },
+        "skills/in-progress/setup-ts-deep-modules": { "verdict": "Not adopted", "reason": "In in-progress/; TypeScript and dependency-cruiser specific.", "at": "9169c92" },
+        "skills/in-progress/software-factory": { "verdict": "Not adopted", "reason": "In in-progress/; shared language for one design of a software factory.", "at": "9169c92" },
+        "skills/in-progress/writing-beats": { "verdict": "Not adopted", "reason": "Prose-writing workflow; outside the coding collection.", "at": "9169c92" },
+        "skills/in-progress/writing-fragments": { "verdict": "Not adopted", "reason": "Prose-writing workflow; outside the coding collection.", "at": "9169c92" },
+        "skills/in-progress/writing-shape": { "verdict": "Not adopted", "reason": "Prose-writing workflow; outside the coding collection.", "at": "9169c92" },
+        "skills/misc/migrate-to-shoehorn": { "verdict": "Not adopted", "reason": "Specific to the @total-typescript/shoehorn library.", "at": "9169c92" },
+        "skills/misc/scaffold-exercises": { "verdict": "Not adopted", "reason": "Course-exercise scaffolding for the upstream author's teaching repos.", "at": "9169c92" },
+        "skills/productivity/teach": { "verdict": "Not adopted", "reason": "Teaching the user a concept; not part of the build workflow.", "at": "9169c92" },
+        "skills/productivity/to-questionnaire": { "verdict": "Not adopted", "reason": "Turns open decisions into a questionnaire for someone else; brainstorming and grill-me cover deciding with the user.", "at": "9169c92" },
+        "skills/productivity/wait-what": { "verdict": "Not adopted", "reason": "A one-line \"re-pitch your last message\" prompt; too small to be a skill.", "at": "9169c92" },
+        "skills/productivity/writing-for-agents": { "verdict": "Watch", "reason": "Guidance for writing skills and AGENTS.md. write-a-skill already covers skills; check later for anything it lacks on instructions files.", "at": "9169c92" }
+      }
     },
     "obra/superpowers": {
       "url": "https://github.com/obra/superpowers",
@@ -43,7 +70,16 @@
         "skills/receiving-code-review": ["receiving-code-review"],
         "skills/writing-skills": ["write-a-skill"]
       },
-      "considered": {}
+      "considered": {
+        "skills/diagnosing-superpowers": { "verdict": "Not adopted", "reason": "Diagnoses sessions of the superpowers plugin and builds bug reports for its maintainers; specific to that tool. retro covers general session review.", "at": "v7.0.2" },
+        "skills/dispatching-parallel-agents": { "verdict": "Already covered", "reason": "work-autonomously section 3 already delegates independent work to subagents with full briefs.", "at": "v7.0.2" },
+        "skills/finishing-a-development-branch": { "verdict": "Already covered", "reason": "executing-plans offers the integration options when it reports the finished work.", "at": "v7.0.2" },
+        "skills/requesting-code-review": { "verdict": "Already covered", "reason": "executing-plans requires a fresh-context reviewer subagent on the diff, with plan, spec and deviations.", "at": "v7.0.2" },
+        "skills/subagent-driven-development": { "verdict": "Already covered", "reason": "executing-plans (subagent route) and work-autonomously already run tasks through subagents with review.", "at": "v7.0.2" },
+        "skills/using-git-worktrees": { "verdict": "Not adopted", "reason": "Workspace isolation is handled natively by harnesses; the skill mostly wraps git commands.", "at": "v7.0.2" },
+        "skills/using-superpowers": { "verdict": "Not adopted", "reason": "Bootstrap for the superpowers plugin itself; meaningless without it.", "at": "v7.0.2" },
+        "skills/verification-before-completion": { "verdict": "Already covered", "reason": "executing-plans step 4 and section 3 require fresh evidence from this session before marking done; systematic-debugging step 7 says to show evidence rather than claim a fix. A standalone skill would restate this; revisit if ad-hoc work outside those flows shows the gap.", "at": "v7.0.2" }
+      }
     }
   }
 }
