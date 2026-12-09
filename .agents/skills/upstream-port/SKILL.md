@@ -39,6 +39,8 @@ The upstream's reason is usually stated in the commit message or changelog entry
 - **Watch**: promising but not ready, for example still in an upstream `in-progress/` folder or changing every week.
 - **Not adopted**: say why (outside the collection's scope, tied to one harness or one person's setup, duplicates ours without improving on it).
 
+Keep a running list of verdicts in `.upstream-report/verdicts.json`, one object per verdict with `upstream`, `skill` and `verdict`. The pull request's counts come from tallying that file with a command; never count by hand, because hand counts have been wrong.
+
 A verdict recorded in `considered` is a starting point, not a ruling: when that skill changed again, look at whether the change answers the old reason.
 
 **Removed or moved upstream skills that we map.** Find the successor (a renamed folder, or a skill it was merged into), update the `map`, and judge the successor's changes as above.
@@ -64,11 +66,32 @@ If every verdict is a skip, still open the pull request: it then changes only `s
 
 Work on a branch named `upstream-port/<YYYY-MM-DD>` from the default branch, commit, push it and open the pull request against the default branch. Don't merge it, tag, or create a release. Title: `Upstream port: <one-line summary>`, with the version when it changes (`Skills v1.2.5: upstream port …`).
 
-The description is for a reviewer who has not read the upstream changes. Use these sections, leaving out any that would be empty:
+The description is for a reviewer who has not read the upstream changes. Link every upstream skill you name to its `SKILL.md` at the commit or tag in `last_checked`: `<url from state.json>/blob/<ref>/<skill folder>/SKILL.md`. An upstream commit or PR links to its own page instead. Use these sections, leaving out any that would be empty:
 
 ```markdown
-## Summary
-Upstream ranges checked (from → to, per upstream) and the number of changes per verdict.
+I've diffed our upstream plugins (since <last_checked_label of the previous run>) against syv-skills. Here are the results:
+
+| Upstream | Range | State |
+|---|---|---|
+| [mattpocock/skills](<url>) | `<from>` → `<to>` (<label>) | Unchanged, or <n> changes |
+| [obra/superpowers](<url>) | `<from>` → `<to>` | Unchanged, or <n> changes |
+
+<One sentence on what that means: nothing changed upstream so nothing was ported, or what was.
+With `--full`, say the report also listed N skills that never had a verdict, and that each now has one in `state.json`.>
+
+## Verdicts
+Tallied from verdicts.json, not by hand. Every verdict appears, with 0 where it applies to none.
+
+- N Adopt
+- N Merge into ours
+- N Switch
+- N Port
+- N Already covered
+- N Does not apply
+- N Watch
+- N Not adopted
+
+(mattpocock: N skills; superpowers: N.)
 
 ## Needs your decision
 Each proposed Switch, and any Adopt you were unsure of: what upstream offers, what ours does, your recommendation and what the change would involve.
@@ -84,11 +107,14 @@ One row per change, linking the upstream PR or commit, with the upstream's reaso
 Per skill: what gap it fills, what was adapted, its commit.
 
 ## Not ported
-| Upstream change or skill | Verdict | Why |
-Already covered, does not apply, watch and not adopted, each with its reason.
+| Plugin | Upstream skill | Verdict | Why |
+|---|---|---|---|
+| mattpocock | [`research`](<link>), [`wayfinder`](<link>) | Watch | One shared reason per row; group skills that share a verdict and reason. |
+
+Skills not in the table were Not adopted (out of scope, tied to the upstream's own tooling or one person's setup, or already carried by ours); each reason is in `state.json`.
 
 ## Testing
-The checks you ran and their result. Say plainly that no behaviour evals were run, if none were.
+The checks you ran and their result. Say plainly that no behaviour evals were run, if none were. If a check could not run, say which and why.
 
 ## After merging
 Tag and release steps from AGENTS.md, when the version changed.

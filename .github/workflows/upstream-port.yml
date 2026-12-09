@@ -66,4 +66,4 @@ jobs:
           claude_args: >-
             --max-turns 200
             --permission-mode default
-            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git:*),Bash(gh pr create:*),Bash(gh pr list:*),Bash(node scripts/sync-manifests.mjs:*),Bash(claude plugin validate:*),Bash(date:*),Bash(ls:*)"
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git:*),Bash(gh pr create:*),Bash(gh pr list:*),Bash(node scripts/sync-manifests.mjs:*),Bash(claude plugin validate:*),Bash(date:*),Bash(ls:*),Bash(node:*),Bash(jq:*),Bash(cat:*),Bash(grep:*),Bash(wc:*),Bash(sort:*),Bash(uniq:*),Bash(head:*),Bash(tail:*),Bash(diff:*),Bash(mkdir:*),Bash(cp:*),Bash(mv:*)"
