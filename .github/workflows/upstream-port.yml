@@ -78,7 +78,7 @@ jobs:
           claude_args: >-
             --max-turns 200
             --permission-mode default
-            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git:*),Bash(gh pr create:*),Bash(gh pr list:*),Bash(node scripts/sync-manifests.mjs:*),Bash(claude plugin validate:*),Bash(date:*),Bash(ls:*),Bash(node:*),Bash(jq:*),Bash(cat:*),Bash(grep:*),Bash(wc:*),Bash(sort:*),Bash(uniq:*),Bash(head:*),Bash(tail:*),Bash(diff:*),Bash(mkdir:*),Bash(cp:*),Bash(mv:*)"
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git:*),Bash(gh pr create:*),Bash(gh pr list:*),Bash(node scripts/sync-manifests.mjs:*),Bash(claude plugin validate:*),Bash(date:*),Bash(ls:*),Bash(node:*),Bash(jq:*),Bash(cat:*),Bash(grep:*),Bash(wc:*),Bash(sort:*),Bash(uniq:*),Bash(head:*),Bash(tail:*),Bash(diff:*),Bash(mkdir:*),Bash(cp:*),Bash(mv:*),Bash(cd:*),Bash(rm:*),Bash(touch:*),Bash(sed:*),Bash(echo:*),Bash(find:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr edit:*)"
 
       # The transcript is not in the job log; keep it so a run that ends
       # without a PR can be diagnosed.
