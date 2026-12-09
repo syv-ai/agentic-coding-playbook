@@ -7,18 +7,28 @@ description: Evaluates code review feedback against the codebase before acting o
 
 Review feedback is a set of claims to check, not a list of orders. Read all of it before changing anything, verify each item against the code, then fix it, ask about it, or push back with evidence. Implement one item at a time and run the relevant tests after each.
 
-## Clarify first
+## Resolve uncertainty before asking
 
-If any item is unclear, ask about it before implementing any of them, with your harness's question tool or in plain text. Items are often related, and partial understanding leads to a fix for the wrong thing.
+When asked to address feedback, fix verified, low-risk, in-scope defects without
+asking whether to proceed. A review-only request does not authorise edits. Inspect
+the code, tests and project decisions to resolve technical uncertainty yourself.
+Ask only when unresolved intent, a material scope or behaviour change, meaningful
+risk, or consequential permission requires a user decision, using your harness's
+question tool or plain text. Pause the affected item and anything that depends on
+it, not independent fixes.
 
-> "Items 1, 2, 3 and 6 are clear. For 4 and 5: do you mean the retry limit per request or per session?"
+> "The code and requirements do not establish whether the retry limit is per
+> request or per session. Which behaviour do you want? The independent fixes are
+> complete."
 
 ## Weigh the source
 
 - **The user:** trusted on intent. Still check scope and technical claims against the code, and say so if a request conflicts with something they decided earlier.
 - **External reviewers, reviewer agents and tools:** useful, but they may lack context. Check that the suggestion is correct for this codebase, doesn't break existing behaviour, and works on the platforms and versions the project supports. If the current implementation looks deliberate, find out why before replacing it.
 
-If you can't verify a claim, say so and ask whether to investigate or leave it.
+If you can't verify a claim, investigate within the task's scope and permissions.
+If it remains unverified, report the evidence and leave it unchanged; ask only when
+a user decision or additional permission is needed to continue.
 
 ## Don't chase every finding
 
@@ -28,13 +38,15 @@ A reviewer's severity label is advice. Grade each finding by what a user would g
 
 When a reviewer asks to "implement this properly" (metrics, configuration, export options), search for real usage first. Capability nobody uses is its own defect.
 
-> "Nothing calls this endpoint. Remove it instead? Or is there a caller I'm missing?"
+> "No callers found in the repository. Adding export options is not justified by
+> current usage; leaving the endpoint unchanged."
 
 ## Push back with evidence
 
 Push back when a suggestion breaks existing behaviour, adds unused features, is wrong for this stack, or contradicts a decision the user made. Point at code, tests or documentation rather than opinion, and involve the user when the disagreement is architectural.
 
-> "Checked: the build targets 10.15, and this API needs 13. The legacy path stays. The bundle id it uses is wrong, though. Fix that, or drop pre-13 support?"
+> "Checked: the build targets 10.15, and this API needs 13. The legacy path stays.
+> Fixed the incorrect bundle id without changing supported platforms."
 
 Leave a contested item unchanged until the reviewer or user answers, and carry on with the others. If you pushed back and turn out to be wrong, say so in a line and fix it.
 
