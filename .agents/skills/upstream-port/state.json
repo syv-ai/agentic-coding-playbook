@@ -5,7 +5,7 @@
       "track": "branch",
       "ref": "main",
       "last_checked": "9169c92c5e536f285f006f878095963b4afc675e",
-      "last_checked_label": "v1.3.2 + main at 2026-12-08",
+      "last_checked_label": "v1.3.2 + main @ 9169c92 (2026-12-08)",
       "skills_root": "skills",
       "why_files": ["CHANGELOG.md", ".changeset"],
       "map": {

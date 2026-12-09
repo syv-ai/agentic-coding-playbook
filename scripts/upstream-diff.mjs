@@ -106,7 +106,17 @@ for (const [name, cfg] of Object.entries(state.upstreams)) {
     );
   }
   targetSha = git(dir, "rev-parse", `${target}^{commit}`);
-  const targetLabel = cfg.track === "release" ? target : `${cfg.ref} @ ${targetSha.slice(0, 7)}`;
+  // For a branch, name the latest release it contains and the commit date,
+  // so the label reads like "v1.3.2 + main @ 9169c92 (2026-12-08)".
+  let targetLabel = target;
+  if (cfg.track !== "release") {
+    let tag = "";
+    try {
+      tag = git(dir, "describe", "--tags", "--abbrev=0", targetSha);
+    } catch {}
+    const date = git(dir, "show", "-s", "--format=%ad", "--date=short", targetSha);
+    targetLabel = `${tag ? `${tag} + ` : ""}${cfg.ref} @ ${targetSha.slice(0, 7)} (${date})`;
+  }
   targets[name] = {
     last_checked: cfg.track === "release" ? target : targetSha,
     last_checked_label: targetLabel,
