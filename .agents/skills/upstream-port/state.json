@@ -1,0 +1,49 @@
+{
+  "upstreams": {
+    "mattpocock/skills": {
+      "url": "https://github.com/mattpocock/skills",
+      "track": "branch",
+      "ref": "main",
+      "last_checked": "9169c92c5e536f285f006f878095963b4afc675e",
+      "last_checked_label": "v1.3.2 + main at 2026-12-08",
+      "skills_root": "skills",
+      "why_files": ["CHANGELOG.md", ".changeset"],
+      "map": {
+        "skills/productivity/grill-me": ["grill-me"],
+        "skills/productivity/grilling": ["grill-me"],
+        "skills/engineering/grill-with-docs": ["grill-me"],
+        "skills/engineering/to-spec": ["track-work"],
+        "skills/engineering/to-tickets": ["track-work"],
+        "skills/engineering/prototype": ["prototype"],
+        "skills/engineering/tdd": ["tdd"],
+        "skills/engineering/diagnosing-bugs": ["systematic-debugging"],
+        "skills/engineering/improve-codebase-architecture": ["improve-codebase-architecture"],
+        "skills/productivity/handoff": ["handoff"],
+        "skills/engineering/retro": ["retro"],
+        "skills/misc/git-guardrails-claude-code": ["guardrails"],
+        "skills/engineering/setup-matt-pocock-skills": ["setup-syv-skills"],
+        "skills/misc/setup-pre-commit": ["setup-syv-skills"]
+      },
+      "considered": {}
+    },
+    "obra/superpowers": {
+      "url": "https://github.com/obra/superpowers",
+      "track": "release",
+      "tag_pattern": "^v\\d+\\.\\d+\\.\\d+$",
+      "last_checked": "v7.0.2",
+      "last_checked_label": "v7.0.2",
+      "skills_root": "skills",
+      "why_files": ["RELEASE-NOTES.md"],
+      "map": {
+        "skills/brainstorming": ["brainstorming"],
+        "skills/writing-plans": ["writing-plans"],
+        "skills/executing-plans": ["executing-plans"],
+        "skills/test-driven-development": ["tdd"],
+        "skills/systematic-debugging": ["systematic-debugging"],
+        "skills/receiving-code-review": ["receiving-code-review"],
+        "skills/writing-skills": ["write-a-skill"]
+      },
+      "considered": {}
+    }
+  }
+}
