@@ -13,10 +13,15 @@ You own this task end to end: planning, the design decisions that come up during
 
 1. **Find the input.** Use the plan, spec or PRD the user passed. If there is none, ask for it. If what you get is a rough idea rather than a spec, suggest **brainstorming** or **writing-plans** first: autonomy on an undefined goal produces confident work on the wrong thing.
 2. **Understand the ground.** Delegate exploration of the affected code to subagents (see §3) and get back a compact map: the modules involved, the existing patterns for this kind of change, the tests, and the verification commands. The **zoom-out** skill describes the shape of that map.
-3. **Ask once, in one batch, before turning on any autonomous mode.** Once Copilot CLI's autopilot is running, it answers the agent's questions with its own best guess, and Codex offers its question tool only in Plan mode by default. Use your harness's question tool, or plain text. Ask only what the code, a reasonable assumption or established practice can't settle: product intent, scope edges, trade-offs only the user can weigh, and actions that need their permission (see §5). If nothing qualifies, say so and start.
-4. **Make sure routine work won't stall on permission prompts.** Confirm with the user that the harness can run the routine commands this task needs without asking: auto mode in Claude Code (`--permission-mode auto`, which still blocks risky actions), `approvals_reviewer = "auto_review"` with the `on-request` approval policy in Codex, the Auto-review run mode in Cursor, `/allow-all` or autopilot in Copilot CLI. The stop-for list in §5 still applies whatever the harness allows.
-5. **Set the goal** if the harness has a goal command (`/goal` in Claude Code and Codex; in Copilot CLI `/goal` starts autopilot with an objective): use the plan's end-to-end verification as the goal.
-6. **Keep the machine awake**, or run in the cloud. See §6.
+3. **Settle the done gate:** what must hold before this work counts as done. Propose it from what the project already has, and put it in the kick-off batch for the user to confirm or correct. The gate has two parts:
+   - **The check command:** one command that exits non-zero when the work isn't ready. Look for the one the project already runs: a `preflight.sh`, `ci.sh` or `check.sh`, `make check`, a `check` script in the package manifest, or the steps in the CI workflow. If the user names a script, use exactly that. If there is none, propose one that chains the project's test, lint, typecheck and build commands, and with the user's agreement add it to the repo as the first commit, since it outlives this run.
+   - **The review:** what review the change needs before it's done. The default is a fresh-context review of the whole diff against the plan (§5). Ask whether the project or the user wants more: a design pass with **improve-code-design**, a test pass with **review-tests**, a security review, the harness's own review command, or a human reviewer on the pull request. Check AGENTS.md, CLAUDE.md, CONTRIBUTING and the pull-request template for review rules first.
+
+   Ask also how to enforce the gate: by these instructions alone, a goal command, a stop hook that runs the check command, or CI on a pull request. Only the last two are deterministic; [GATE.md](GATE.md) explains the options and sets up the stop hook. Write the agreed gate at the top of `design-decisions.md` (format in [DECISIONS.md](DECISIONS.md)), and if the user chose the stop hook, set it up before starting work.
+4. **Ask once, in one batch, before turning on any autonomous mode.** Once Copilot CLI's autopilot is running, it answers the agent's questions with its own best guess, and Codex offers its question tool only in Plan mode by default. Use your harness's question tool, or plain text. Besides the done gate, ask only what the code, a reasonable assumption or established practice can't settle: product intent, scope edges, trade-offs only the user can weigh, and actions that need their permission (see §5).
+5. **Make sure routine work won't stall on permission prompts.** Confirm with the user that the harness can run the routine commands this task needs without asking: auto mode in Claude Code (`--permission-mode auto`, which still blocks risky actions), `approvals_reviewer = "auto_review"` with the `on-request` approval policy in Codex, the Auto-review run mode in Cursor, `/allow-all` or autopilot in Copilot CLI. The stop-for list in §5 still applies whatever the harness allows.
+6. **Set the goal** if the harness has a goal command (`/goal` in Claude Code and Codex; in Copilot CLI `/goal` starts autopilot with an objective). Make the whole done gate the goal, not just the tests, for example: `<check command> exits 0 on the final tree, and a fresh-context review of the full diff is recorded in design-decisions.md with no open Critical or Important findings`. A goal command is judged by a model, so it keeps the loop going but is not a deterministic gate; [GATE.md](GATE.md) covers the parts that are.
+7. **Keep the machine awake**, or run in the cloud. See §6.
 
 From here on, work without check-ins.
 
@@ -53,7 +58,14 @@ If accidental complexity is in the way (duplicated logic you would have to chang
 
 ## 5. Execute and verify
 
-Follow the **executing-plans** skill for the task loop, verification, and the final review against the plan. Use **tdd** (test first) where a task has a testable seam and **systematic-debugging** (find the root cause) when a failure isn't obvious. Three differences apply in autonomous mode:
+Follow the **executing-plans** skill for the task loop, verification, and the final review against the plan. Use **tdd** (test first) where a task has a testable seam and **systematic-debugging** (find the root cause) when a failure isn't obvious. The done gate adds these rules:
+
+- **Run the check command after every task**, not only at the end, and don't start the next task while it fails. Send long output to a file and read its tail.
+- **Review each task on long plans.** When the plan has more than about five tasks, give each finished task to a fresh-context reviewer before starting the next one. It checks only that the task matches its plan text and that the planned tests exist. Problems caught per task stay small, and the final review doesn't drown in them.
+- **The final review covers the whole diff of the final tree**, as executing-plans §4 describes, plus every extra review the gate names, each from a fresh-context reviewer. Give reviewers the diff, the plan, the spec and `design-decisions.md`, and not your own summary of the work: a reviewer handed your account of it tends to confirm it. Ask it to read the changed code and tests itself, and to run the check command if it doubts a claim.
+- **Record the review** in `design-decisions.md` (format in [DECISIONS.md](DECISIONS.md)): which reviews ran, the commit they reviewed, and what happened to each finding. Commit the work before the final review, so the record names exactly the code that was reviewed; local commits on the working branch need no permission. After fixing findings, run the check command again. If the fixes went beyond the findings' own scope, have the fix diff reviewed too.
+
+Three more differences apply in autonomous mode:
 
 - **Blockers and ambiguities don't stop you.** Choose the most reasonable option, log it, and carry on. Mark anything you're unsure of as *provisional* in the log so the user reviews it first.
 - **Record plan deviations and "Declined to judge" outcomes** in `design-decisions.md` (format in [DECISIONS.md](DECISIONS.md)), not in a separate progress record.
@@ -77,10 +89,11 @@ On a long local run, also watch the machine's health, since a full disk or exhau
 
 ## 7. Finish
 
-1. Stop `caffeinate` (`kill <pid>`) and the health check, and remove what agents left behind.
-2. Report: what was built, the verification evidence (the commands you ran and their output), what you refactored first and why, open or provisional decisions, and anything deferred. Give the full absolute path of `design-decisions.md` and point to its provisional entries first. If the run hit the same trouble repeatedly, suggest the user run the **retro** skill on this session.
-3. Offer the integration options (merge, open a pull request, or leave the branch) as **executing-plans** describes.
+1. **Hold the done gate.** The work is done only when the check command exits 0 on the final tree, every review the gate names is recorded against that tree, and no Critical or Important finding is open. If a gate can't be met (§5's stop-for list), say so at the top of the report instead of calling the work done.
+2. Stop `caffeinate` (`kill <pid>`), the health check and any gate hook you added, and remove what agents left behind.
+3. Report: what was built, the gate evidence (the check command, its exit code and the tail of its output, run on the final tree in this session), the review record (each review that ran and each finding's outcome), what you refactored first and why, open or provisional decisions, and anything deferred. Give the full absolute path of `design-decisions.md` and point to its provisional entries first. If the run hit the same trouble repeatedly, suggest the user run the **retro** skill on this session.
+4. Offer the integration options (merge, open a pull request, or leave the branch) as **executing-plans** describes. If the gate includes CI or a human reviewer, a pull request is where that part runs.
 
 ## Scale to the task
 
-If the plan has only a few steps, skip the delegation and the caffeinate step and just do the work, but still log any decision you made on the user's behalf.
+If the plan has only a few steps, skip the delegation, the per-task reviews and the caffeinate step and just do the work, but still log any decision you made on the user's behalf, and still hold the done gate: the check command passes and the final review is recorded.
