@@ -9,6 +9,12 @@ Find the cause before changing code. The core of this skill is the feedback loop
 
 ## Scale to the bug
 
+A debugging or implementation request authorises clear, low-risk, in-scope bug
+fixes without another approval checkpoint; a diagnosis-only request does not
+authorise edits. Resolve technical uncertainty through investigation. Ask only
+when unresolved intent, a material scope or behaviour change, meaningful risk, or
+consequential permission requires a user decision.
+
 If the cause is already clear (the error names the line, the fix fits in one sentence) and a test covers the area, skip the steps: write or extend a test that fails, fix, watch it pass. Use the full process when the cause is unclear, the bug is intermittent, or a first fix didn't work.
 
 ## Keep a debug log
@@ -72,9 +78,22 @@ Tag every line you add (for example `[DEBUG-a4f2]`) so cleanup is one search. To
 
 Turn the minimised repro into a test at a seam that reproduces the real triggering pattern; use the **tdd** skill's red-green loop. A test too shallow to trigger the bug gives false confidence, and if no such seam exists, record that as a finding. Watch the test fail first. If you forced the red by changing code or a fixture, diff against a pristine copy to prove the change landed. Then apply one fix at the root cause, with no bundled refactoring.
 
-Leave existing tests alone: don't weaken, skip, delete or edit a test to make it pass, and don't special-case test inputs in the code. If a test looks wrong, stop and ask the user. Flagging it for a human is always an acceptable way out; a test changed to go green is not.
+Don't weaken, skip or delete tests to hide a failure, or special-case test inputs
+in production code. If a test looks wrong, check its expectation against the
+requirements and public behaviour. Correct a demonstrably stale or incorrect test
+within scope while preserving meaningful coverage; do not infer the expected
+result from the implementation alone. Ask only when the intended behaviour
+remains unresolved or changing it needs a user decision.
 
-**If the fix doesn't hold,** revert it, note it in the debug log, and return to step 4 with the new evidence (to step 2 if the repro itself was wrong). **After two failed fixes, stop.** Repeated failures usually mean the approach or the architecture is wrong, not the latest hypothesis. Talk it through with the user, and suggest continuing in a fresh session that starts from the debug log (the **handoff** skill writes that summary), because a context full of failed attempts steers the next attempt.
+**If the fix doesn't hold,** revert it, note it in the debug log, and return to
+step 4 with the new evidence (to step 2 if the repro itself was wrong). **After
+two failed fixes, stop patching and reassess.** Repeated failures usually mean the
+approach or the architecture is wrong, not the latest hypothesis. Recheck the
+evidence and assumptions before trying again; continue only with a materially
+different, evidence-backed hypothesis. If no such path remains, report the
+blocker rather than making more speculative changes. Ask the user only when
+progress needs their decision, access or permission. If the context is saturated
+with failed attempts, use the **handoff** skill to prepare a fresh session.
 
 ## 7. Verify and clean up
 
