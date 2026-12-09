@@ -91,6 +91,17 @@ pull request that changes skills without raising the version.
    create a GitHub Release for it, so Gemini CLI and pinned installs have
    something to track.
 
+## Upstream ports
+
+`.github/workflows/upstream-port.yml` runs weekly. `scripts/upstream-diff.mjs`
+reports what changed in mattpocock/skills and obra/superpowers since the last
+port, and when anything did, Claude follows
+`.agents/skills/upstream-port/SKILL.md` and opens one pull request with a
+verdict and reason for every change, new upstream skills included. The
+sync point, the map from upstream skills to ours, and past verdicts live in
+`.agents/skills/upstream-port/state.json`; update it by hand only to correct
+it. The workflow needs a `CLAUDE_CODE_OAUTH_TOKEN` repository secret.
+
 ## Project-local skills
 
 The local maintenance skills are portable Agent Skills under
