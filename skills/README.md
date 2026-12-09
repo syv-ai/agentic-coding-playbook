@@ -100,7 +100,7 @@ section. Updating the collection never touches it.
 
 **Execution**
 - [`executing-plans`](executing-plans/) — execute a written plan task by task, verifying each step, with a fresh-context review against the plan at the end.
-- [`work-autonomously`](work-autonomously/) — hand over a plan or spec and walk away: one batch of questions up front, then the agent plans, decides and executes on its own, logging every decision in `design-decisions.md`, delegating to subagents to save context, and keeping a Mac awake with `caffeinate`. *(User-only command.)*
+- [`work-autonomously`](work-autonomously/) — hand over a plan or spec and walk away: one batch of questions up front, then the agent plans, decides and executes on its own, logging every decision in `design-decisions.md`, delegating to subagents to save context, and keeping a Mac awake with `caffeinate`. A done gate agreed at kick-off (your check command, such as `preflight.sh`, plus the reviews you require) has to hold before it finishes, optionally enforced by a Stop hook or CI. *(User-only command.)*
 - [`zoom-out`](zoom-out/) — get a higher-level map of an unfamiliar area of the codebase.
 
 **Quality & verification**
