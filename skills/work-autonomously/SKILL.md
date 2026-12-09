@@ -73,17 +73,7 @@ The time cap stops it even if the session dies. `-s` only applies on AC power, a
 - In Claude Code, start `caffeinate` from the main session, not from a subagent: a background command a foreground subagent starts stops when that subagent ends. An interactive local session puts no time limit on background commands; `-p`, SDK and cloud sessions do (30 minutes by default), so there it won't last the run.
 - Codex has an experimental `features.prevent_idle_sleep` setting that keeps the machine awake while a turn is running.
 
-On a long local run, also watch the machine's health, since a full disk or exhausted memory stalls every agent at once. Run a background check that wakes you only on trouble, not one that reports on a schedule:
-
-```bash
-while :; do
-  free=$(df -Pk / | awk 'NR==2{print int($4/1048576)}')   # GB free; on macOS check /System/Volumes/Data
-  [ "$free" -lt 15 ] && { echo "disk low: ${free} GB"; exit 0; }
-  sleep 1200
-done
-```
-
-Run it as a background command; it exits, and so notifies you, only when something needs attention. On a warning, start no new agents; on a critical reading, pause and ask the user.
+On a long local run, also watch the machine's health, since a full disk or exhausted memory stalls every agent at once. What counts as low varies a lot between machines and runs, so before starting, look at how much disk and memory this machine has free and how much the run is likely to take (worktrees, builds, containers), and set a limit for each from that. Then run a background check, written with the commands this machine has, that exits, and so wakes you, only when a limit is crossed, rather than one that reports on a schedule. When it fires, start no new agents and clean up what agents left behind; if that doesn't free enough, pause and ask the user.
 
 ## 7. Finish
 

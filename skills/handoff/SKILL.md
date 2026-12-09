@@ -28,6 +28,7 @@ If the user passed arguments, treat them as what the next session will focus on 
 
 ## The document
 
+- Start with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
 - Reference what is already captured elsewhere (specs, plans, ADRs, work items, commits, diffs) by path or URL instead of repeating it. What exists only in this conversation, such as a spec or plan that was never saved, goes in in full.
 - Include a "suggested skills" section naming the skills from this collection that fit where the work stands (for example **executing-plans** to carry out an existing plan, or **systematic-debugging** for an open bug).
 - Redact secrets and personal data.
