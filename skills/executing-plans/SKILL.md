@@ -37,7 +37,7 @@ Use **systematic-debugging**, the root-cause process, when a verification failur
 
 ## 4. Review against the plan
 
-Before reporting the work as done, get a review of the diff in a fresh context:
+Before reporting the work as done, get a review of the diff in a fresh context. Commit the work first, or make sure the diff covers uncommitted changes and new files too: `git diff <base>...HEAD` sees only commits, and no `git diff` shows untracked files (list them with `git ls-files --others --exclude-standard`).
 
 - **With subagents:** give a reviewer subagent with a fresh context the diff, the plan, the spec and your recorded deviations, on the most capable model available (name it explicitly where the harness lets you, since an omitted model usually inherits the session's). Ask it to:
   - check that every requirement is implemented, the planned tests exist, and nothing outside the task's scope changed;

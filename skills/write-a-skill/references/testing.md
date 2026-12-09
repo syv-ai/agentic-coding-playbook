@@ -19,6 +19,8 @@ Use a fresh agent for every run (a new subagent or a new session) so earlier run
 
 Run each scenario several times. One run can't tell a fixed problem from a lucky one.
 
+Keep scenarios, baselines and test notes outside the skill's folder. Everything in it installs with the skill, and an agent working on a real task can find a pressure prompt there ("This is a real task. Choose and act.") and act on it.
+
 ### Writing scenarios
 
 A scenario that asks "what does the skill say?" tests recall. Make the agent act:
