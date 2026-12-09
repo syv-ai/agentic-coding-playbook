@@ -65,6 +65,7 @@ jobs:
           node scripts/upstream-diff.mjs "${args[@]}"
 
       - name: Port with Claude
+        id: claude
         if: steps.diff.outputs.changed == 'true'
         uses: anthropics/claude-code-action@v1
         with:
@@ -78,3 +79,24 @@ jobs:
             --max-turns 200
             --permission-mode default
             --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git:*),Bash(gh pr create:*),Bash(gh pr list:*),Bash(node scripts/sync-manifests.mjs:*),Bash(claude plugin validate:*),Bash(date:*),Bash(ls:*),Bash(node:*),Bash(jq:*),Bash(cat:*),Bash(grep:*),Bash(wc:*),Bash(sort:*),Bash(uniq:*),Bash(head:*),Bash(tail:*),Bash(diff:*),Bash(mkdir:*),Bash(cp:*),Bash(mv:*)"
+
+      # The transcript is not in the job log; keep it so a run that ends
+      # without a PR can be diagnosed.
+      - name: Keep the Claude transcript
+        if: always() && steps.claude.outputs.execution_file != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude-execution
+          path: ${{ steps.claude.outputs.execution_file }}
+          retention-days: 7
+
+      # The action exits green when it is skipped or when Claude stops without
+      # opening a PR. A run that found changes must end with a port PR.
+      - name: Fail if no port PR was opened
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
+            --jq '[.[] | select(.head.ref | startswith("upstream-port/"))] | length')
+          [ "$n" != 0 ] || { echo "::error::Upstream changes were found but no upstream-port PR was opened."; exit 1; }
