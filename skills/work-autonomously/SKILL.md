@@ -38,8 +38,10 @@ Your context has to last the whole task, so spend it on decisions and let subage
 - **Delegate** exploration, self-contained implementation tasks, test-failure investigations and reviews. Keep for yourself the plan, the decisions, the integration between tasks and the final judgement.
 - **Model:** run subagents on the strongest model available, and never a weaker one than the model you are running on. Set it explicitly where the harness allows, because an unset model may fall back to a default: the `model` parameter on each Agent call in Claude Code (`model: "opus"`), `agents.default_subagent_model` or a custom agent's `model` in Codex, a custom agent's `model` frontmatter or `/subagents` in Copilot CLI.
 - **Waiting:** in Claude Code, subagents may run in the background. Wait for their completion notifications instead of polling their output.
-- **Brief fully.** Start each subagent with a fresh context window and give it the goal, the relevant files, the conventions to follow, the decisions already logged that affect its work, and how to verify it. Ask for a short result: what changed, the verification output, and anything that needs a decision. Don't ask for file dumps.
+- **Brief fully.** Start each subagent with a fresh context window and give it the goal, the relevant files, the conventions to follow, the decisions already logged that affect its work, and how to verify it. Ask for a short result: what changed, the verification output, and anything that needs a decision. Don't ask for file dumps. Before sending a brief, check what it asks for against the project's own rules: a brief that asks for something the rules reject costs a review round to undo.
 - **Parallelise** independent tasks, and run tasks that touch the same files one after another.
+- **A concurrency cap never skips a check.** When a limit on parallel agents is reached, run the remaining reviews or checks one after another; a check skipped to fit the cap comes back as a failed review.
+- **Clean up what agents leave behind.** Each worktree, container or scratch copy an agent made is removed once its work has landed or been abandoned. Left behind, they fill the disk over a long run.
 
 ## 4. Fix the foundation first
 
@@ -71,9 +73,21 @@ The time cap stops it even if the session dies. `-s` only applies on AC power, a
 - In Claude Code, start `caffeinate` from the main session, not from a subagent: a background command a foreground subagent starts stops when that subagent ends. An interactive local session puts no time limit on background commands; `-p`, SDK and cloud sessions do (30 minutes by default), so there it won't last the run.
 - Codex has an experimental `features.prevent_idle_sleep` setting that keeps the machine awake while a turn is running.
 
+On a long local run, also watch the machine's health, since a full disk or exhausted memory stalls every agent at once. Run a background check that wakes you only on trouble, not one that reports on a schedule:
+
+```bash
+while :; do
+  free=$(df -g / | awk 'NR==2{print $4}')          # GB free; on macOS use /System/Volumes/Data
+  [ "$free" -lt 15 ] && { echo "disk low: ${free} GB"; exit 0; }
+  sleep 1200
+done
+```
+
+Run it as a background command; it exits, and so notifies you, only when something needs attention. On a warning, start no new agents; on a critical reading, pause and ask the user.
+
 ## 7. Finish
 
-1. Stop `caffeinate` (`kill <pid>`).
+1. Stop `caffeinate` (`kill <pid>`) and the health check, and remove what agents left behind.
 2. Report: what was built, the verification evidence (the commands you ran and their output), what you refactored first and why, open or provisional decisions, and anything deferred. Give the full absolute path of `design-decisions.md` and point to its provisional entries first. If the run hit the same trouble repeatedly, suggest the user run the **retro** skill on this session.
 3. Offer the integration options (merge, open a pull request, or leave the branch) as **executing-plans** describes.
 
