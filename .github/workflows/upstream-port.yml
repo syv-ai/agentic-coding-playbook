@@ -14,6 +14,10 @@ on:
         description: "Also judge every upstream skill that has never been judged"
         type: boolean
         default: false
+      since:
+        description: "Dry run against an older baseline, as <upstream>=<ref> (e.g. obra/superpowers=v7.0.0); several separated by spaces"
+        type: string
+        default: ""
 
 concurrency:
   group: upstream-port
@@ -51,7 +55,14 @@ jobs:
       - name: Report upstream changes
         id: diff
         if: steps.open.outputs.open == '0'
-        run: node scripts/upstream-diff.mjs ${{ inputs.full && '--full' || '' }}
+        env:
+          FULL: ${{ inputs.full }}
+          SINCE: ${{ inputs.since }}
+        run: |
+          args=()
+          [ "$FULL" = true ] && args+=(--full)
+          for s in $SINCE; do args+=(--since "$s"); done
+          node scripts/upstream-diff.mjs "${args[@]}"
 
       - name: Port with Claude
         if: steps.diff.outputs.changed == 'true'
