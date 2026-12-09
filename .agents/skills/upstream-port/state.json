@@ -4,8 +4,8 @@
       "url": "https://github.com/mattpocock/skills",
       "track": "branch",
       "ref": "main",
-      "last_checked": "9169c92c5e536f285f006f878095963b4afc675e",
-      "last_checked_label": "v1.3.2 + main @ 9169c92 (2026-12-08)",
+      "last_checked": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "last_checked_label": "v1.3.2 + main @ 1fffdf0 (2026-12-09)",
       "skills_root": "skills",
       "why_files": ["CHANGELOG.md", ".changeset"],
       "map": {
