@@ -77,7 +77,7 @@ On a long local run, also watch the machine's health, since a full disk or exhau
 
 ```bash
 while :; do
-  free=$(df -g / | awk 'NR==2{print $4}')          # GB free; on macOS use /System/Volumes/Data
+  free=$(df -Pk / | awk 'NR==2{print int($4/1048576)}')   # GB free; on macOS check /System/Volumes/Data
   [ "$free" -lt 15 ] && { echo "disk low: ${free} GB"; exit 0; }
   sleep 1200
 done
