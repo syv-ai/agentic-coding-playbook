@@ -43,7 +43,7 @@ Don't bolt on a test that merely passes. Write the test that would have caught t
 - **One behaviour each,** named for the behaviour, through the public interface. A test that breaks on a refactor with no behaviour change was testing implementation.
 - **Names its break.** Before writing the body, name the production change that would make the test fail, and check it would be a bug rather than a deliberate decision.
 - **Expected values come from somewhere else.** Use literals or worked examples from the spec or by hand, not values computed the way the code computes them.
-- **Real code over mocks.** Mock only at system boundaries you don't control (network, time, randomness, third-party services).
+- **Real code over mocks.** Mock only at system boundaries you don't control (network, time, randomness, third-party services), and take what a mock returns from a recorded response or the dependency's docs or types, not from imagination.
 
 Read [tests.md](tests.md) when a test passes too easily or you're unsure it can fail (tautologies, change detectors, the mutation check), and [mocking.md](mocking.md) before adding a mock.
 

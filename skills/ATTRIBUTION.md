@@ -19,8 +19,8 @@ every skill stands on its own.
 - **`BuilderIO/skills`** — Builder.io / Agent-Native (MIT). The `visual-plan`
   block taxonomy was inspired by theirs. <https://github.com/BuilderIO/skills>
 
-Last checked against upstream on 2026-12-09: mattpocock/skills v1.3.2
-(`1fffdf0`) and obra/superpowers v7.0.2. Start the next check from there.
+Last checked against upstream on 2026-12-14: mattpocock/skills v1.3.2
+(`665a2d0`) and obra/superpowers v7.1.0. Start the next check from there.
 
 ## Per-skill provenance
 

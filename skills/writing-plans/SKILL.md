@@ -66,7 +66,7 @@ Write the review focus with the spec in front of you: its silence on an input (e
 ````markdown
 ### Task N: <name>
 
-**Files:** create `path/new.py` · modify `path/existing.py:120-145` · test `tests/path/test_x.py`
+**Files:** create `path/new.py` · modify `path/existing.py` · test `tests/path/test_x.py`
 
 **Interfaces:** consumes `parse_token(raw: str) -> Token` (Task 2) · produces `check_expiry(token: Token, now: datetime) -> bool`
 
@@ -96,7 +96,7 @@ A step is done when the implementer can write exactly one reasonable thing from 
 - **Code step:** the signature, the file it lives in, and the values the spec pins. Write a body only for an algorithm the signature and tests don't determine, or for exact text the spec fixes.
 - **Verification step:** the command and the output that means it passed.
 
-Give exact file paths and line ranges for modifications, and point to another task's Interfaces line rather than repeating its code. A plan longer than the code it describes has written the code.
+Give exact file paths for modifications, and name the function or section to change instead of line numbers, which earlier tasks make stale. Point to another task's Interfaces line rather than repeating its code. A plan longer than the code it describes has written the code.
 
 These are gaps, not plans: "TBD", "add error handling", "handle edge cases", "write tests for the above" without saying which, "similar to Task N" when the tasks may be read out of order, and names used in one task but never defined.
 
