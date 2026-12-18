@@ -54,7 +54,7 @@ Personal preferences belong in the harness's local file, and only if the user as
 
 Copilot, Codex, Cursor and Pi read AGENTS.md directly. For the others in use:
 
-- **Claude Code**, in recent versions, reads AGENTS.md when there is no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the working directory or above; older versions read only CLAUDE.md, so check `claude --version` against the memory docs if it isn't picked up. Don't create a CLAUDE.md only for Claude. If one exists, make sure it imports `@AGENTS.md`; prefer the import to a symlink, which breaks on Windows without Developer Mode.
+- **Claude Code**, in recent versions, reads AGENTS.md when there is no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the working directory or above; older versions read only CLAUDE.md, so check `claude --version` against the memory docs if it isn't picked up. Don't create a CLAUDE.md only for Claude. If one exists, make sure it imports `@AGENTS.md`; prefer the import to a symlink, which breaks on Windows without Developer Mode. If the file you edit is already a symlink, edit the file it points to.
 - **Gemini CLI** reads GEMINI.md by default. Offer `"context": { "fileName": ["AGENTS.md", "GEMINI.md"] }` in `.gemini/settings.json`, or a GEMINI.md containing `@AGENTS.md`.
 
 Don't generate a long instructions file, and don't run an init command that writes one.

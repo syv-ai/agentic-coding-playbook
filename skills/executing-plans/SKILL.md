@@ -10,7 +10,7 @@ description: Executes a written implementation plan task by task, verifying each
 1. Read the plan, and the spec it references if there is one. The spec is the authority: where the plan contradicts it, the spec wins. Note the plan's global constraints; they apply to every task.
 2. Review it critically. Scan for conflicts between what tasks produce and what later tasks consume (the Interfaces lines, if the plan has them), and for anything unclear, contradictory or missing. Raise them all as one batched question before Task 1, with your harness's question tool or in plain text.
 3. Track progress somewhere that survives compaction: the plan's checkboxes, or a progress file the project's conventions allow, plus your harness's todo tool if it has one. If you are resuming, or your context was compacted, trust that record and `git log` over your memory of what you did.
-4. Don't implement on the default branch without the user's consent. Beyond that, follow the project's branching conventions.
+4. Branch before your first edit. If `git branch --show-current` prints the default branch (`main` or `master`), create a branch for this plan and commit there; this needs no permission, so do it and keep going. Commit on the default branch only when the user has said so explicitly: "execute the plan" and "go ahead" ask for the work, not for where it lands. Beyond that, follow the project's branching conventions, and name the branch in your final message.
 
 ## 2. Execute the tasks
 
@@ -53,7 +53,9 @@ Before reporting the work as done, get a review of the diff in a fresh context. 
 
 ## 5. Finish
 
-Summarise what was built, the verification evidence, every deviation and decision you recorded (with its cost if wrong), and the deferred findings. Then offer the integration options — merge, open a pull request, or leave the branch as it is — and do what the user chooses.
+Before the final review, run the closing checks the plan lists after its last task (end-to-end verification, cleanup). They belong to no task, so nothing else will run them; plan-authoring notes aren't steps.
+
+Summarise what was built, the verification evidence, every deviation and decision you recorded (with its cost if wrong), and the deferred findings (copy them into the pull request description if you open one; git history can't recover them). Then offer the integration options — merge, open a pull request, or leave the branch as it is — and do what the user chooses.
 
 ## Harness notes
 

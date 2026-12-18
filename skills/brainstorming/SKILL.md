@@ -10,6 +10,8 @@ Find out what the user wants, and why, then make the idea better than the one th
 Before you reply, ask yourself what you actually know about what they want and why.
 
 - **Everything that matters is in the request** ("make the error banner red"): do it, and say what you did.
+- **A new standalone thing that fits in one file** (a script, a one-off tool), where anything left out has an obvious default: build it, and say what you built and which defaults you chose. They'll tell you what to change.
+- **The whole change fits in a message** (the actual lines you'd add or edit): showing it is the design. Show the change, say why this way, and ask for their yes; then make it, test-first where there's behaviour to test. It needs no design doc and no plan.
 - **Something that matters is missing:** start the conversation below.
 
 Until the user has approved a design, don't write product code, scaffold, install dependencies or create projects. Reading and exploring are fine, and so is a prototype they said yes to. If your harness has a plan mode, brainstorming fits inside it.
@@ -95,7 +97,7 @@ Short or full, it names the approaches considered and which they picked, and not
 
 ## The spec
 
-Where the spec goes, and whether it is kept at all, comes from the project's instructions file (AGENTS.md or CLAUDE.md), then from an existing convention in the repo. If neither settles it, pick a sensible place, say where, and offer to record the choice in the instructions file. A short design can live only in the conversation; commit a spec only if the project commits specs.
+Where the spec goes, and whether it is kept at all, comes from the project's instructions file (AGENTS.md or CLAUDE.md), then from an existing convention in the repo. If neither settles it, pick a sensible place, say where, and offer to record the choice in the instructions file. A short design can live only in the conversation; commit a spec only if the project commits specs, and commit it by path so other staged changes stay out of the commit.
 
 Write it so a capable builder could plan from it without going back to the user: the intent and the why; goals, non-goals and what would count as failure; constraints; the approaches and the pick; the parts of the how the user decided; your calls, marked as yours; and how to verify the result end to end.
 
