@@ -63,6 +63,15 @@ jobs:
           [ "$FULL" = true ] && args+=(--full)
           for s in $SINCE; do args+=(--since "$s"); done
           node scripts/upstream-diff.mjs "${args[@]}"
+          # A PR is owed when the baseline moves or never-judged skills get
+          # verdicts. A dry run against an older baseline owes none.
+          expected=$(FULL="$FULL" node -e '
+            const state = require("./.agents/skills/upstream-port/state.json").upstreams;
+            const targets = require("./.upstream-report/targets.json");
+            const moves = Object.keys(targets).some(n => targets[n].last_checked !== state[n].last_checked);
+            console.log(moves || process.env.FULL === "true");
+          ')
+          echo "pr_expected=$expected" >> "$GITHUB_OUTPUT"
 
       - name: Port with Claude
         id: claude
@@ -91,12 +100,15 @@ jobs:
           retention-days: 7
 
       # The action exits green when it is skipped or when Claude stops without
-      # opening a PR. A run that found changes must end with a port PR.
-      - name: Fail if no port PR was opened
-        if: steps.diff.outputs.changed == 'true'
+      # opening a PR. A run that owes a PR must end with one, assigned to the
+      # person who reviews them.
+      - name: Assign the port PR, or fail if none was opened
+        if: steps.diff.outputs.changed == 'true' && steps.diff.outputs.pr_expected == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          ASSIGNEE: nthomsencph
         run: |
-          n=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
-            --jq '[.[] | select(.head.ref | startswith("upstream-port/"))] | length')
-          [ "$n" != 0 ] || { echo "::error::Upstream changes were found but no upstream-port PR was opened."; exit 1; }
+          prs=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.head.ref | startswith("upstream-port/")) | .number')
+          [ -n "$prs" ] || { echo "::error::A port PR was owed but none was opened."; exit 1; }
+          for pr in $prs; do gh pr edit "$pr" --add-assignee "$ASSIGNEE"; done

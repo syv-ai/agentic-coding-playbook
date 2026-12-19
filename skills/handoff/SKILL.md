@@ -5,7 +5,7 @@ description: Compacts the current conversation into a handoff document so anothe
 
 Write a handoff document summarising the current conversation so a fresh agent can continue the work.
 
-The handoff is a very important task, possibly the most important one. One of the main ways our work gets derailed is a handoff whose instructions, information and context are inaccurate, too opinionated, or give too little insight into the context of the work.
+Work most often derails at a handoff whose instructions, information or context are inaccurate, too opinionated, or too thin.
 
 ## Inform, don't railroad
 

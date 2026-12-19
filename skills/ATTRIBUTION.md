@@ -16,11 +16,11 @@ every skill stands on its own.
   <https://github.com/mattpocock/skills>
 - **`obra/superpowers`** — Jesse Vincent (MIT, © 2025).
   <https://github.com/obra/superpowers>
-- **`BuilderIO/skills`** — Builder.io / Agent-Native (MIT). The `visual-plan`
-  block taxonomy was inspired by theirs. <https://github.com/BuilderIO/skills>
+- **`BuilderIO/skills`** — Builder.io / Agent-Native (MIT). The first version
+  of `writing-plans`' plan review page drew on their block taxonomy. <https://github.com/BuilderIO/skills>
 
-Last checked against upstream on 2026-12-09: mattpocock/skills v1.3.2
-(`9169c92`) and obra/superpowers v7.0.2. Start the next check from there.
+Last checked against upstream on 2026-12-14: mattpocock/skills v1.3.2
+(`665a2d0`) and obra/superpowers v7.1.0. Start the next check from there.
 
 ## Per-skill provenance
 
@@ -29,8 +29,7 @@ Last checked against upstream on 2026-12-09: mattpocock/skills v1.3.2
 | `grill-me` | mattpocock/skills (`grill-me`), with the CONTEXT.md glossary idea folded in from `grill-with-docs` |
 | `brainstorming` | obra/superpowers (`brainstorming`); the visual companion was reworked from the Node WebSocket server to static HTML + `AskUserQuestion` |
 | `track-work` | **Merge** of mattpocock/skills (`to-prd` and `to-issues`), generalized across trackers and artefact types, and reading tracker conventions from the project's instructions file |
-| `writing-plans` | obra/superpowers (`writing-plans`) |
-| `visual-plan` | Syv.ai original — self-contained static-HTML review surface; block taxonomy inspired by BuilderIO/skills (`visual-plan`) |
+| `writing-plans` | obra/superpowers (`writing-plans`); its plan review page is a Syv.ai original, first built on a block taxonomy inspired by BuilderIO/skills (`visual-plan`) |
 | `prototype` | mattpocock/skills (`prototype`) |
 | `executing-plans` | obra/superpowers (`executing-plans`) |
 | `work-autonomously` | Syv.ai original — the autonomous counterpart to `executing-plans` |
@@ -43,8 +42,8 @@ Last checked against upstream on 2026-12-09: mattpocock/skills v1.3.2
 | `handoff` | mattpocock/skills (`handoff`) |
 | `retro` | Syv.ai adaptation of mattpocock/skills (`retro`) |
 | `write-a-skill` | **Merge** of mattpocock/skills (`write-a-skill`) + obra/superpowers (`writing-skills`) |
-| `guardrails` | Syv.ai original — extends mattpocock/skills (`git-guardrails-claude-code`) into a broader project/session safety skill |
-| `setup-syv-skills` | Syv.ai original (its commit-gate step absorbs the purpose of mattpocock/skills `setup-pre-commit`) — interview in the style of `grill-me`; recording answers as a section in the instructions file follows the pattern of mattpocock/skills (`setup-matt-pocock-skills`) |
+| `setup-syv-skills` | Syv.ai original — a pointer to `guides/setup.md`: a harness check, then an interview in the style of `grill-me` recorded in the instructions file, following the pattern of mattpocock/skills (`setup-matt-pocock-skills`); its commit-gate step absorbs the purpose of `setup-pre-commit` |
+| `recommended-skills` | Syv.ai original — a pointer to `guides/registry.md` |
 
 ## Upstream licenses
 
