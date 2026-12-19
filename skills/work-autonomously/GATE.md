@@ -57,7 +57,7 @@ To set it up, add the hook to `.claude/settings.local.json` (personal and not co
 - Set `timeout` (in seconds) above the check command's normal run time; the default is 600.
 - It needs `jq`, `git` and `bash`. If `jq` is missing, it blocks and says so.
 - Claude Code picks up the edit without a restart; if `/hooks` doesn't list the hook after a few seconds, restart the session.
-- The hook lives in a settings file, so it outlasts the session: remove it at the end of the run (§7), or it will gate the user's next session too.
+- The hook lives in a settings file, so it outlasts the session: remove it at the end of the run (§6 of SKILL.md), or it will gate the user's next session too.
 
 ## Other harnesses
 

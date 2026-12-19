@@ -13,10 +13,11 @@ You own this task end to end: planning, the design decisions that come up during
 
 1. **Find the input.** Use the plan, spec or PRD the user passed, or ask for it. If it is a rough idea rather than a spec, suggest **brainstorming** or **writing-plans** first: autonomy on an undefined goal produces confident work on the wrong thing. If the input lists several items, an item not in it has no go: note it for later instead of building it.
 2. **Understand the ground**: the modules involved, the existing patterns for this kind of change, the tests and the verification commands (the shape **zoom-out** describes).
-3. **Ask once, in one batch, before turning on any autonomous mode**, because some modes answer the agent's questions with a guess. Ask only what the code, a reasonable assumption or established practice can't settle: product intent, scope edges, trade-offs only the user can weigh, and what you may do on your own (see §4 and §5). Always include these two:
+3. **Ask once, in one batch, before turning on any autonomous mode**, because some modes answer the agent's questions with a guess. Ask only what the code, a reasonable assumption or established practice can't settle: product intent, scope edges, trade-offs only the user can weigh, and what you may do on your own (see §4 and §5). Always include these three:
    - **Models for subagents:** "Pick the model per task (the strongest for building and judgment, a faster one for search and mechanical edits), or the strongest model for every subagent?" Recommend per task; the strongest everywhere costs several times more on a long run.
    - **Landing:** may you push, open pull requests, merge them, and trigger releases? If merges release, in what window?
-4. **Set up the run** so it doesn't stall: routine commands run without permission prompts, the plan's end-to-end check is the goal if the harness has a goal command, the machine stays awake or the run happens in the cloud, and a background check watches disk and memory. [HARNESSES.md](HARNESSES.md) has the settings for each harness.
+   - **The done gate:** what must hold before the work counts as done. Propose it from what the project has: the **check command**, one command that fails when the work isn't ready (a `preflight.sh` or `ci.sh`, `make check`, a `check` script, the CI steps; if there is none, offer one chaining test, lint, typecheck and build, added as the first commit), and the **reviews** the change needs (by default the final fresh-context review; ask whether the project wants more, such as **improve-code-design**, **review-tests**, a security review or a person on the PR). Ask how to enforce it: these instructions alone, the goal command, a stop hook, or CI on the pull request; [GATE.md](GATE.md) compares them and sets up the hook. Write the agreed gate at the top of `design-decisions.md` ([DECISIONS.md](DECISIONS.md)).
+4. **Set up the run** so it doesn't stall: routine commands run without permission prompts, the whole done gate is the goal if the harness has a goal command (not just the tests), the machine stays awake or the run happens in the cloud, and a background check watches disk and memory. [HARNESSES.md](HARNESSES.md) has the settings for each harness.
 
 From here on, work without check-ins.
 
@@ -46,6 +47,8 @@ When you do delegate:
 
 Follow **executing-plans** for the task loop, verification and the final review against the plan, with **tdd** where a task has a testable seam and **systematic-debugging** when a failure isn't obvious.
 
+Commit before the final review, so it reviews a known commit. Give reviewers the diff, the plan, the spec and `design-decisions.md`, not your own summary of the work: a reviewer handed your account tends to confirm it. Run every review the done gate names, then record them against that commit, with each finding's outcome, in the format in [DECISIONS.md](DECISIONS.md). Fixes change the code, so they get a short review record of their own.
+
 If accidental complexity blocks the task (logic duplicated where you'd have to change it twice, a shallow abstraction the feature would have to work around), fix that first, scoped to what blocks you, as its own commit, with behaviour unchanged (add characterisation tests if the area has none), and log it.
 
 Three things differ from executing-plans in autonomous mode:
@@ -58,7 +61,7 @@ Three things differ from executing-plans in autonomous mode:
 
 Each change goes up as its own pull request, green, with the project's title and description conventions.
 
-- **Merge only through the gate:** the build is green on the PR's final head; a review has passed on that head, and on the new commits after any later push; anything visual was looked at; and a new or changed test was seen to fail against the bug or rule it guards. A test nobody saw fail is unproven, and its PR waits.
+- **Merge only through the gate:** the build is green on the PR's final head; the review recorded in `design-decisions.md` names that head, or a later review covers the commits since; anything visual was looked at; and a new or changed test was seen to fail against the bug or rule it guards. A test nobody saw fail is unproven, and its PR waits.
 - **One merge at a time.** Merge in the order the input gives, then watch the resulting pipeline to green, migrations and deployment included, before the next. On a failure, stop merging. Never queue a release by hand to get past one.
 - **Releases only inside their window.** A merge that releases waits for the window the user gave; changes that release nothing, such as docs-only ones, may merge any time.
 - **Other people's pull requests stay theirs.** After your merges, check each open one for conflicts, and only those your merges caused are yours. Where the resolution is mechanical, merge the default branch into theirs (one merge commit, never a rebase or a force-push) and leave a one-line comment saying what you resolved and to pull first. Anything that needs judgement about their code gets a comment instead.
@@ -66,8 +69,9 @@ Each change goes up as its own pull request, green, with the project's title and
 
 ## 6. Finish
 
-1. Stop what you started to keep the run alive (by the process id you saved, not by name), and remove what your agents left behind.
-2. Leave a report where the user will look first, by default a `REPORT-<date>.md` next to the decision log: each PR with its link, merge commit and release run; other people's PRs you touched and the comments you left; the verification evidence; what you refactored first and why; then what is left for the user: provisional decisions, incidents, anything that needs their go. Give the full absolute paths of the report and of `design-decisions.md`. If the run hit the same trouble repeatedly, suggest the **retro** skill.
-3. If you weren't authorised to land the work, offer the integration options as **executing-plans** describes.
+1. **Hold the done gate.** The check command exits 0 on the final tree, every review the gate names is recorded against the final commit, and no Critical or Important finding is open. If it can't be met, add `## Gate blocked` with the reason to `design-decisions.md` and lead the report with it instead of calling the work done.
+2. Stop what you started to keep the run alive (by the process id you saved, not by name), remove a stop hook you added, and remove what your agents left behind.
+3. Leave a report where the user will look first, by default a `REPORT-<date>.md` next to the decision log: each PR with its link, merge commit and release run; other people's PRs you touched and the comments you left; the gate evidence (the check command, its exit code and the tail of its output on the final tree) and the review record; what you refactored first and why; then what is left for the user: provisional decisions, incidents, anything that needs their go. Give the full absolute paths of the report and of `design-decisions.md`. If the run hit the same trouble repeatedly, suggest the **retro** skill.
+4. If you weren't authorised to land the work, offer the integration options as **executing-plans** describes.
 
-If the plan has only a few steps, skip the delegation and the run setup and just do the work, but still log the decisions you made on the user's behalf.
+If the plan has only a few steps, skip the delegation and the run setup and just do the work, but still log the decisions you made on the user's behalf and hold the done gate.
