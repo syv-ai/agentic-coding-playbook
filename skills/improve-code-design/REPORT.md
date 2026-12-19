@@ -2,54 +2,17 @@
 
 Write only when there are **two or more strong candidates**. One candidate, or none, goes in the conversation. Do not build the report to justify the review — a page with sections to fill is the main pressure toward padding, and this rule is what removes it.
 
-## Form: one self-contained page
+## Form
 
-**Nothing loads from the network.** The report needs no library: inline the CSS, hand-build diagrams as inline `<svg>`, and use system font stacks, so it renders the same published or offline.
+Fetch [the page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md) and start from [the shared template](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/page-template.html), filling only its JSON. Title: "<repo or area> design review"; question: the comment-trust mode and the one finding to tackle first.
 
-**Both themes and phone width.** Colours are custom properties with light and dark values, used by components and diagram strokes alike (an SVG with a hardcoded `#111` disappears on a dark ground). Code, before/after pairs and diagrams scroll inside their own `overflow-x: auto` containers.
-
-## Design
-
-The subject is a diff, so the page borrows the diff's furniture: a fixed left gutter, monospace where identity matters, a stripe in the margin carrying weight. Utilitarian and precise, not editorial. No hero.
-
-**Colour.** One accent, one warning tone, cool-biased neutrals. Do not give the six families six colours — family is the weakest of the three signals on a card and would take the most ink. Families are set as a small monospace label; **strength is the only thing colour encodes.**
-
-| Token | Light | Dark | Used for |
-|---|---|---|---|
-| `--ink` | `#12151C` | `#E8EAF0` | Body text |
-| `--paper` | `#F7F8F7` | `#0E1016` | Page ground |
-| `--raise` | `#FFFFFF` | `#171A22` | Card ground |
-| `--rule` | `#DDE0E4` | `#272B36` | Hairlines, gutter |
-| `--muted` | `#666E7D` | `#8B93A3` | Labels, metadata |
-| `--accent` | `#2F3E9E` | `#8B96E8` | Strength stripe, links, edit-site marks |
-| `--warn` | `#8A5214` | `#D9A05B` | The cost box, and nothing else |
-
-Strength is ink density on one hue, not three hues: **Strong** is a solid `--accent` gutter stripe with a filled label; **Worth exploring** is the same stripe at 45% opacity with an outlined label; **Speculative** is a dotted stripe and a `--muted` label. Colour and form both carry it, so it survives a greyscale print and a colour-blind reader.
-
-**Type.** No webfonts. Headings and the report title in the monospace stack with tight tracking — the subject is code, and it keeps the page off the serif-display default. Body in the system sans stack at a ~68ch measure. Paths, symbols and counts in monospace with `font-variant-numeric: tabular-nums`.
-
-```css
---mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, monospace;
---sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-```
-
-**Layout.** Single column on a fixed left gutter about 3rem wide, carrying the strength stripe and the family label. Cards break the measure to hold a before/after pair side by side; they stack below ~720px. Lay out with grid and `gap`, never per-element margins.
-
-## Structure
-
-```
-<title>           <repo or area> design review
-header            repo · date · comment-trust mode
-section#coverage  the tally and what was not examined
-section#findings  the candidate cards
-section#next      what to tackle first
-```
-
-No introduction paragraph.
+- **A `cards` view of the findings**, Strong first. Kind = the family, note = the strength (Strong pulses), text = what it costs in one sentence.
+- **A `map` view for each Strong finding whose shape a picture shows** (see Diagrams), headed with its title, looping between before and after.
+- Kinds are the six families, coloured consistently; strength is the note, not a colour.
 
 ### Coverage
 
-Above the candidates, not below. Four things, as a compact stat row rather than prose:
+The first view's question line, and the first cards: four things, as figures rather than prose:
 
 - The `inventory.py check` percentage, and the files not examined.
 - Structure: the `cochange.py` window, or **unassessed** if it was not run. Never zero.
@@ -62,36 +25,29 @@ A tally that reads as complete when it is not is worse than a missing candidate.
 
 ### Candidate card
 
-One `<article>` each. The diagram carries the weight.
+The card's details panel carries:
 
-- **Title** — the codebase's own nouns. "Payment method conditional grows per feature", not "OCP violation in payments.py".
-- **Gutter** — strength stripe, family label, standard name.
-- **Files** — monospace, with line ranges.
-- **Before / After** — side by side.
-- **Problem** — one sentence: what it costs, not what it looks like.
-- **Principle** — one line, operational form, module scale.
-- **Remedy** — named, as a heading.
-- **Cost** — one line in the `--warn` box: what the remedy costs and how you would know it was the wrong call. Every card gets one. A card without one was not gated.
-
-If a diagram needs a paragraph to be understood, redraw it.
+- **Title** in the codebase's own nouns. "Payment method conditional grows per feature", not "OCP violation in payments.py".
+- **Files**, with line ranges, as facts.
+- **Problem:** what it costs, not what it looks like.
+- **Principle:** one line, operational form, module scale.
+- **Remedy:** named.
+- **Cost:** what the remedy costs and how you would know it was the wrong call. Every card gets one; a card without one was not gated.
+- The key lines before and after, as `code`.
 
 ### Diagrams
 
-Vary them across the report. Hand-built inline SVG, around 320px so before/after sits side by side. Stroke and fill from tokens.
+Pick the picture that shows the family, as a `map` view with `change` for before and after:
 
-- **Edit site** (Rigidity) — the same change twice, marking where the edit lands. Before: every feature edits one function, marked in `--accent`. After: every feature is a new entry.
-- **Reasons to change** (Bloat) — inbound arrows labelled with kinds of requirement, not callers. The count of distinct labels is the finding.
-- **Signature as changelog** (Long Parameter List) — the signature as a stack, one parameter per line, annotated with the feature that added each.
-- **Distance** (Make-it-work) — a value travelling from where it was produced to where it surfaced, patch at the far end, origin untouched.
-- **Pass count** (Churn) — one bar per traversal, intermediate collections drawn and dimmed.
-- **Overlay** (Structure) — several diffs shown individually, each unremarkable, then overlaid so the shape they made together appears. Drive it from `cochange.py` output.
-- **Box count** (Over-build) — boxes left, boxes right, labelled with implementations and callers.
+- **Edit site** (Rigidity): every feature edits one function before; each is a new entry after.
+- **Reasons to change** (Bloat): kinds of requirement pointing at one module; the count of distinct kinds is the finding.
+- **Distance** (Make-it-work): a value travelling from where it was produced to where it surfaced, patched at the far end.
+- **Overlay** (Structure): files that change together, from `cochange.py`, joined by edges.
+- **Box count** (Over-build): the implementations and callers that exist, against the seam that was built for more.
 
 ### Next
 
-One card: which to tackle first, one sentence why, anchor link. If several findings share a root cause, say it here rather than repeating it per card.
-
-Do not write agent instructions here. That comes out of the grilling conversation, once the design decisions are settled.
+The question line names which to tackle first. If several findings share a root cause, say it there rather than in every card. No agent instructions on the page; they come out of the grilling conversation.
 
 ## Tone
 
