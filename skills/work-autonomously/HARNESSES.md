@@ -38,13 +38,13 @@ Otherwise keep the machine awake with the operating system's own tool, in the ba
 ```powershell
 # keep-awake.ps1: holds off system sleep while it runs (ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
 $k = Add-Type -PassThru -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'
-$k::SetThreadExecutionState(0x80000001) | Out-Null
+$k::SetThreadExecutionState([uint32]2147483649) | Out-Null   # ES_CONTINUOUS | ES_SYSTEM_REQUIRED; a 0x80000001 literal is read as a negative Int32 and fails
 Start-Sleep -Seconds 43200
 ```
 
-Start it with `Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList '-File', 'keep-awake.ps1'` and note the returned `Id`.
+Write it to `$env:TEMP\keep-awake.ps1`, start it from PowerShell with `Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',"$env:TEMP\keep-awake.ps1"` (the default execution policy blocks `-File` otherwise; from Git Bash, wrap it in `powershell -Command`), and note the returned `Id`.
 
-None of them stops a laptop sleeping when its lid closes, and macOS's `-s` holds only on mains power, so tell the user to keep it plugged in and open. If none applies, say so and suggest the cloud. Codex also has an experimental `features.prevent_idle_sleep` setting.
+On Linux over SSH, polkit may refuse the inhibitor because the session isn't active; check its exit status. None of them stops a laptop sleeping when its lid closes, and macOS's `-s` holds only on mains power, so tell the user to keep it plugged in and open. If none applies, say so and suggest the cloud. Codex also has an experimental `features.prevent_idle_sleep` setting.
 
 In Claude Code, start it from the main session: a background command a foreground subagent starts stops when that subagent ends. Interactive local sessions put no time limit on background commands; `-p`, SDK and cloud sessions do (30 minutes by default).
 
