@@ -16,22 +16,12 @@ A page that maps the thinking may have no decision in it. Skip step 3 of the loo
 
 ## The loop
 
-1. **Write a page.** Read [template.html](template.html), replace the `<!-- CONTENT -->` marker with your content fragment, and replace the `<title>` with a two-to-four-word name for this page (no "Name — explainer"). Use one file per question (`layout.html`, `onboarding-flow.html`). In Claude Code, load the `artifact-design` skill before writing the page.
-2. **Deliver it.**
-   - If your harness can publish a page (in Claude Code, the `Artifact` tool, when it's in the tool list), publish it and give the user the link; put the explanation in the publish description, not the title. The page is private to the user until they choose to share it. Drop the template's doctype, `<html>`, `<head>` and `<body>` tags, since the publisher adds them; keep its `<title>`, `<style>` and `<script>`.
-   - Otherwise write it to the OS temp directory, open it best-effort (`open <file>` on macOS, `xdg-open <file>` on Linux, `start "" <file>` on Windows), and give the user the file's full absolute path, resolved rather than `$TMPDIR/…` or `~`, whether or not it opened.
+1. **Write a page.** Read [template.html](template.html), replace the `<!-- CONTENT -->` marker with your content fragment, and replace the `<title>` with a two-to-four-word name for this page (no "Name — explainer"). Use one file per question (`layout.html`, `onboarding-flow.html`).
+2. **Deliver it.** In Claude Code, load the `artifact-design` skill and publish it, keeping the template's `<title>`, `<style>` and `<script>`; elsewhere, write it to the OS temp directory, open it, and give its full resolved path.
 3. **Ask for the decision** with the question tool, mirroring the page's options with the same letters and labels. Clicking in the page only highlights; the tool answer is what counts.
 4. **Iterate or move on.** If the feedback changes the screen, revise the same file and republish it: the link stays the same and the earlier version is kept in its history. A local file is simply rewritten; tell the user to reload. Start a new file only for a new question. Move on once the question is settled.
 
 In Claude Code, the user can also comment on a published page and send the comments to the session. Treat a comment as input, then confirm any decision it implies with the question tool.
-
-## Page rules
-
-The template already follows these; keep them when you add to it, so the page renders well in both themes and on a phone.
-
-- Colours as tokens on `:root`, with dark values under `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { … } }` and again under `:root[data-theme="dark"]`. Use the tokens in your fragment rather than literal colours.
-- No external scripts except pinned, exact versions from cdnjs.cloudflare.com, cdn.jsdelivr.net/npm/, unpkg.com, cdn.tailwindcss.com or code.jquery.com; stylesheets only from Google Fonts; everything else inline.
-- Works at phone width: the 16px side gutter is in the frame, so don't add fixed widths that cause horizontal scroll. `alert`, `confirm`, `prompt` and `print` do nothing on a published page.
 
 ## Content fragments
 
@@ -88,8 +78,5 @@ Offline, inline SVG still works; simple structures can also be plain HTML and CS
 
 ## Tips
 
-- Scale fidelity to the question: wireframes for layout, polish for polish.
 - Put the question on the page ("Which feels more professional?"), not just "Pick one".
-- Two to four options per screen.
-- Use real content when it matters; placeholders hide design problems.
 - Temp-directory files and throwaway artifacts are disposable. If you wrote them into the project instead, mention that the user can delete them and should keep them out of version control.

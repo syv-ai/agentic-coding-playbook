@@ -2,22 +2,7 @@
 
 The architectural review is one self-contained page. Tailwind comes from its CDN; Mermaid from its CDN in a local file, natively in a published page.
 
-**Deliver the page.** If your harness can publish a page (in Claude Code, the `Artifact` tool, when it is in your tool list; load the `artifact-design` skill first), publish it and give the user the link. The page is private to the user until they choose to share it, but publishing does upload it, quoted code included; mention that once. Put the one-sentence summary in the publish description, not the title. To revise it, republish the same file: the link stays and a new version is added. Otherwise write a self-contained HTML file to the OS temp directory, open it in the browser (`open` on macOS, `xdg-open` on Linux, `start ""` on Windows), and give the user the file's full absolute path, resolved (for example with `realpath`) rather than `$TMPDIR/…`, `~` or a relative path.
-
-The same page works both ways, with three differences:
-
-- **Skeleton.** A published page is content only (`<title>`, `<style>`, markup, scripts): the publisher adds `<!doctype>`, `<html>`, `<head>` and `<body>`, and doubled skeleton tags break rendering. A local file is a complete HTML document.
-- **Mermaid.** Published pages render `<pre class="mermaid">` natively, so don't load the Mermaid library there. A local file loads it from the CDN.
-- **External resources.** Published pages load scripts only from `cdnjs.cloudflare.com`, `cdn.jsdelivr.net/npm/`, `unpkg.com`, `cdn.tailwindcss.com` and `code.jquery.com`, and stylesheets only from Google Fonts; other hosts, images and fetches are blocked. Inline everything else so the page works in both.
-
-The rest of the contract applies either way:
-
-- **Title.** A 2–4 word name such as "Checkout service architecture", not "Architecture review — …". The explanation goes in the publish description.
-- **Pinned scripts.** Every script URL names an exact version, as in the scaffold. Don't use a bare name, a major-only tag or `@latest`.
-- **Both themes.** Colours are tokens on `:root`, redefined under `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { … } }` and again under `:root[data-theme="dark"]`, so a viewer's explicit theme choice wins both ways. `body` gets an explicit background from a token. The scaffold maps the tokens into Tailwind (`bg-paper`, `text-ink`, `border-rule`); use those instead of Tailwind's palette classes and `dark:` variants, which ignore an explicit theme choice. Diagram strokes and fills use the tokens too.
-- **Phone width.** Keep a side gutter of at least 16px, let before/after pairs stack below ~720px, and put diagrams and code in their own `overflow-x: auto` container so the page never scrolls sideways.
-
-The scaffold below is the local-file form. To publish it, keep the `<title>`, both Tailwind scripts and the `<style>` block, drop the Mermaid import and the skeleton tags, and keep the `<main>` content.
+The scaffold below is the local-file form, and its tokens already give both themes and a layout that holds at phone width; keep them. To publish instead, follow `artifact-design` in Claude Code, and drop the Mermaid import, since published pages render `<pre class="mermaid">` themselves.
 
 Mermaid handles graph-shaped diagrams reliably; hand-built divs and inline SVG handle the more editorial visuals (mass diagrams, cross-sections). Mix the two — don't lean on Mermaid for everything, it'll start to look generic.
 
@@ -165,4 +150,4 @@ Plain English, concise — but the architectural nouns and verbs come straight f
 
 **Wins bullets** name the gain in glossary terms: *"locality: bugs concentrate in one module"*, *"leverage: one interface, N call sites"*, *"interface shrinks; implementation absorbs the wrappers"*. Don't write *"easier to maintain"* or *"cleaner code"* — those terms aren't in the glossary and don't earn their place.
 
-No hedging, no throat-clearing, no "it's worth noting that…". If a sentence could be a bullet, make it a bullet. If a bullet could be cut, cut it. If a term isn't in [LANGUAGE.md](LANGUAGE.md), reach for one that is before inventing a new one.
+If a term isn't in [LANGUAGE.md](LANGUAGE.md), reach for one that is before inventing a new one.

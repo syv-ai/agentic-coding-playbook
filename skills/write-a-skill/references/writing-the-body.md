@@ -40,8 +40,7 @@ The last row is where discipline skills such as test-first or root-cause debuggi
 
 ## Pruning
 
-- **Delete no-ops.** A sentence the model already obeys by default ("be careful", "write clean code") costs context and changes nothing. Delete the whole sentence. Whether a sentence is a no-op is settled by running the skill without it.
-- **Don't cache what the agent can look up.** `package.json` scripts, config files, directory layout and `--help` output are already available and can't go stale. Write down what isn't: the unwritten convention, the reason behind a choice, the gotcha no config file reveals.
+- **A no-op is settled by testing.** Whether the model already does what a sentence says is answered by running the skill without it, not by guessing.
 - **One place per rule.** The same instruction in two places drifts apart and reads as more important than it is.
 - **No time-sensitive text.** "Before August, use the old API" will be wrong later. Describe the current way; put a legacy note in a collapsed section if it's still needed.
 
