@@ -18,7 +18,7 @@ For each task:
 
 1. Mark it in progress and re-read the task's text, even if you remember it: your memory is a summary, the task has the exact names and values.
 2. Follow the steps. Where a step says to use a skill (for example **tdd**, the test-first loop), use it.
-3. Run the verification the task specifies and read the output. Redirect long test output to a file and read its tail, so it doesn't fill your context.
+3. Run the verification the task specifies and read the output.
 4. Mark it complete only when all of this is true, with evidence from this session: every test the task names exists, ran, and you read its output; the final run passed; each expected result in the task was compared against the real output; any deviation is recorded. Tick the progress record in the same step as the work (the same command as the commit, say), not in a batch later.
 
 **Small plan errors** (a misnamed function, a wrong path, a step that contradicts the spec in a minor way): choose the smallest change that satisfies the spec, record it in the progress record as `deviation: <what> — <why> — <cost if wrong>`, and continue.
@@ -31,7 +31,7 @@ Use **systematic-debugging**, the root-cause process, when a verification failur
 
 ## 3. Verify the whole change
 
-- Run the plan's end-to-end verification and the project's full test suite (and lint/build if the project has them).
+- Run the closing checks the plan lists after its last task (end-to-end verification, cleanup); they belong to no task, so nothing else runs them. Then run the project's full test suite, and lint and build if the project has them.
 - **UI changes:** look at the real running result. Take a screenshot, with browser automation if your harness has it, compare it with the design or the plan's description, and fix the differences.
 - Report the commands you ran and what they returned, or the screenshot.
 
@@ -49,11 +49,9 @@ Before reporting the work as done, get a review of the diff in a fresh context. 
   - report **only gaps that affect correctness or the requirements**.
 - **Without subagents:** do a deliberate self-review with the same checklist, reading the diff as if someone else wrote it, and say in your report that the review was a self-review.
 
-**Grade the findings yourself.** The reviewer's severity is advice; re-grade each finding by what a user gets if it ships. Decide each "Declined to judge" line the same way: it becomes a finding, or a recorded deviation saying why it stands. Fix the Critical and Important findings in one pass, each with a test that fails first, then run the full suite. List Minor findings as Deferred instead of fixing them. A reviewer asked to find gaps will usually report some even when the work is sound, so don't chase style suggestions and speculative edge cases.
+**Grade the findings yourself**, as **receiving-code-review** describes: severity by what a user gets if it ships, not by the reviewer's label. Decide each "Declined to judge" line the same way: it becomes a finding, or a recorded deviation saying why it stands. Fix the Critical and Important findings in one pass, each with a test that fails first, then run the full suite. List Minor findings as Deferred instead of fixing them.
 
 ## 5. Finish
-
-Before the final review, run the closing checks the plan lists after its last task (end-to-end verification, cleanup). They belong to no task, so nothing else will run them; plan-authoring notes aren't steps.
 
 Summarise what was built, the verification evidence, every deviation and decision you recorded (with its cost if wrong), and the deferred findings (copy them into the pull request description if you open one; git history can't recover them). Then offer the integration options — merge, open a pull request, or leave the branch as it is — and do what the user chooses.
 
