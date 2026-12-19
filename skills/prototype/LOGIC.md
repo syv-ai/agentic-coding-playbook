@@ -38,6 +38,8 @@ This is what makes the prototype useful past its own lifetime. When the question
 
 ### 3. Build the page
 
+Fetch and follow [the collection's page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md): the state model is the picture, and a guided walkthrough can step itself in a slow loop until the user takes over.
+
 One file, plain HTML, CSS and JavaScript: no framework, no bundler, no server, everything inline so it opens by double-click. Label everything in **domain language** — buttons and fields read like the business, not the reducer.
 
 Top to bottom:
@@ -49,17 +51,11 @@ Top to bottom:
 
 Keep the styling restrained: readable type, generous spacing, one accent colour, no animation competing with the state.
 
-Follow the page contract so it renders well wherever it's opened. In Claude Code, load the `artifact-design` skill before writing it.
-
-- `<title>`: a two-to-four-word name.
-- Colours as tokens on `:root`, with dark values under `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { … } }` and again under `:root[data-theme="dark"]`; give `body` an explicit background.
-- No external scripts unless they're pinned to an exact version from cdnjs.cloudflare.com, cdn.jsdelivr.net/npm/, unpkg.com, cdn.tailwindcss.com or code.jquery.com; usually you need none.
-- When publishing, leave out the doctype, `<html>`, `<head>` and `<body>` tags: the publisher adds them. A local file keeps them.
-- Works at phone width: 16px side gutter, no horizontal scroll. Don't rely on `alert`, `confirm` or `prompt`; published pages ignore them.
+Give it a two-to-four-word `<title>`, colours that work in light and dark, and a layout that holds at phone width. Don't rely on `alert`, `confirm` or `prompt`; published pages ignore them.
 
 ### 4. Hand it over
 
-Write the file next to the code it's prototyping for. If your harness can publish a page (in Claude Code, the `Artifact` tool), publish it and give the user the link; the page is private to them until they share it, and republishing the same file after a change keeps the link. Otherwise open the file if you can and give its full absolute path.
+Write the file next to the code it's prototyping for, open it, and give its full absolute path. In Claude Code, also offer to publish it (load `artifact-design` first) when the user wants to pass it to someone who doesn't run code; publishing uploads it.
 
 The interesting moments are when the user says "wait, that shouldn't be possible" or "huh, I assumed X would be different" — those are the bugs in the _idea_, which is the whole point. If they want new actions or another scenario, add them. Prototypes evolve.
 
@@ -73,9 +69,5 @@ Build a small terminal app around the same pure module, in the host project's la
 
 ## Anti-patterns
 
-- **Don't add tests.** A prototype that needs tests is no longer a prototype.
 - **Don't wire it to the real database.** Use an in-memory store unless the question is specifically about persistence.
-- **Don't generalise.** No "what if we wanted to support X later." The prototype answers one question.
-- **Don't blur the logic and the page together.** If the pure module touches the DOM, `document` or button handlers, it's no longer liftable. Keep the page a thin shell over the module.
-- **Don't reach for a framework, bundler or server.** One file the user opens; a dev server defeats the point.
 - **Don't ship the page into production.** It's built for clicking through by hand. The logic module behind it is the bit worth keeping.

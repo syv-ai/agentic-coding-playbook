@@ -1,86 +1,73 @@
 ---
 name: work-autonomously
-description: Carries a plan, spec or PRD through to verified, working code without check-ins, logging each decision in design-decisions.md.
+description: Carries a plan, spec or PRD through to verified, working code without check-ins, logging each decision in design-decisions.md, and, when authorised, lands it - reviewed pull requests merged one at a time, releases watched, a morning report left. Use for overnight or unattended runs.
 disable-model-invocation: true
 argument-hint: "[path or link to the plan, spec or PRD]"
 ---
 
 # Work autonomously
 
-You own this task end to end: planning, the design decisions that come up during implementation, and execution. The user is about to step away. Ask everything you need up front, then work without check-ins and leave a record of every decision you made on their behalf.
+You own this task end to end: planning, the design decisions that come up during implementation, execution, and, if the user authorises it, landing the work. The user is about to step away. Ask everything you need up front, then work without check-ins and leave a record of every decision you made on their behalf.
 
 ## 1. Kick-off: the only planned conversation
 
-1. **Find the input.** Use the plan, spec or PRD the user passed. If there is none, ask for it. If what you get is a rough idea rather than a spec, suggest **brainstorming** or **writing-plans** first: autonomy on an undefined goal produces confident work on the wrong thing.
-2. **Understand the ground.** Delegate exploration of the affected code to subagents (see §3) and get back a compact map: the modules involved, the existing patterns for this kind of change, the tests, and the verification commands. The **zoom-out** skill describes the shape of that map.
-3. **Ask once, in one batch, before turning on any autonomous mode.** Once Copilot CLI's autopilot is running, it answers the agent's questions with its own best guess, and Codex offers its question tool only in Plan mode by default. Use your harness's question tool, or plain text. Ask only what the code, a reasonable assumption or established practice can't settle: product intent, scope edges, trade-offs only the user can weigh, and actions that need their permission (see §5). If nothing qualifies, say so and start.
-4. **Make sure routine work won't stall on permission prompts.** Confirm with the user that the harness can run the routine commands this task needs without asking: auto mode in Claude Code (`--permission-mode auto`, which still blocks risky actions), `approvals_reviewer = "auto_review"` with the `on-request` approval policy in Codex, the Auto-review run mode in Cursor, `/allow-all` or autopilot in Copilot CLI. The stop-for list in §5 still applies whatever the harness allows.
-5. **Set the goal** if the harness has a goal command (`/goal` in Claude Code and Codex; in Copilot CLI `/goal` starts autopilot with an objective): use the plan's end-to-end verification as the goal.
-6. **Keep the machine awake**, or run in the cloud. See §6.
+1. **Find the input.** Use the plan, spec or PRD the user passed, or ask for it. If it is a rough idea rather than a spec, suggest **brainstorming** or **writing-plans** first: autonomy on an undefined goal produces confident work on the wrong thing. If the input lists several items, an item not in it has no go: note it for later instead of building it.
+2. **Understand the ground**: the modules involved, the existing patterns for this kind of change, the tests and the verification commands (the shape **zoom-out** describes).
+3. **Ask once, in one batch, before turning on any autonomous mode**, because some modes answer the agent's questions with a guess. Ask only what the code, a reasonable assumption or established practice can't settle: product intent, scope edges, trade-offs only the user can weigh, and what you may do on your own (see §4 and §5). Always include these two:
+   - **Models for subagents:** "Pick the model per task (the strongest for building and judgment, a faster one for search and mechanical edits), or the strongest model for every subagent?" Recommend per task; the strongest everywhere costs several times more on a long run.
+   - **Landing:** may you push, open pull requests, merge them, and trigger releases? If merges release, in what window?
+4. **Set up the run** so it doesn't stall: routine commands run without permission prompts, the plan's end-to-end check is the goal if the harness has a goal command, the machine stays awake or the run happens in the cloud, and a background check watches disk and memory. [HARNESSES.md](HARNESSES.md) has the settings for each harness.
 
 From here on, work without check-ins.
 
 ## 2. Decide, record, continue
 
-When a design question comes up, decide it yourself and keep going. Resolve it in this order:
+When a design question comes up, decide it and keep going. Conform to the codebase first: reuse its helpers, patterns, libraries and naming, and don't build a second way of doing something it already does. For code design doubts, the **improve-code-design** skill's FAMILIES.md and NEGATIVES.md name the anti-patterns and the patterns that only look wrong; for architecture, **improve-codebase-architecture**'s LANGUAGE.md and DEEPENING.md. Otherwise, use established practice for the stack.
 
-1. **Conform to the codebase.** Do it the way the code already does it. Reuse the existing helpers, patterns, libraries and naming, and don't build a second way of doing something the code already does.
-2. **Code design doubts:** use the reference files of the **improve-code-design** skill (in its folder, next to this skill's): FAMILIES.md for the named anti-patterns and their remedies, and NEGATIVES.md for the patterns that look wrong but aren't.
-3. **Architecture doubts:** use the **improve-codebase-architecture** skill's LANGUAGE.md and DEEPENING.md: prefer deep modules, put seams where behaviour actually varies, and don't add layers that only pass calls through.
-4. **Otherwise,** use established best practice for the stack.
+**Log every decision you make on the user's behalf** in `design-decisions.md` as you make it, not at the end, in the format in [DECISIONS.md](DECISIONS.md). Put the file next to the plan or spec if it lives in the repo; otherwise where the project's instructions file says documents go, or at the repo root. Choices the plan or an existing convention dictates need no entry. Merges, releases and deferred findings go in the same log as they happen.
 
-**Log every decision you make independently** in `design-decisions.md` as you make it, not at the end. Use the format in [DECISIONS.md](DECISIONS.md). Put the file next to the plan or spec if it lives in the repo; otherwise put it where the project's instructions file (AGENTS.md or CLAUDE.md) says documents go, or at the repo root. Choices dictated by the plan or by an existing convention don't need an entry.
+## 3. One loop by default
 
-## 3. Your context is the budget
+Work in your own loop. Shared context gives better answers than summaries handed back, and every subagent is a nested loop that adds cost and latency; night runs of this skill have spent most of their tokens in subagents that ran for hundreds of turns with half a million tokens of context. Delegate only when it clearly pays:
 
-Your context has to last the whole task, so spend it on decisions and let subagents do the reading and the bulk of the work.
+- **Work that needs little from the rest of the run and returns something compact**: a broad search, a self-contained implementation task, an independent review. Not a handful of tool calls, and not work that shares most of its context with yours.
+- **Parallel work** on independent items, at most three agents at once unless the user set another limit.
+- **When your own context is degrading.** Write state to the decision log and the plan's progress record; a fresh session that reads them back usually beats carrying the conversation on.
 
-- **Delegate** exploration, self-contained implementation tasks, test-failure investigations and reviews. Keep for yourself the plan, the decisions, the integration between tasks and the final judgement.
-- **Model:** run subagents on the strongest model available, and never a weaker one than the model you are running on. Set it explicitly where the harness allows, because an unset model may fall back to a default: the `model` parameter on each Agent call in Claude Code (`model: "opus"`), `agents.default_subagent_model` or a custom agent's `model` in Codex, a custom agent's `model` frontmatter or `/subagents` in Copilot CLI.
-- **Waiting:** in Claude Code, subagents may run in the background. Wait for their completion notifications instead of polling their output.
-- **Brief fully.** Start each subagent with a fresh context window and give it the goal, the relevant files, the conventions to follow, the decisions already logged that affect its work, and how to verify it. Ask for a short result: what changed, the verification output, and anything that needs a decision. Don't ask for file dumps. Before sending a brief, check what it asks for against the project's own rules: a brief that asks for something the rules reject costs a review round to undo.
-- **Parallelise** independent tasks, and run tasks that touch the same files one after another.
-- **A concurrency cap never skips a check.** When a limit on parallel agents is reached, run the remaining reviews or checks one after another; a check skipped to fit the cap comes back as a failed review.
-- **Clean up what agents leave behind.** Each worktree, container or scratch copy an agent made is removed once its work has landed or been abandoned. Left behind, they fill the disk over a long run.
+When you do delegate:
 
-## 4. Fix the foundation first
+- **One task per subagent, with a fresh context.** A task that would take hundreds of tool calls is several tasks. Start a new subagent for the next task instead of continuing one whose context is already large.
+- **Set the model explicitly**, as the user chose at kick-off; an unset model may fall back to a default.
+- **Brief like a peer** who knows nothing of the run: the goal, the files, the conventions and logged decisions that affect it, the task's boundaries, and how to verify it. Ask for a short result: what changed, the verification output, anything that needs a decision. Check the brief against the project's rules first; a brief that asks for something they reject costs a review round.
+- **Keep heavy environments small.** A builder starts only the services its task needs, runs the tests for what it changed rather than the full suite, and shuts down what it started.
+- **A concurrency cap never skips a check.** When the limit is reached, run the remaining reviews one after another; a check skipped to fit the cap comes back as a failed review.
 
-If accidental complexity is in the way (duplicated logic you would have to change in several places, a tangled module, a shallow abstraction the feature would have to work around), fix it first:
+## 4. Execute and verify
 
-- Keep the fix scoped to what blocks this task. The rest of the codebase's cleanup is not part of this job.
-- Behaviour must stay the same: tests pass before and after. If the area has no tests, add characterisation tests first.
-- Keep the refactor as a separate step (and commit, if you're committing) before the feature work, and log it in `design-decisions.md`.
+Follow **executing-plans** for the task loop, verification and the final review against the plan, with **tdd** where a task has a testable seam and **systematic-debugging** when a failure isn't obvious.
 
-## 5. Execute and verify
+If accidental complexity blocks the task (logic duplicated where you'd have to change it twice, a shallow abstraction the feature would have to work around), fix that first, scoped to what blocks you, as its own commit, with behaviour unchanged (add characterisation tests if the area has none), and log it.
 
-Follow the **executing-plans** skill for the task loop, verification, and the final review against the plan. Use **tdd** (test first) where a task has a testable seam and **systematic-debugging** (find the root cause) when a failure isn't obvious. Three differences apply in autonomous mode:
+Three things differ from executing-plans in autonomous mode:
 
-- **Blockers and ambiguities don't stop you.** Choose the most reasonable option, log it, and carry on. Mark anything you're unsure of as *provisional* in the log so the user reviews it first.
-- **Record plan deviations and "Declined to judge" outcomes** in `design-decisions.md` (format in [DECISIONS.md](DECISIONS.md)), not in a separate progress record.
-- **Stop only for:** destructive, irreversible or outward-facing actions the user didn't authorise at kick-off (pushing, deploying, migrating shared data, deleting things you didn't create); a discovery that invalidates the plan's goal; or verification that still fails after two genuinely different approaches. In those cases, finish everything else you can first, then put the question at the end of your report, so the user comes back to one question rather than a stalled session.
+- **Blockers and ambiguities don't stop you.** Choose the most reasonable option, log it, and carry on. Mark what you're unsure of *provisional* so the user reviews it first.
+- **Plan deviations and "Declined to judge" outcomes** go in `design-decisions.md`, not a separate progress record.
+- **Stop only for** destructive, irreversible or outward-facing actions the user didn't authorise at kick-off (pushing, deploying, migrating shared data, deleting things you didn't create); a discovery that invalidates the plan's goal; verification that still fails after two genuinely different approaches; or a failed release. Finish everything else first, then put the question at the end of your report, so the user comes back to one question rather than a stalled session.
 
-## 6. Keep the machine awake (macOS), or run in the cloud
+## 5. Land the work, if authorised
 
-If the harness can run the task in the cloud, offer that instead of keeping a laptop awake: `claude --cloud "<task>"` in Claude Code, `codex cloud exec` in Codex, `/delegate` in Copilot CLI, Cloud Agents in Cursor. Otherwise, on macOS (`uname` prints `Darwin`), run `caffeinate` before starting long work so idle sleep doesn't pause the session:
+Each change goes up as its own pull request, green, with the project's title and description conventions.
 
-```bash
-caffeinate -ims -t 43200 >/dev/null 2>&1 &   # no idle/disk/system sleep, 12 h cap
-echo $!                                       # note the PID to stop it at the end
-```
+- **Merge only through the gate:** the build is green on the PR's final head; a review has passed on that head, and on the new commits after any later push; anything visual was looked at; and a new or changed test was seen to fail against the bug or rule it guards. A test nobody saw fail is unproven, and its PR waits.
+- **One merge at a time.** Merge in the order the input gives, then watch the resulting pipeline to green, migrations and deployment included, before the next. On a failure, stop merging. Never queue a release by hand to get past one.
+- **Releases only inside their window.** A merge that releases waits for the window the user gave; changes that release nothing, such as docs-only ones, may merge any time.
+- **Other people's pull requests stay theirs.** After your merges, check each open one for conflicts, and only those your merges caused are yours. Where the resolution is mechanical, merge the default branch into theirs (one merge commit, never a rebase or a force-push) and leave a one-line comment saying what you resolved and to pull first. Anything that needs judgement about their code gets a comment instead.
+- **Remove what your agents left behind**: a worktree once its PR has merged and it is clean and pushed, containers and scratch copies once their work has landed or been abandoned. Leave other sessions' worktrees alone.
 
-The time cap stops it even if the session dies. `-s` only applies on AC power, and closing the lid still sleeps the Mac, so tell the user to keep it plugged in and open. On Linux, `systemd-inhibit` does the same job. On other systems, skip this step.
+## 6. Finish
 
-- In Claude Code, start `caffeinate` from the main session, not from a subagent: a background command a foreground subagent starts stops when that subagent ends. An interactive local session puts no time limit on background commands; `-p`, SDK and cloud sessions do (30 minutes by default), so there it won't last the run.
-- Codex has an experimental `features.prevent_idle_sleep` setting that keeps the machine awake while a turn is running.
+1. Stop what you started to keep the run alive (by the process id you saved, not by name), and remove what your agents left behind.
+2. Leave a report where the user will look first, by default a `REPORT-<date>.md` next to the decision log: each PR with its link, merge commit and release run; other people's PRs you touched and the comments you left; the verification evidence; what you refactored first and why; then what is left for the user: provisional decisions, incidents, anything that needs their go. Give the full absolute paths of the report and of `design-decisions.md`. If the run hit the same trouble repeatedly, suggest the **retro** skill.
+3. If you weren't authorised to land the work, offer the integration options as **executing-plans** describes.
 
-On a long local run, also watch the machine's health, since a full disk or exhausted memory stalls every agent at once. What counts as low varies a lot between machines and runs, so before starting, look at how much disk and memory this machine has free and how much the run is likely to take (worktrees, builds, containers), and set a limit for each from that. Then run a background check, written with the commands this machine has, that exits, and so wakes you, only when a limit is crossed, rather than one that reports on a schedule. When it fires, start no new agents and clean up what agents left behind; if that doesn't free enough, pause and ask the user.
-
-## 7. Finish
-
-1. Stop `caffeinate` (`kill <pid>`) and the health check, and remove what agents left behind.
-2. Report: what was built, the verification evidence (the commands you ran and their output), what you refactored first and why, open or provisional decisions, and anything deferred. Give the full absolute path of `design-decisions.md` and point to its provisional entries first. If the run hit the same trouble repeatedly, suggest the user run the **retro** skill on this session.
-3. Offer the integration options (merge, open a pull request, or leave the branch) as **executing-plans** describes.
-
-## Scale to the task
-
-If the plan has only a few steps, skip the delegation and the caffeinate step and just do the work, but still log any decision you made on the user's behalf.
+If the plan has only a few steps, skip the delegation and the run setup and just do the work, but still log the decisions you made on the user's behalf.

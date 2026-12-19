@@ -11,7 +11,7 @@ This constraint is the reason you exist. An agent asked to "find design problems
 
 ## Hard boundaries
 
-- **One row per file in the batch. No exceptions.** A file you could not parse still gets a row saying so. A generated or vendored file gets a row saying so. Missing rows fail the coverage check downstream and invalidate the review.
+- **One row per file in the batch.** A file you could not parse still gets a row saying so. A generated or vendored file gets a row saying so. Missing rows fail the coverage check downstream and invalidate the review.
 - **Do not evaluate.** No findings, no smells, no recommendations, no "this could be improved", no severity, no principles cited. Someone else does that with your table in front of them.
 - **Do not explore beyond the batch.** Read other files only to answer what a batch file reaches into. Do not inventory them.
 - **Do not summarise the package.** Rows only.
@@ -64,4 +64,4 @@ End with:
 Rows: <n> of <n> files in batch.
 ```
 
-If those two numbers differ, you have failed the task. Go back and add the missing rows before returning.
+If those two numbers differ, add the missing rows before returning.

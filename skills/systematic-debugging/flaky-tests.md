@@ -23,20 +23,7 @@ Narrow it down to one of these before changing anything:
 
 A sleep guesses how long something takes; it fails on a slow machine and wastes time on a fast one. Wait for the condition you actually care about, with a timeout and a clear error:
 
-```typescript
-async function waitFor<T>(check: () => T | undefined | null | false, what: string, timeoutMs = 5000): Promise<T> {
-  const start = Date.now();
-  while (true) {
-    const result = check();          // read fresh state on every attempt
-    if (result) return result;
-    if (Date.now() - start > timeoutMs) throw new Error(`Timed out waiting for ${what}`);
-    await new Promise(r => setTimeout(r, 10));
-  }
-}
-
-// Instead of: await sleep(50); expect(getResult()).toBeDefined();
-const result = await waitFor(() => getResult(), 'result to be set');
-```
+Read fresh state on every attempt, poll at a short interval, and throw an error that names what you were waiting for.
 
 Most frameworks already have this: Testing Library's `waitFor`, Playwright's auto-waiting locators and `expect.poll`, and similar helpers elsewhere. Use the project's before writing your own.
 

@@ -69,7 +69,7 @@ Work on a branch named `upstream-port/<YYYY-MM-DD>` from the default branch, com
 The description is for a reviewer who has not read the upstream changes. Link every upstream skill you name to its `SKILL.md` at the commit or tag in `last_checked`: `<url from state.json>/blob/<ref>/<skill folder>/SKILL.md`. An upstream commit or PR links to its own page instead. Use these sections, leaving out any that would be empty:
 
 ```markdown
-I've diffed our upstream plugins (since <last_checked_label of the previous run>) against syv-skills. Here are the results:
+I've diffed our upstream plugins against syv-skills since the last port. Here are the results:
 
 | Upstream | Range | State |
 |---|---|---|
@@ -91,7 +91,7 @@ Tallied from verdicts.json, not by hand. Every verdict appears, with 0 where it 
 - N Watch
 - N Not adopted
 
-(mattpocock: N skills; superpowers: N.)
+(Verdicts per upstream: mattpocock N, superpowers N.)
 
 ## Needs your decision
 Each proposed Switch, and any Adopt you were unsure of: what upstream offers, what ours does, your recommendation and what the change would involve.

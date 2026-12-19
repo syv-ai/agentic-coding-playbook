@@ -6,7 +6,7 @@ At system boundaries you don't control: external APIs, time and randomness, and 
 
 ## Designing boundaries that are easy to mock
 
-Pass dependencies in (see [interface-design.md](interface-design.md)), and:
+Pass dependencies in rather than creating them inside, and:
 
 **Prefer one function per operation over a generic fetcher.** Each mock then returns one known shape, with no branching in test setup.
 
@@ -33,5 +33,7 @@ const api = {
 **Mocking without knowing what the real thing does.** Mocking a high-level method can remove a side effect the test depends on, such as a config write, so the test passes or fails for the wrong reason. Run the test against the real implementation first, see what it needs, then mock the slow or external part at the lowest level that works.
 
 **Incomplete mock data.** A response mocked with only the fields this test reads hides assumptions; downstream code that reads `metadata.requestId` fails only in production. Mirror the real response shape, using the API's documentation or a captured example.
+
+**Mock drift.** A boundary mock returns, raises or writes something the real dependency never would, so the test passes against behaviour that doesn't exist. Take the mock's behaviour from an independent source: a recorded response, the dependency's docs or types, a contract test.
 
 **Mocks that outgrow the test.** When setup is longer than the test, or the mock needs methods the real component has, ask whether a test with real components would be simpler. It often is.

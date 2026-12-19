@@ -69,9 +69,9 @@ up on their own when a task matches a skill's description.
   interviews come in batches. `grill-me` and `brainstorming` first ask whether
   you want menus (quicker, but preset options can steer you toward the agent's
   assumptions) or open questions answered in your own words.
-- Skills that produce a page for you (reports, plans, prototypes) publish it
-  where the agent can, as with Claude Code's `Artifact` tool, and otherwise
-  write a local HTML file. Either way you get the link or the file's full path.
+- Skills that can show you a page (reports, plan reviews, mockups) ask first,
+  unless you already asked for one. In Claude Code the page is published;
+  elsewhere it's a local HTML file. Either way you get the link or full path.
 
 ### Then, in your project
 
@@ -79,14 +79,12 @@ up on their own when a task matches a skill's description.
 /setup-syv-skills
 ```
 
-It asks how your team works — tracker, specs and plans, planning depth,
-verification, which agents you use — and records the answers as a short
-section in your project's instructions file, AGENTS.md by default. It also
-checks that each agent you use reads that file: Claude Code reads AGENTS.md on
-its own when there is no CLAUDE.md, and Gemini CLI needs a setting or a
-GEMINI.md that imports it. If the repo has no commit gate, it offers to add
-one and proves it blocks a failing commit. The other skills follow that
-section. Updating the collection never touches it.
+It fetches the current setup guide from this repo ([guides/setup.md](../guides/setup.md)),
+checks that your agent is ready for the collection (version, skills visible,
+instructions file read, subagents, unattended runs, pages), then asks how your
+team works and records the answers as a short section in AGENTS.md. If the
+repo has no commit gate, it offers to add one. The other skills follow that
+section, and updating the collection never touches it.
 
 ## The catalog
 
@@ -94,22 +92,18 @@ section. Updating the collection never touches it.
 - [`brainstorming`](brainstorming/) — think an idea through before building: new angles and radical alternatives, your thoughts organised and mapped in the browser, every open decision settled with `grill-me`, then an agreed design or spec.
 - [`grill-me`](grill-me/) — the agent interviews you relentlessly until the idea or plan is unambiguous. The interview inside `brainstorming`, and usable on its own against a plan you already have.
 - [`track-work`](track-work/) — record what's being built (PRD, spec, feature description) and break it into work items with explicit dependencies, in whatever tracker the project uses. *(User-only command.)*
-- [`writing-plans`](writing-plans/) — turn a spec into a detailed implementation plan.
-- [`visual-plan`](visual-plan/) — render a high-stakes plan as a self-contained HTML review surface (diagrams, file maps, annotated code, open questions); decisions captured in the conversation.
+- [`writing-plans`](writing-plans/) — turn a spec into a detailed implementation plan, with an optional review page (diagrams, file map, open questions) for high-stakes plans.
 - [`prototype`](prototype/) — build a throwaway prototype to settle a design decision before committing: an HTML demo for logic and state, or several UI variations side by side.
 
 **Execution**
 - [`executing-plans`](executing-plans/) — execute a written plan task by task, verifying each step, with a fresh-context review against the plan at the end.
-- [`work-autonomously`](work-autonomously/) — hand over a plan or spec and walk away: one batch of questions up front, then the agent plans, decides and executes on its own, logging every decision in `design-decisions.md`, delegating to subagents to save context, and keeping a Mac awake with `caffeinate`. *(User-only command.)*
+- [`work-autonomously`](work-autonomously/) — hand over a plan or spec and walk away: one batch of questions up front, then the agent plans, decides and executes on its own, logging every decision in `design-decisions.md`, and, if you allow it, landing the work: reviewed PRs merged one at a time, releases watched, a report waiting in the morning. *(User-only command.)*
 - [`zoom-out`](zoom-out/) — get a higher-level map of an unfamiliar area of the codebase.
 
 **Quality & verification**
 - [`tdd`](tdd/) — red-green-refactor with behaviour-first, tracer-bullet tests.
 - [`systematic-debugging`](systematic-debugging/) — find the root cause before fixing, starting from a fast reproducible feedback loop; covers flaky tests and CI-only failures too.
 - [`receiving-code-review`](receiving-code-review/) — process review feedback with rigour, not performative agreement.
-
-**Safety**
-- [`guardrails`](guardrails/) — review what an agent could damage in this repo, note the safety controls already in place, and ask whether to cover each remaining risk with the agent's own settings (permission rules, sandbox). *(User-only command.)*
 
 **Architecture, lifecycle & meta**
 - [`improve-codebase-architecture`](improve-codebase-architecture/) — find shallow modules, propose deeper ones.
@@ -120,15 +114,15 @@ section. Updating the collection never touches it.
 - [`write-a-skill`](write-a-skill/) — create or revise agent skills: structure, a description that triggers, progressive disclosure and bundled resources.
 
 **Setup**
-- [`setup-syv-skills`](setup-syv-skills/) — interview the team about how agents should work here, record it in the instructions file, and add a commit gate if there isn't one. *(User-only command.)*
+- [`setup-syv-skills`](setup-syv-skills/) — check your agent is ready for the collection, then record how the team works in the instructions file. Follows [guides/setup.md](../guides/setup.md). *(User-only command.)*
+- [`recommended-skills`](recommended-skills/) — find a skill package Syv.ai recommends for a job this collection doesn't cover, such as a security audit. Follows [guides/registry.md](../guides/registry.md).
 
 ## Design principles
 
 - **Multi-agent.** AGENTS.md and plain `SKILL.md` folders first. Harness
   features (goals, hooks, subagent types, workflows) are optional notes next to
-  a portable default. Pages for people are published where the harness can
-  (Claude Code's `Artifact` tool) and written as local HTML files otherwise,
-  always with the link or full path shared.
+  a portable default. Pages for people are offered, not
+  assumed: published where the harness can, local HTML files otherwise.
 - **The project decides.** Skills don't assume GitHub, PRDs, a `docs/` folder or
   committed plans. They follow the project's instructions file, infer from the
   repo, and ask when still unsure.

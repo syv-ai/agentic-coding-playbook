@@ -52,6 +52,6 @@ Leave a contested item unchanged until the reviewer or user answers, and carry o
 
 ## Responding
 
-State what changed and where, or ask the specific question. Skip performative agreement ("Great point!"); the fix shows you took the feedback seriously.
+State what changed and where, or ask the specific question.
 
 Reply where the comment lives. On a pull request or work item, answer in the comment's own thread rather than as a new top-level comment (on GitHub: `gh api repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies`).

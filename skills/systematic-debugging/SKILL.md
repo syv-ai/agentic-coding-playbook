@@ -110,10 +110,6 @@ Then remove the instrumentation (search for the tag; for a repro the user ran, o
 
 If the evidence runs out, write down what you investigated and ruled out, add handling or monitoring at the symptom so the next occurrence leaves better evidence, and tell the user plainly that the cause is still unknown.
 
-## Signs you've drifted into guessing
-
-Several changes in one run, a fix you can't explain, a second fix stacked on one that didn't work, or "fixed" without rerunning the loop. Go back to the loop.
-
 ## Harness notes
 
 - **Cursor:** Debug Mode runs the user-reproduction pattern above.

@@ -78,7 +78,7 @@ Read REPORT.md before writing. Each kept finding gets an ID (T1, T2…) that bot
 
 - **No findings:** say so in the conversation, with the coverage. Write nothing.
 - **One or more:** write the Markdown findings file where the project's instructions file (AGENTS.md or CLAUDE.md) says plans or reviews go, otherwise in the OS temp directory, and give the full absolute path. Test fixes and removals are written as tasks **executing-plans** can run; design fixes as leads **improve-code-design** can take as its scope.
-- **Two or more Strong:** also the HTML page, published where the harness can (Claude Code's `Artifact` tool), otherwise a local file.
+- **Two or more Strong:** offer an HTML page of the findings for reading; running autonomously, skip it and say it's available. For the page, fetch and follow [the collection's page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md); then, in Claude Code, load the `artifact-design` skill and publish it; elsewhere, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path.
 
 Make no edits to tests or production code during the review.
 

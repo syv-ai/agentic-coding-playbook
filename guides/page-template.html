@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page title</title>
+<!--
+  syv-skills page template. Follow guides/pages.md.
+  Fill only the JSON in #page-data; the script draws everything.
+  Each entry in "views" becomes one full-screen section; the page snaps from
+  view to view and a small progress rail tracks where you are.
+    { "type": "map", ... }    nodes on a grid, edges, optional "tour" or
+                              before/after (nodes with "change")
+    { "type": "cards", ... }  findings as cards
+    { "type": "html", ... }   your own markup for what the others can't show
+                              (a UI mockup, options A/B/C); use the classes
+                              .options/.option/.letter, .split, .mock,
+                              .placeholder. Options toggle on click.
+  Publishing in Claude Code: keep <title>, <style>, both <script> blocks and
+  the <body> content; the publisher adds the rest.
+-->
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f7f7f4,#0f1113);--panel:light-dark(#ebebe5,#181b1f);--raise:light-dark(#ffffff,#262b31);--hover:light-dark(#f3f3ef,#2e343b);
+  --ink:light-dark(#1c1f22,#e6e8ea);--mute:light-dark(#646a71,#9aa1a8);--line:light-dark(#b9bcb5,#4a5158);
+  --focus:light-dark(#2d5bd7,#8fb0ff);--add:light-dark(#2f8a57,#6cc995);--del:light-dark(#b8483e,#ef8b80);--mod:light-dark(#b07b17,#e6b55a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity}
+@media (min-width:900px) and (min-height:640px){html{scroll-snap-type:y mandatory}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+code,pre{font:14px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.15;font-weight:650;margin:0;max-width:30ch}
+h2{font-size:clamp(20px,2.4vw,26px);line-height:1.2;font-weight:620;margin:0}
+.view{min-height:100svh;scroll-snap-align:start;padding:36px max(5vw,20px) 40px max(5vw,20px);max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.view>p{color:var(--mute);margin:0;max-width:62ch}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;flex:1}
+.stage{background:var(--panel);border-radius:18px;padding:22px}
+.frame{overflow-x:auto}
+svg.map{display:block;width:100%;height:auto;min-width:560px}
+.caption{color:var(--mute);min-height:1.6em;margin:12px 2px 0;transition:opacity .6s}
+aside{background:var(--panel);border-radius:18px;padding:22px;position:sticky;top:20px}
+aside h3{font-size:19px;line-height:1.3;margin:8px 0 10px}
+aside p{margin:0 0 14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px}
+dt{color:var(--mute);font-size:14px}dd{margin:0}
+pre{background:var(--raise);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:0}
+.hint{color:var(--mute);font-size:14px;margin:0}
+.kind{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--k,var(--line));flex:none}
+.pulse .dot{animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--k) 45%,transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--k) 0%,transparent)}}
+button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pill{background:var(--raise);border-radius:999px;padding:6px 14px;min-height:40px;transition:background .18s,transform .12s ease}
+.pill:hover{background:var(--hover)}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.press:active{transform:scale(.96)}
+button:focus-visible,.node:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--raise);border-radius:14px;padding:16px 18px;text-align:left;width:100%;transition:background .18s,transform .12s ease,box-shadow .18s}
+.card:hover{background:var(--hover);box-shadow:0 6px 18px -12px color-mix(in srgb,var(--ink) 50%,transparent)}
+.card[aria-pressed=true]{background:color-mix(in srgb,var(--k) 14%,var(--raise))}
+.card b{display:block;font-size:16px;line-height:1.35;margin:8px 0 4px;font-weight:600}
+.card span.t{color:var(--mute);font-size:14px}
+.node{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:opacity .6s ease,transform .12s ease}
+.node rect{fill:var(--raise);transition:fill .18s}
+.node:hover rect{fill:var(--hover)}
+.node:active{transform:scale(.96)}
+.node text{fill:var(--ink);font-size:15px}
+.node .sub{fill:var(--mute);font-size:12px}
+.node circle{fill:var(--k,var(--line))}
+.sel rect{fill:color-mix(in srgb,var(--k) 16%,var(--raise))}
+.added rect{fill:color-mix(in srgb,var(--add) 16%,var(--raise))}
+.removed rect{fill:color-mix(in srgb,var(--del) 16%,var(--raise))}
+.changed rect{fill:color-mix(in srgb,var(--mod) 16%,var(--raise))}
+.edge{transition:opacity .6s ease}
+.edge path{fill:none;stroke:var(--line);stroke-width:1.6}
+.edge path.dash{stroke:var(--k,var(--mute));stroke-dasharray:3 14;animation:flow 9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-170}}
+.dim{opacity:.2}.gone{opacity:0;pointer-events:none}
+.rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:2}
+.rail button{width:28px;height:28px;display:grid;place-items:center;background:none;border-radius:50%;transition:transform .12s ease}
+.rail button:hover{background:var(--panel)}
+.rail button:active{transform:scale(.9)}
+.rail i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s,height .3s}
+.rail button[aria-current=true] i{background:var(--ink);height:16px;border-radius:4px}
+.bar{position:fixed;left:0;top:0;height:3px;background:var(--ink);width:0;z-index:2;transition:width .3s}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.option{background:var(--raise);border-radius:14px;padding:16px 18px;text-align:left;display:flex;gap:14px;align-items:flex-start;transition:background .18s,transform .12s ease}
+.option:hover{background:var(--hover)}
+.option[aria-pressed=true]{background:color-mix(in srgb,var(--focus) 14%,var(--raise))}
+.letter{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-weight:600;font-size:14px}
+.option h3{margin:0 0 2px;font-size:16px}.option p{margin:0;color:var(--mute);font-size:14px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.mock{background:var(--raise);border-radius:12px;padding:14px;display:grid;gap:10px}
+.placeholder{background:var(--panel);border-radius:8px;min-height:44px;display:grid;place-items:center;color:var(--mute);font-size:13px;padding:6px 10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.press:active,.node:active{transform:none}}
+@media (max-width:900px){.body{grid-template-columns:1fr}aside{position:static}.rail{display:none}}
+@media (min-width:901px){.bar{display:none}}
+@media (max-width:600px){.view{padding-top:28px}.stage,aside{padding:16px;border-radius:14px}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<nav class="rail" id="rail" aria-label="Sections"></nav>
+<div id="views"></div>
+
+<script type="application/json" id="page-data">
+{
+  "title": "Replace with a 2–4 word title",
+  "question": "One line: the question this page answers, or its finding.",
+  "kinds": {
+    "module": { "label": "Module", "light": "#2d5bd7", "dark": "#8fb0ff" },
+    "store":  { "label": "Store",  "light": "#2f8a57", "dark": "#6cc995" }
+  },
+  "views": [
+    {
+      "type": "map",
+      "heading": "Orders flow through two modules",
+      "nodes": [
+        { "id": "a", "label": "Order intake", "kind": "module", "col": 0, "row": 0, "text": "Takes orders from the web and API.", "facts": [["Files", "src/intake/"]] },
+        { "id": "b", "label": "Pricing", "kind": "module", "col": 1, "row": 0, "text": "Prices an order." },
+        { "id": "c", "label": "Orders DB", "kind": "store", "col": 1, "row": 1, "text": "Postgres." }
+      ],
+      "edges": [ { "from": "a", "to": "b", "flow": true }, { "from": "a", "to": "c" } ],
+      "tour": [ { "node": "a", "caption": "Orders arrive here." }, { "node": "b", "caption": "Each one is priced." } ]
+    },
+    {
+      "type": "cards",
+      "heading": "One finding",
+      "cards": [ { "title": "Pricing leaks across the seam", "kind": "module", "note": "Strong", "text": "Two callers recompute discounts.", "code": "price(order) // and again in intake" } ]
+    }
+  ]
+}
+</script>
+
+<script>
+{
+const D = JSON.parse(document.getElementById('page-data').textContent);
+const $ = id => document.getElementById(id);
+const SVG = ['svg','g','rect','text','path','title','circle'];
+const el = (tag, attrs = {}, text) => { const e = SVG.includes(tag) ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; return e; };
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const K = k => (D.kinds || {})[k] || {};
+const kc = k => K(k).light ? `light-dark(${K(k).light}, ${K(k).dark})` : 'var(--line)';
+const kindTag = (k, extra, pulse) => { const s = el('span', { class: 'kind' + (pulse ? ' pulse' : '') }); s.style.setProperty('--k', kc(k)); s.append(el('i', { class: 'dot' }), document.createTextNode([K(k).label, extra].filter(Boolean).join(' · '))); return s; };
+document.title = D.title;
+
+function details(aside, item) {
+  aside.replaceChildren();
+  if (!item) { aside.append(el('p', { class: 'hint' }, 'Select anything to see its details here.')); return; }
+  if (item.kind) aside.append(kindTag(item.kind, item.note));
+  aside.append(el('h3', {}, item.label || item.title));
+  if (item.text) aside.append(el('p', {}, item.text));
+  if (item.facts) { const dl = el('dl'); for (const [k, v] of item.facts) dl.append(el('dt', {}, k), el('dd', {}, v)); aside.append(dl); }
+  if (item.code) { const pre = el('pre'); pre.append(el('code', {}, item.code)); aside.append(pre); }
+}
+
+// Shorten an SVG label to fit, with an ellipsis; the full text stays in <title> and the details panel.
+function fit(t, max) {
+  const full = t.textContent; if (t.getComputedTextLength() <= max) return;
+  let lo = 0, hi = full.length;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; t.textContent = full.slice(0, m).trimEnd() + '…'; if (t.getComputedTextLength() <= max) lo = m; else hi = m - 1; }
+  t.textContent = full.slice(0, lo).trimEnd() + '…';
+}
+
+function map(V, stage, aside, cap) {
+  const CW = 236, RH = 112, W = 188, H = 62, P = 24;
+  const cols = Math.max(...V.nodes.map(n => n.col)) + 1, rows = Math.max(...V.nodes.map(n => n.row)) + 1;
+  const pos = Object.fromEntries(V.nodes.map(n => [n.id, { x: P + n.col * CW, y: P + n.row * RH }]));
+  const svg = el('svg', { class: 'map', viewBox: `0 0 ${P * 2 + (cols - 1) * CW + W} ${P * 2 + (rows - 1) * RH + H}`, role: 'img', 'aria-label': V.heading || D.title });
+  const edges = V.edges.map(e => {
+    const a = pos[e.from], b = pos[e.to], x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x, y2 = b.y + H / 2;
+    const d = x2 > x1 ? `M${x1},${y1} C${x1 + 50},${y1} ${x2 - 50},${y2} ${x2},${y2}` : `M${a.x + W / 2},${a.y + H} C${a.x + W / 2},${a.y + H + 36} ${b.x + W / 2},${b.y - 36} ${b.x + W / 2},${b.y}`;
+    const g = el('g', { class: 'edge' }); g.style.setProperty('--k', kc((V.nodes.find(n => n.id === e.from) || {}).kind));
+    g.append(el('path', { d })); if (e.flow) g.append(el('path', { d, class: 'dash' }));
+    svg.append(g); return { ...e, g };
+  });
+  const labels = [];
+  const nodes = V.nodes.map(n => {
+    const { x, y } = pos[n.id];
+    const g = el('g', { class: 'node' + (n.change ? ' ' + n.change : ''), tabindex: 0, role: 'button', 'aria-label': n.label });
+    g.style.setProperty('--k', kc(n.kind));
+    const t = el('text', { x: x + 32, y: y + 27 }, n.label), s = el('text', { x: x + 32, y: y + 46, class: 'sub' }, [K(n.kind).label, n.change].filter(Boolean).join(' · '));
+    g.append(el('title', {}, n.label), el('rect', { x, y, width: W, height: H, rx: 12 }), el('circle', { cx: x + 17, cy: y + 22, r: 4.5 }), t, s);
+    labels.push(t, s); svg.append(g); return { ...n, g };
+  });
+  const reach = id => { const s = new Set([id]); let grew = true; while (grew) { grew = false; for (const e of edges) if (s.has(e.from) && !s.has(e.to)) { s.add(e.to); grew = true; } } for (const e of edges) if (e.to === id) s.add(e.from); return s; };
+  const focus = id => { const s = id ? reach(id) : null; for (const n of nodes) { n.g.classList.toggle('dim', !!s && !s.has(n.id)); n.g.classList.toggle('sel', n.id === id); } for (const e of edges) e.g.classList.toggle('dim', !!s && !(s.has(e.from) && s.has(e.to))); };
+  const timers = []; const stop = () => { timers.forEach(clearInterval); timers.length = 0; };
+  for (const n of nodes) {
+    const pick = () => { stop(); focus(n.id); details(aside, n); cap.textContent = ''; };
+    n.g.addEventListener('click', pick); n.g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  }
+  svg.addEventListener('click', e => { if (e.target === svg) { stop(); focus(null); details(aside, null); } });
+  const frame = el('div', { class: 'frame' }); frame.append(svg); stage.append(frame);
+  requestAnimationFrame(() => labels.forEach(t => fit(t, W - 44)));
+
+  if (nodes.some(n => n.change)) {
+    const bar = el('div', { class: 'row', role: 'group', 'aria-label': 'Before and after' }); bar.style.marginBottom = '14px'; const btns = {};
+    const show = s => { for (const n of nodes) n.g.classList.toggle('gone', (s === 'before' && n.change === 'added') || (s === 'after' && n.change === 'removed')); const gone = new Set(nodes.filter(n => n.g.classList.contains('gone')).map(n => n.id)); for (const e of edges) e.g.classList.toggle('gone', gone.has(e.from) || gone.has(e.to)); for (const k in btns) btns[k].setAttribute('aria-pressed', k === s); };
+    for (const s of ['before', 'after']) { btns[s] = el('button', { type: 'button', class: 'pill press' }, s === 'before' ? 'Before' : 'After'); btns[s].addEventListener('click', () => { stop(); show(s); }); bar.append(btns[s]); }
+    frame.before(bar); show('after');
+    if (!still) { let s = 'after'; timers.push(setInterval(() => show(s = s === 'after' ? 'before' : 'after'), 7000)); }
+  } else if (V.tour?.length) {
+    let i = 0; const step = () => { const t = V.tour[i++ % V.tour.length]; focus(t.node); cap.textContent = t.caption || ''; };
+    if (still) cap.textContent = V.tour[0].caption || ''; else { step(); timers.push(setInterval(step, 6000)); }
+  }
+}
+
+function cards(V, stage, aside) {
+  const wrap = el('div', { class: 'cards' }); const all = [];
+  for (const c of V.cards) {
+    const b = el('button', { class: 'card press', type: 'button', 'aria-pressed': 'false' }); b.style.setProperty('--k', kc(c.kind));
+    b.append(kindTag(c.kind, c.note, /\bStrong\b/.test(c.note || '') || c.pulse), el('b', {}, c.title));
+    if (c.text) b.append(el('span', { class: 't' }, c.text));
+    b.addEventListener('click', () => { all.forEach(x => x.setAttribute('aria-pressed', x === b)); details(aside, c); });
+    wrap.append(b); all.push(b);
+  }
+  stage.append(wrap);
+}
+
+// Options in an html view: click to select, one at a time unless the group has data-multi.
+function options(stage) {
+  for (const group of stage.querySelectorAll('.options')) for (const o of group.querySelectorAll('.option')) {
+    o.setAttribute('role', 'button'); o.setAttribute('tabindex', '0'); o.classList.add('press'); o.setAttribute('aria-pressed', 'false');
+    const pick = () => { const on = o.getAttribute('aria-pressed') !== 'true'; if (!group.hasAttribute('data-multi')) group.querySelectorAll('.option').forEach(x => x.setAttribute('aria-pressed', 'false')); o.setAttribute('aria-pressed', on); };
+    o.addEventListener('click', pick); o.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  }
+}
+
+const sections = D.views.map((V, i) => {
+  const sec = el('section', { class: 'view', id: 'v' + i, 'aria-label': V.heading || D.title });
+  if (i === 0) { sec.append(el('h1', {}, D.title)); if (D.question) sec.append(el('p', {}, D.question)); }
+  if (V.heading) sec.append(el('h2', {}, V.heading));
+  const body = el('div', { class: 'body' }), stage = el('div', { class: 'stage' }), aside = el('aside', { 'aria-live': 'polite' }), cap = el('p', { class: 'caption' });
+  details(aside, null); body.append(stage, aside); sec.append(body);
+  if (V.type === 'map') { map(V, stage, aside, cap); stage.append(cap); } else if (V.type === 'cards') cards(V, stage, aside);
+  else if (V.type === 'html') { stage.innerHTML = V.html; options(stage); if (!V.details) body.style.gridTemplateColumns = '1fr', aside.remove(); }
+  $('views').append(sec); return sec;
+});
+
+const rail = $('rail');
+const dots = sections.map((s, i) => { const b = el('button', { type: 'button', 'aria-label': D.views[i].heading || D.title, title: D.views[i].heading || D.title }); b.append(el('i')); b.addEventListener('click', () => s.scrollIntoView({ behavior: still ? 'auto' : 'smooth' })); rail.append(b); return b; });
+if (sections.length < 2) rail.remove();
+const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { const i = sections.indexOf(e.target); dots.forEach((d, j) => d.setAttribute('aria-current', i === j)); } }, { threshold: .5 });
+sections.forEach(s => io.observe(s));
+const progress = () => { const h = document.documentElement; $('bar').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%'; };
+addEventListener('scroll', progress, { passive: true }); progress();
+}
+</script>
+</body>
+</html>

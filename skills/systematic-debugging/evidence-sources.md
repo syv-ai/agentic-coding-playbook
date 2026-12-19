@@ -13,8 +13,6 @@ A debugger shows state at one moment, or through a deep call chain, without edit
 - **CLI:** `gdb -batch -ex run -ex bt --args ./prog` or `lldb --batch -o run -o bt -- ./prog` for a native stack trace; `python -m pdb`, `node inspect` for scripted sessions.
 - **Over the Debug Adapter Protocol:** [Microsoft DebugMCP](https://github.com/microsoft/DebugMCP) lets an agent set breakpoints and logpoints, step and evaluate expressions, either inside VS Code or as a standalone CLI driving DAP adapters you configure.
 
-On the mixed evidence for debuggers: in [debug-gym](https://arxiv.org/abs/2503.21557), giving models `pdb` raised success on SWE-bench-Lite for most models but lowered it for some weaker ones, and made no clear difference on simple tasks. Agents with only a shell also do well on SWE-bench.
-
 ## Browser
 
 - **Chrome DevTools MCP** ([announcement](https://developer.chrome.com/blog/chrome-devtools-mcp)) gives the agent console messages, network requests, DOM and CSS inspection, and performance traces.

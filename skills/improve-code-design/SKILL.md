@@ -1,6 +1,6 @@
 ---
 name: improve-code-design
-description: Finds named design problems in a codebase — the anti-patterns coding agents produce most — and names the remedy for each. Use for a design review, when assessing agent-generated code, when changing one thing keeps breaking another, or when someone shares more than one file and asks for an opinion on it, even if they never say "design". Not for single-function bug hunts, formatting or performance work.
+description: Finds named design problems in a codebase — the anti-patterns coding agents produce most — and names the remedy for each. Use for a design review, when assessing agent-generated code, when changing one thing keeps breaking another, or when someone shares more than one file and asks for an opinion on it, even if they never say "design". Not for single-function bug hunts, formatting or performance work, or for finding module-deepening refactors across a codebase (improve-codebase-architecture).
 ---
 
 # Improve Code Design
@@ -53,7 +53,7 @@ python3 "$SKILL_DIR/scripts/inventory.py" plan PATH --batch 8
 Hand each batch to the **design-inventory** subagent, started with a fresh context window. It returns a factual table per file and evaluates nothing. Pass the batch and nothing else; adding "and note anything problematic" reintroduces the satisficing this step removes. How to run it depends on the harness:
 
 - **Named agent registered:** the prompts ship inside this skill, in `$SKILL_DIR/subagents/`. The Claude Code and Cursor plugins register them as named agents, so say "Use the design-inventory subagent on batch 3: `<paths>`".
-- **Other harnesses with subagents:** start a subagent whose instructions are the prompt in `$SKILL_DIR/subagents/design-inventory.md` (the text below its frontmatter), and give it the batch. To keep it as a named agent, save it in Gemini CLI as a Markdown file in `.gemini/agents/` with only `name` and `description` frontmatter (the Claude Code `tools` and `model` values don't apply there), or in Codex as a TOML file in `.codex/agents/` with `name`, `description` and the prompt as `developer_instructions`.
+- **Other harnesses with subagents:** start a subagent whose instructions are the prompt in `$SKILL_DIR/subagents/design-inventory.md` (the text below its frontmatter), and give it the batch.
 - **No subagents:** run that prompt in a fresh chat per batch and paste the tables back, rather than doing the work inline here.
 
 Below ~15 files, skip delegation and read them yourself. Either way, write the path of every file that was read, one per line, to `covered.txt`, then prove coverage:
@@ -90,9 +90,9 @@ The eight rules, so you can draft against them. The auditor prompt owns their de
 
 ## 6. Report
 
-Two or more candidates rated Strong after the gate → write the report. Fewer → say it in the conversation and stop. Never build the report to justify the review.
+Two or more candidates rated Strong after the gate → offer the report page; if the user declines, or you're running autonomously, give the same content in the conversation. Fewer → say it in the conversation and stop. Never build the report to justify the review.
 
-The report is one self-contained page: published where the harness can (in Claude Code, the `Artifact` tool), where it stays private to the user until they share it; otherwise a local HTML file whose full absolute path you give the user. Delivery, contract, palette and card structure are in REPORT.md. Every candidate carries: a title in the codebase's own nouns · family · standard name · what it costs · the named remedy · what the remedy costs and how you'd know it was wrong. Coverage and the gate tally (drafted, kept, downgraded, dropped) go above the findings. No agent instructions in the report, and no refactoring yet.
+For the page, fetch and follow [the collection's page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md); then, in Claude Code, load the `artifact-design` skill and publish it; elsewhere, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path. REPORT.md maps the report onto the shared page template. Every candidate carries: a title in the codebase's own nouns · family · standard name · what it costs · the named remedy · what the remedy costs and how you'd know it was wrong. Coverage and the gate tally (drafted, kept, downgraded, dropped) go above the findings. No agent instructions in the report, and no refactoring yet.
 
 ## 7. Grill
 
