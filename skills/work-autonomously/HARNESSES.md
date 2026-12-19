@@ -27,16 +27,26 @@ Set it per subagent rather than relying on a default: the `model` parameter on e
 
 Offer the cloud first when the harness has it: `claude --cloud "<task>"`, `codex cloud exec`, `/delegate` in Copilot CLI, Cloud Agents in Cursor.
 
-Otherwise keep the machine awake. On macOS (`uname` prints `Darwin`):
+Otherwise keep the machine awake with the operating system's own tool, in the background, with a time cap so it stops even if the session dies. Note its process id, and stop it by that id at the end.
 
-```bash
-caffeinate -ims -t 43200 >/dev/null 2>&1 &   # no idle/disk/system sleep, 12 h cap
-echo $!                                       # note the PID to stop it at the end
+| OS | Command (12-hour cap) |
+|---|---|
+| macOS | `caffeinate -ims -t 43200` |
+| Linux with systemd | `systemd-inhibit --what=idle:sleep --why="agent run" sleep 43200` |
+| Windows | A hidden PowerShell process that runs the script below |
+
+```powershell
+# keep-awake.ps1: holds off system sleep while it runs (ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
+$k = Add-Type -PassThru -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'
+$k::SetThreadExecutionState(0x80000001) | Out-Null
+Start-Sleep -Seconds 43200
 ```
 
-The cap stops it even if the session dies. `-s` only applies on AC power, and closing the lid still sleeps the Mac, so tell the user to keep it plugged in and open. On Linux, `systemd-inhibit` does the same. Codex has an experimental `features.prevent_idle_sleep` setting.
+Start it with `Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList '-File', 'keep-awake.ps1'` and note the returned `Id`.
 
-In Claude Code, start `caffeinate` from the main session: a background command a foreground subagent starts stops when that subagent ends. Interactive local sessions put no time limit on background commands; `-p`, SDK and cloud sessions do (30 minutes by default).
+None of them stops a laptop sleeping when its lid closes, and macOS's `-s` holds only on mains power, so tell the user to keep it plugged in and open. If none applies, say so and suggest the cloud. Codex also has an experimental `features.prevent_idle_sleep` setting.
+
+In Claude Code, start it from the main session: a background command a foreground subagent starts stops when that subagent ends. Interactive local sessions put no time limit on background commands; `-p`, SDK and cloud sessions do (30 minutes by default).
 
 ## Machine health
 
