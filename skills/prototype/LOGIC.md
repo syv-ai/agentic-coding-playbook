@@ -38,6 +38,8 @@ This is what makes the prototype useful past its own lifetime. When the question
 
 ### 3. Build the page
 
+Fetch and follow [the collection's page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md): the state model is the picture, and a guided walkthrough can step itself in a slow loop until the user takes over.
+
 One file, plain HTML, CSS and JavaScript: no framework, no bundler, no server, everything inline so it opens by double-click. Label everything in **domain language** — buttons and fields read like the business, not the reducer.
 
 Top to bottom:

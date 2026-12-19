@@ -20,10 +20,10 @@
         "skills/engineering/improve-codebase-architecture": ["improve-codebase-architecture"],
         "skills/productivity/handoff": ["handoff"],
         "skills/engineering/retro": ["retro"],
-        "skills/misc/git-guardrails-claude-code": ["guardrails"],
         "skills/engineering/setup-matt-pocock-skills": ["setup-syv-skills"]
       },
       "considered": {
+        "skills/misc/git-guardrails-claude-code": { "verdict": "Not adopted", "reason": "Our guardrails skill, which followed it, was dropped in v1.3.0: harnesses' own permission modes and sandboxes cover it.", "at": "665a2d0" },
         "skills/engineering/ask-matt": { "verdict": "Not adopted", "reason": "A router over the upstream repo's own skills; meaningless for our collection.", "at": "665a2d0" },
         "skills/engineering/code-review": { "verdict": "Not adopted", "reason": "Standards-plus-spec review in parallel subagents. executing-plans already requires a fresh-context review of the diff against plan and spec, and harnesses ship review commands.", "at": "665a2d0" },
         "skills/engineering/codebase-design": { "verdict": "Not adopted", "reason": "Deep-module vocabulary; improve-codebase-architecture and improve-code-design already carry it.", "at": "9169c92" },

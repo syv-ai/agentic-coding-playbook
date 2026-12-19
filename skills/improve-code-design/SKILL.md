@@ -92,7 +92,7 @@ The eight rules, so you can draft against them. The auditor prompt owns their de
 
 Two or more candidates rated Strong after the gate → offer the report page; if the user declines, or you're running autonomously, give the same content in the conversation. Fewer → say it in the conversation and stop. Never build the report to justify the review.
 
-For the page, in Claude Code, load the `artifact-design` skill and publish it; elsewhere, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path. Palette and card structure are in REPORT.md. Every candidate carries: a title in the codebase's own nouns · family · standard name · what it costs · the named remedy · what the remedy costs and how you'd know it was wrong. Coverage and the gate tally (drafted, kept, downgraded, dropped) go above the findings. No agent instructions in the report, and no refactoring yet.
+For the page, fetch and follow [the collection's page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md); then, in Claude Code, load the `artifact-design` skill and publish it; elsewhere, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path. Palette and card structure are in REPORT.md. Every candidate carries: a title in the codebase's own nouns · family · standard name · what it costs · the named remedy · what the remedy costs and how you'd know it was wrong. Coverage and the gate tally (drafted, kept, downgraded, dropped) go above the findings. No agent instructions in the report, and no refactoring yet.
 
 ## 7. Grill
 
