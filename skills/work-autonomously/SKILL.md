@@ -25,7 +25,7 @@ From here on, work without check-ins.
 
 When a design question comes up, decide it and keep going. Conform to the codebase first: reuse its helpers, patterns, libraries and naming, and don't build a second way of doing something it already does. For code design doubts, the **improve-code-design** skill's FAMILIES.md and NEGATIVES.md name the anti-patterns and the patterns that only look wrong; for architecture, **improve-codebase-architecture**'s LANGUAGE.md and DEEPENING.md. Otherwise, use established practice for the stack.
 
-**Log every decision you make on the user's behalf** in `design-decisions.md` as you make it, not at the end, in the format in [DECISIONS.md](DECISIONS.md). Put the file next to the plan or spec if it lives in the repo; otherwise where the project's instructions file says documents go, or at the repo root. Choices the plan or an existing convention dictates need no entry. Merges, releases and deferred findings go in the same log as they happen.
+**Log every decision you make on the user's behalf** in `design-decisions.md` as you make it, not at the end, in the format in [DECISIONS.md](DECISIONS.md). Put the file next to the plan or spec if it lives in the repo; otherwise where the project's instructions file says documents go, or at the repo root. Keep it and every scratch file inside the working directory or the harness's job folder, and give subagents the absolute path: a write outside them can stop the run on a permission prompt nobody is there to answer. Choices the plan or an existing convention dictates need no entry. Merges, releases and deferred findings go in the same log as they happen.
 
 ## 3. One loop by default
 
@@ -65,7 +65,7 @@ Each change goes up as its own pull request, green, with the project's title and
 - **One merge at a time.** Merge in the order the input gives, then watch the resulting pipeline to green, migrations and deployment included, before the next. On a failure, stop merging. Never queue a release by hand to get past one.
 - **Releases only inside their window.** A merge that releases waits for the window the user gave; changes that release nothing, such as docs-only ones, may merge any time.
 - **Other people's pull requests stay theirs.** After your merges, check each open one for conflicts, and only those your merges caused are yours. Where the resolution is mechanical, merge the default branch into theirs (one merge commit, never a rebase or a force-push) and leave a one-line comment saying what you resolved and to pull first. Anything that needs judgement about their code gets a comment instead.
-- **Remove what your agents left behind**: a worktree once its PR has merged and it is clean and pushed, containers and scratch copies once their work has landed or been abandoned. Leave other sessions' worktrees alone.
+- **Remove what your agents left behind**: a worktree once its PR has merged and it is clean and pushed, containers and scratch copies once their work has landed or been abandoned. Leave other sessions' worktrees alone. Name the cleanup in each brief: the folders an agent removes and the processes it stops (dev servers, watchers, test fixtures in temporary folders), never a broad glob in a shared folder such as `/tmp`. This is routine; don't ask first.
 
 ## 6. Finish
 
