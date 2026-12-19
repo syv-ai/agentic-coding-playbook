@@ -23,10 +23,7 @@ If the spec covers several independent subsystems, suggest one plan per subsyste
 
 ## Structure
 
-**Map the files first.** Before the tasks, list the files to create or modify and what each is responsible for. This is where decomposition gets decided:
-
-- One responsibility per file, split by responsibility rather than technical layer; files that change together live together.
-- In an existing codebase, follow its patterns. Split a file only if one you are changing has become unwieldy.
+**Map the files first.** Before the tasks, list the files to create or modify and what each is responsible for. This is where decomposition gets decided.
 
 **Then name one owner per rule.** A file map splits work by file, so a rule that several files need can end up written into each of them. List every rule the plan introduces or relies on that more than one file needs: a format (what counts as a link, an id, a valid name), a lookup (where a folder or record is found), an invariant (what must hold after every write), an ordering or a constant. Name the one function or module that owns each; every other file calls it. A rule both sides of a boundary need (client and server, two processes, two services) lives in code both sides import.
 
@@ -102,8 +99,8 @@ These are gaps, not plans: "TBD", "add error handling", "handle edge cases", "wr
 
 ## Review
 
-Before showing the plan to the user, check it against the spec with the checklist in [plan-document-reviewer-prompt.md](plan-document-reviewer-prompt.md) and fix what you find. When another session or agent will execute the plan, or it spans several subsystems, hand that prompt to a reviewer subagent with a fresh context instead, and repeat until it approves.
+Before showing the plan to the user, check it against the spec with the checklist in [plan-document-reviewer-prompt.md](plan-document-reviewer-prompt.md) and fix what you find. When another session or agent will execute the plan, or it spans several subsystems, hand that prompt to a reviewer subagent with a fresh context instead, fix what it finds, and re-review once.
 
 ## Next step
 
-Once the plan is saved, give its location and ask the user to read the plan itself before execution starts. Agreeing on the idea or the scope is not approving a plan they haven't read. If they want changes, revise and ask again. Then continue with **executing-plans** (which works through the plan task by task) in this session, or use **handoff** (which writes the context down for a fresh session) to run it in a new one. For a plan with real either/or decisions left open, **visual-plan** can render it for review first.
+Once the plan is saved, give its location and ask the user to read the plan itself before execution starts. Agreeing on the idea or the scope is not approving a plan they haven't read. If they want changes, revise and ask again. Then continue with **executing-plans** (which works through the plan task by task) in this session, or use **handoff** (which writes the context down for a fresh session) to run it in a new one. For a plan that is multi-file, architecture-, data- or UI-heavy, or has real either/or decisions left open, offer to render it as a review page first ([review-page.md](review-page.md)); make one only if the user says yes, and never while running autonomously.

@@ -65,14 +65,7 @@ Order findings within each section by strength, then by cost. Leave out a sectio
 
 ## HTML page
 
-Only at two or more Strong findings, named like the findings file (`review-tests-<repo>-<YYYY-MM-DD>.html`) when written locally. One self-contained page with the same findings and IDs, for reading rather than acting. Publish it where the harness can (in Claude Code, the `Artifact` tool; load its design guidance first), which keeps it private until the user shares it; publishing uploads the quoted code, so say so once. Otherwise write a self-contained HTML file to the OS temp directory, open it (`open` / `xdg-open` / `start ""`) and give the full absolute path. A published page is content only (the publisher adds the document skeleton); a local file is a complete HTML document.
-
-Contract:
-
-- **Nothing from the network:** inline CSS, system font stacks, inline `<svg>` for any diagram.
-- **Title:** two to four words, such as "Checkout test review".
-- **Both themes:** colour tokens on `:root`, redefined under `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { … } }` and again under `:root[data-theme="dark"]`; `body` gets an explicit background.
-- **Phone width:** a 16px side gutter; code and before/after pairs scroll inside `overflow-x: auto` containers.
+Offered at two or more Strong findings (see SKILL.md), named like the findings file (`review-tests-<repo>-<YYYY-MM-DD>.html`) when written locally. One self-contained page with the same findings and IDs, for reading rather than acting. Nothing loads from the network: inline CSS, system font stacks, inline `<svg>` for any diagram. Colours are light and dark tokens; code and before/after pairs scroll inside their own containers.
 
 Structure:
 

@@ -6,7 +6,7 @@ At system boundaries you don't control: external APIs, time and randomness, and 
 
 ## Designing boundaries that are easy to mock
 
-Pass dependencies in (see [interface-design.md](interface-design.md)), and:
+Pass dependencies in rather than creating them inside, and:
 
 **Prefer one function per operation over a generic fetcher.** Each mock then returns one known shape, with no branching in test setup.
 

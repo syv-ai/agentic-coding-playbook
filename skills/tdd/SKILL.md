@@ -21,7 +21,7 @@ For anything larger than a one-sentence change, agree on these with the user bef
 
 - The interface change: what callers will see and use.
 - The behaviours worth testing, in priority order. You cannot test everything; favour critical paths and logic that is easy to get wrong.
-- Where the seam is. Prefer the highest seam that exercises the real behaviour, and small interfaces with deep implementations (see [interface-design.md](interface-design.md)). Give each proposed seam a one-line note on what it catches and what it misses, so the choice between seams isn't a guess.
+- Where the seam is. Prefer the highest seam that exercises the real behaviour, and small interfaces with deep implementations. Give each proposed seam a one-line note on what it catches and what it misses, so the choice between seams isn't a guess.
 
 Use the project's own vocabulary for test names and interfaces. If the project records decisions (ADRs, a glossary), respect them.
 

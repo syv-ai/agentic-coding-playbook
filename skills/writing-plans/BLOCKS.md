@@ -37,7 +37,3 @@ A strong visual plan answers, in order:
 - **Visuals and prose carry distinct weight.** Never restate a diagram in the paragraph beside it. If a diagram needs a paragraph to be understood, redraw the diagram.
 - **Settled vs. open.** Decisions already made are prose or a `decision` callout. Only genuine either/or choices go in `open-questions`.
 - **Verification is real.** Fresh-repo runs, actual manifests, browser interactions, on-disk assertions — not "tests should pass."
-
-### Forbidden
-
-Marketing language, vague steps ("make it robust"), hero art, gradients, logos, slogans, or landing-page framing. This is a review surface for an engineer, not a pitch. Plain, dense, scannable.

@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Find deepening opportunities in a codebase — refactors that turn shallow modules into deep ones — and present them as a visual HTML report. Use when the user wants to improve architecture, find refactoring opportunities, consolidate tightly-coupled modules, or make a codebase more testable and AI-navigable.
+description: Find deepening opportunities in a codebase — refactors that turn shallow modules into deep ones — and present them, as a visual HTML report if the user wants one. Use when the user wants to improve architecture, find refactoring opportunities, consolidate tightly-coupled modules, or make a codebase more testable and AI-navigable. Not for naming design anti-patterns in a given set of files (improve-code-design).
 ---
 
 # Improve Codebase Architecture
@@ -31,15 +31,15 @@ Apply the deletion test to anything you suspect is shallow.
 
 ## 2. Report
 
-Present the candidates as one self-contained page, never written into the repo: published as an artifact where your harness can, otherwise a local HTML file (`architecture-review-<timestamp>.html` in the OS temp directory) opened in the browser, with its full absolute path given to the user. Delivery details are in [HTML-REPORT.md](HTML-REPORT.md).
+Ask whether the user wants the candidates as a page with before/after diagrams, or as a list here; running autonomously, give the list and say the page is available. For the page, in Claude Code, load the `artifact-design` skill and publish it; elsewhere, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path (`architecture-review-<timestamp>.html`), never into the repo. [HTML-REPORT.md](HTML-REPORT.md) has its scaffold.
 
-Each candidate gets a card with:
+Each candidate, on a card or in the list, gets:
 
 - **Files** involved
 - **Problem** — why the current architecture causes friction
 - **Solution** — plain-English description of the change
 - **Benefits** — in terms of locality and leverage, and how tests improve
-- **Before / after diagram** — side by side, illustrating the shallowness and the deepening
+- **Before / after diagram** (on the page) — side by side, illustrating the shallowness and the deepening
 - **Recommendation strength** — `Strong`, `Worth exploring` or `Speculative`
 
 End with a **top recommendation**: which candidate to tackle first and why. Scaffold, diagram patterns and styling are in [HTML-REPORT.md](HTML-REPORT.md).
@@ -48,7 +48,7 @@ Use the project's domain vocabulary for the domain and LANGUAGE.md vocabulary fo
 
 If a candidate contradicts an ADR, include it only when the friction justifies reopening the decision, and mark it on the card ("contradicts ADR-0007 — worth reopening because…").
 
-Don't propose interfaces yet. Once the page is delivered, ask which candidate the user wants to explore.
+Don't propose interfaces yet. Once the candidates are delivered, ask which candidate the user wants to explore.
 
 ## 3. Grill
 
