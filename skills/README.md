@@ -97,7 +97,7 @@ section, and updating the collection never touches it.
 
 **Execution**
 - [`executing-plans`](executing-plans/) — execute a written plan task by task, verifying each step, with a fresh-context review against the plan at the end.
-- [`work-autonomously`](work-autonomously/) — hand over a plan or spec and walk away: one batch of questions up front, then the agent plans, decides and executes on its own, logging every decision in `design-decisions.md`, and, if you allow it, landing the work: reviewed PRs merged one at a time, releases watched, a report waiting in the morning. *(User-only command.)*
+- [`work-autonomously`](work-autonomously/) — hand over a plan or spec and walk away: one batch of questions up front, then the agent plans, decides and executes on its own, logging every decision in `design-decisions.md`, and, if you allow it, landing the work: reviewed PRs merged one at a time, releases watched, a report waiting in the morning. A done gate agreed at kick-off (your check command plus the reviews you require) has to hold before it finishes, optionally enforced by a stop hook or CI. *(User-only command.)*
 - [`zoom-out`](zoom-out/) — get a higher-level map of an unfamiliar area of the codebase.
 
 **Quality & verification**
