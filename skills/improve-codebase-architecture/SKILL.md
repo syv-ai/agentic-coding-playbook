@@ -31,7 +31,7 @@ Apply the deletion test to anything you suspect is shallow.
 
 ## 2. Report
 
-Ask whether the user wants the candidates as a page with before/after diagrams, or as a list here; running autonomously, give the list and say the page is available. For the page, fetch and follow [the collection's page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md); then, in Claude Code, load the `artifact-design` skill and publish it; elsewhere, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path (`architecture-review-<timestamp>.html`), never into the repo. [HTML-REPORT.md](HTML-REPORT.md) has its scaffold.
+Ask whether the user wants the candidates as a page with before/after diagrams, or as a list here; running autonomously, give the list and say the page is available. For the page, fetch and follow [the collection's page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md); then, in Claude Code, load the `artifact-design` skill and publish it; elsewhere, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path (`architecture-review-<timestamp>.html`), never into the repo. [HTML-REPORT.md](HTML-REPORT.md) maps the report onto the shared template.
 
 Each candidate, on a card or in the list, gets:
 
@@ -42,7 +42,7 @@ Each candidate, on a card or in the list, gets:
 - **Before / after diagram** (on the page) — side by side, illustrating the shallowness and the deepening
 - **Recommendation strength** — `Strong`, `Worth exploring` or `Speculative`
 
-End with a **top recommendation**: which candidate to tackle first and why. Scaffold, diagram patterns and styling are in [HTML-REPORT.md](HTML-REPORT.md).
+End with a **top recommendation**: which candidate to tackle first and why. [HTML-REPORT.md](HTML-REPORT.md) says how the page lays this out.
 
 Use the project's domain vocabulary for the domain and LANGUAGE.md vocabulary for the architecture: "the Order intake module", not "the FooBarHandler" or "the Order service".
 

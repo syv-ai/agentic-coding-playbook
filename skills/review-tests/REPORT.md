@@ -65,17 +65,9 @@ Order findings within each section by strength, then by cost. Leave out a sectio
 
 ## HTML page
 
-Offered at two or more Strong findings (see SKILL.md), named like the findings file (`review-tests-<repo>-<YYYY-MM-DD>.html`) when written locally. One self-contained page with the same findings and IDs, for reading rather than acting. Nothing loads from the network: inline CSS, system font stacks, inline `<svg>` for any diagram. Colours are light and dark tokens; code and before/after pairs scroll inside their own containers.
+Offered at two or more Strong findings (see SKILL.md), named like the findings file (`review-tests-<repo>-<YYYY-MM-DD>.html`) when written locally, with the same findings and IDs, for reading rather than acting. Fetch [the page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md) and start from [the shared template](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/page-template.html), filling only its JSON.
 
-Structure:
-
-```
-header            repo · date · scope (diff or suite)
-section#coverage  files read, not examined, scripts run, the gate tally
-section#findings  one card per finding
-section#next      the order to tackle them in, and which skill each goes to
-```
-
-Each card: the ID and a title in the codebase's nouns; the family and remedy kind as small monospace labels; strength shown by a left stripe (solid for Strong, faded for Worth exploring); the evidence, with the test excerpt and the production excerpt side by side when they make the point together; the cost; the named remedy and what it costs; *wrong if*. Use one accent colour for strength and one warning tone for the cost, and nothing else colour-coded.
+- **Question line:** the scope, files read and not examined, and the gate tally.
+- **A `cards` view**, one card per finding, Strong first: kind = the family, note = the ID and strength (Strong pulses), text = the cost in one sentence. The details carry the test and production excerpts as `code`, the named remedy and what it costs, *wrong if*, and which skill takes it next.
 
 No agent instructions on the page. The findings file carries those.
