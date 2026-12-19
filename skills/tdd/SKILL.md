@@ -30,7 +30,7 @@ Use the project's own vocabulary for test names and interfaces. If the project r
 **Vertical slices.** One test, then the code for it, then the next test. Writing every test first produces tests of imagined behaviour and locks in a structure before you understand the problem.
 
 1. **Red.** Write one small test for one behaviour, with a name that states the behaviour. Run it. It should *fail*, not error, and fail because the behaviour is missing. If it passes already, it tests existing behaviour; fix the test. If it errors, fix the error and rerun until it fails correctly.
-2. **Green.** Write the simplest code that passes. No extra features, no refactoring of neighbouring code. Run the test, then the project's own test command, not only this test's file; the output should be clean.
+2. **Green.** Write the simplest code that passes. No extra features, no refactoring of neighbouring code. Run it, then the tests around the code you changed; the output should be clean. The full suite runs when the task is done.
 3. **Refactor.** Only while green. Remove duplication, improve names, and deepen modules by moving complexity behind a smaller interface. Keep tests passing and add no behaviour.
 4. Pick the next behaviour.
 
