@@ -31,7 +31,7 @@ Apply the deletion test to anything you suspect is shallow.
 
 ## 2. Report
 
-Ask whether the user wants the candidates as a page with before/after diagrams, or as a list here; running autonomously, give the list and say the page is available. For the page, in Claude Code, load the `artifact-design` skill and publish it; elsewhere, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path (`architecture-review-<timestamp>.html`), never into the repo. [HTML-REPORT.md](HTML-REPORT.md) has its scaffold.
+Ask whether the user wants the candidates as a page with before/after diagrams, or as a list here; running autonomously, give the list and say the page is available. For the page, fetch and follow [the collection's page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md); then, in Claude Code, load the `artifact-design` skill and publish it; elsewhere, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path (`architecture-review-<timestamp>.html`), never into the repo. [HTML-REPORT.md](HTML-REPORT.md) has its scaffold.
 
 Each candidate, on a card or in the list, gets:
 

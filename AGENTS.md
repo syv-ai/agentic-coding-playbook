@@ -12,6 +12,9 @@ Next.js slide viewer and a distributable collection of agent skills.
 - `docs/javascripts/visuals/` contains the D3 renderers and shared visual theme.
 - `slides/` is the Next.js slide viewer; it reads the published Markdown in `docs/`.
 - `.agents/skills/` contains project-local maintenance skills.
+- `guides/` holds guidance the distributable skills fetch at run time from
+  `main` (setup, page design, recommended packages), so it can change without
+  a version bump. Keep it current: installed skills read it immediately.
 - `skills/` and `.claude-plugin/` are the separate distributable
   product surface. `.claude-plugin/` packages the top-level `skills/` collection;
   keep it unchanged for repository-local guidance work.

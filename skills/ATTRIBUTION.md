@@ -42,8 +42,8 @@ Last checked against upstream on 2026-12-14: mattpocock/skills v1.3.2
 | `handoff` | mattpocock/skills (`handoff`) |
 | `retro` | Syv.ai adaptation of mattpocock/skills (`retro`) |
 | `write-a-skill` | **Merge** of mattpocock/skills (`write-a-skill`) + obra/superpowers (`writing-skills`) |
-| `guardrails` | Syv.ai original — extends mattpocock/skills (`git-guardrails-claude-code`) into a broader project/session safety skill |
-| `setup-syv-skills` | Syv.ai original (its commit-gate step absorbs the purpose of mattpocock/skills `setup-pre-commit`) — interview in the style of `grill-me`; recording answers as a section in the instructions file follows the pattern of mattpocock/skills (`setup-matt-pocock-skills`) |
+| `setup-syv-skills` | Syv.ai original — a pointer to `guides/setup.md`: a harness check, then an interview in the style of `grill-me` recorded in the instructions file, following the pattern of mattpocock/skills (`setup-matt-pocock-skills`); its commit-gate step absorbs the purpose of `setup-pre-commit` |
+| `recommended-skills` | Syv.ai original — a pointer to `guides/registry.md` |
 
 ## Upstream licenses
 
