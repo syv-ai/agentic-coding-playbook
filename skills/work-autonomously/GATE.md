@@ -20,7 +20,7 @@ Pick at kick-off:
 - **Stop hook:** for long, unattended runs on a project with a check command. It costs one run of the check command each time the agent tries to finish.
 - **CI on the pull request:** whenever the project has CI. The run ends by opening a pull request, and the gate is only met once CI passes and the reviewers approve.
 
-These combine: a goal command keeps the loop going, the stop hook refuses a premature finish, and CI is the final word.
+For timed work, use [timed continuation](HARNESSES.md#timed-continuation) instead of a goal command. Don't enable a stop hook that would force work past the deadline. The deadline ends the run, not the checks required to call the work done. CI and required reviews still apply.
 
 ## The stop hook in Claude Code
 
