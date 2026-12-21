@@ -18,7 +18,7 @@ If the user passed arguments, use them to pick the job and the source material. 
 
 Don't assume GitHub, PRDs or a `docs/` folder. Establish the conventions in this order and stop as soon as they are clear:
 
-1. **The project's instructions file** (AGENTS.md or CLAUDE.md). A section on work tracking settles it.
+1. **The project's instructions file** (AGENTS.md or CLAUDE.md). A section on work tracking settles it. The **setup-syv-skills** skill records one there, if it has been run.
 2. **Best-effort inference** from the repo and tracker:
    - Issue references in commits and branch names: `#123` (GitHub), `AB#123` (Azure DevOps), `PROJ-123` (Jira or Linear).
    - Tracker config: `.github/ISSUE_TEMPLATE/`, `azure-pipelines.yml`, links in the README or CONTRIBUTING.md.
@@ -37,7 +37,7 @@ If the project tracks nothing, say so and offer to keep the result in the conver
 
 Work from what is already known: the conversation, a plan or spec, or an existing item the user points to (fetch it with the tracker's tool and read its body and comments). If you haven't explored the relevant code, do it now so the write-up matches reality. Delegate to an exploration subagent with a fresh context if your harness has one. Respect recorded decisions (ADRs), and use the project's domain glossary if it has one.
 
-Don't expand work tracking into an interview about the feature itself; exploring alternatives and resolving the design is a separate activity. Ask only where the material has a gap that would change the write-up.
+Don't interview the user about the feature itself; that is what **grill-me** and **brainstorming** are for. Ask only where the material has a gap that would change the write-up.
 
 ## 3. Describe
 

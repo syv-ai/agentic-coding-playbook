@@ -6,9 +6,9 @@ of those reimplementing ideas from a third MIT-licensed library. We are grateful
 to the original authors. This collection is itself MIT-licensed.
 
 Each vendored skill has been adapted for this collection: bodies are in English,
-follow-up activities are described directly rather than requiring other skills,
-and dependencies on the original authors' personal/config tooling have been
-removed so every skill stands on its own.
+cross-references point only to other skills in this collection, and any
+dependency on the original authors' personal/config tooling has been removed so
+every skill stands on its own.
 
 ## Sources
 

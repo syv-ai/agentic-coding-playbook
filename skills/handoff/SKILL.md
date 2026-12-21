@@ -30,12 +30,12 @@ If the user passed arguments, treat them as what the next session will focus on 
 
 - Start with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
 - Reference what is already captured elsewhere (specs, plans, ADRs, work items, commits, diffs) by path or URL instead of repeating it. What exists only in this conversation, such as a spec or plan that was never saved, goes in in full.
-- Include continuation guidance suited to where the work stands: execute an agreed plan task by task with verification, or reproduce an unresolved bug and investigate its root cause before changing code. Describe the activity, not a required skill.
+- Include a "suggested skills" section naming the skills from this collection that fit where the work stands (for example **executing-plans** to carry out an existing plan, or **systematic-debugging** for an open bug).
 - Redact secrets and personal data.
 
 Save it in a shared `handoffs` folder in the OS temp directory (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows), with a name that says what it is (`handoffs/checkout-redesign.md`). Don't write it into the repo or commit a copy.
 
-If this session was harder than it should have been, offer to examine what made the session difficult and propose changes to the agent's checks, instructions or tools before clearing it. Offer it; don't start that analysis unasked.
+If this session was harder than it should have been, suggest that the user run the **retro** skill before clearing it, so the environment improves for the next session. Suggest it; don't run it.
 
 ## Deliver it
 

@@ -18,7 +18,7 @@ Plan/spec: <path or link>
 - **Context:** what forced a choice, in one or two sentences.
 - **Decision:** what you did, with the files or modules affected.
 - **Alternatives:** what else was viable and why it lost.
-- **Basis:** existing convention (cite the file), code-design or architecture reasoning, best practice, or assumption.
+- **Basis:** existing convention (cite the file), improve-code-design / improve-codebase-architecture reasoning, best practice, or assumption.
 - **Cost if wrong:** cheap / moderate / expensive, what the user would get if this was the wrong call, and what undoing it would involve.
 ```
 
@@ -37,7 +37,7 @@ Append it after the last decision once the final reviews have run, and add a new
 ## Review of <commit>
 
 - **Check command:** exit 0, <date and time>
-- **Reviews run:** plan review (fresh context, <model>)<; code-design review; test-quality audit; …>
+- **Reviews run:** plan review (fresh context, <model>)<; improve-code-design; review-tests; …>
 
 | # | Review | Finding | Severity | Outcome |
 |---|---|---|---|---|

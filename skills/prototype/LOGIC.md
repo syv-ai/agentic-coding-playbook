@@ -55,7 +55,7 @@ Give it a two-to-four-word `<title>`, colours that work in light and dark, and a
 
 ### 4. Hand it over
 
-Write the file next to the code it's prototyping for, open it, and give its full absolute path. When the user wants to pass it to someone who does not run code, offer to publish it using the harness’s native artifact tools if available; get permission before uploading it.
+Write the file next to the code it's prototyping for, open it, and give its full absolute path. In Claude Code, also offer to publish it (load `artifact-design` first) when the user wants to pass it to someone who doesn't run code; publishing uploads it.
 
 The interesting moments are when the user says "wait, that shouldn't be possible" or "huh, I assumed X would be different" — those are the bugs in the _idea_, which is the whole point. If they want new actions or another scenario, add them. Prototypes evolve.
 

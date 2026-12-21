@@ -31,7 +31,7 @@ Apply the deletion test to anything you suspect is shallow.
 
 ## 2. Report
 
-Ask whether the user wants the candidates as a page with before/after diagrams, or as a list here; running autonomously, give the list and say the page is available. For the page, fetch and follow [the collection's page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md); then use the harness’s native artifact publishing tools when available and authorised; otherwise, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path (`architecture-review-<timestamp>.html`), never into the repo. [HTML-REPORT.md](HTML-REPORT.md) maps the report onto the shared template.
+Ask whether the user wants the candidates as a page with before/after diagrams, or as a list here; running autonomously, give the list and say the page is available. For the page, fetch and follow [the collection's page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md); then, in Claude Code, load the `artifact-design` skill and publish it; elsewhere, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path (`architecture-review-<timestamp>.html`), never into the repo. [HTML-REPORT.md](HTML-REPORT.md) maps the report onto the shared template.
 
 Each candidate, on a card or in the list, gets:
 
@@ -52,7 +52,7 @@ Don't propose interfaces yet. Once the candidates are delivered, ask which candi
 
 ## 3. Grill
 
-When the user picks a candidate, walk the design tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, which tests survive. Work through prerequisite-ready decisions in rounds, looking up technical facts yourself and giving recommendations for the choices that belong to the user. This step is done when the user accepts a design for the candidate, rejects the candidate, or asks for it to be implemented.
+When the user picks a candidate, walk the design tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, which tests survive. The **grill-me** skill, a relentless interview through the decision tree, is a good companion. This step is done when the user accepts a design for the candidate, rejects the candidate, or asks for it to be implemented.
 
 Record decisions as they settle:
 

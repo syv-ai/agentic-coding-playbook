@@ -22,7 +22,7 @@ A page that maps the thinking may have no decision in it. Skip step 3 of the loo
    - **A screen or options to choose from:** an `html` view, with `.options > .option > .letter + div` for A/B/C and `.split`, `.mock` and `.placeholder` for wireframes.
 
    Put the question in the view's heading ("Which layout feels right?"). One file per question (`layout.html`, `onboarding-flow.html`).
-2. **Deliver it.** Use the harness’s native artifact publishing tools when available and authorised; otherwise, write it to the OS temp directory, open it, and give its full resolved path.
+2. **Deliver it.** In Claude Code, load the `artifact-design` skill and publish it; elsewhere, write it to the OS temp directory, open it, and give its full resolved path.
 3. **Ask for the decision** with the question tool, mirroring the page's options with the same letters and labels. Clicking in the page only highlights; the tool answer is what counts.
 4. **Iterate or move on.** If the feedback changes the screen, revise the same file and republish it: the link stays the same and the earlier version is kept in its history. A local file is simply rewritten; tell the user to reload. Start a new file only for a new question. Move on once the question is settled.
 
