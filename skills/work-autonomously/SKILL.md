@@ -25,7 +25,7 @@ From here on, work without check-ins.
 
 When a design question comes up, decide it and keep going. Conform to the codebase first: reuse its helpers, patterns, libraries and naming, and don't build a second way of doing something it already does. For code design doubts, the **improve-code-design** skill's FAMILIES.md and NEGATIVES.md name the anti-patterns and the patterns that only look wrong; for architecture, **improve-codebase-architecture**'s LANGUAGE.md and DEEPENING.md. Otherwise, use established practice for the stack.
 
-**Log every decision you make on the user's behalf** in `design-decisions.md` as you make it, not at the end, in the format in [DECISIONS.md](DECISIONS.md). Put the file next to the plan or spec if it lives in the repo; otherwise where the project's instructions file says documents go, or at the repo root. Choices the plan or an existing convention dictates need no entry. Merges, releases and deferred findings go in the same log as they happen.
+**Log every decision you make on the user's behalf** in `design-decisions.md` as you make it, not at the end, in the format in [DECISIONS.md](DECISIONS.md). Choose a writable location inside the working directory or the harness's job folder at kick-off. Prefer the project's designated location or the directory beside the plan when in bounds. If a required location is outside those bounds, resolve it before stepping away. The stop hook needs a repo-relative path. Keep scratch files in a separate run-specific directory within the same bounds; don't delete the log or report with them. Choices the plan or an existing convention dictates need no entry. Merges, releases and deferred findings go in the same log as they happen.
 
 ## 3. One loop by default
 
@@ -40,6 +40,7 @@ When you do delegate:
 - **One task per subagent, with a fresh context.** A task that would take hundreds of tool calls is several tasks. Start a new subagent for the next task instead of continuing one whose context is already large.
 - **Set the model explicitly**, as the user chose at kick-off; an unset model may fall back to a default.
 - **Brief like a peer** who knows nothing of the run: the goal, the files, the conventions and logged decisions that affect it, the task's boundaries, and how to verify it. Ask for a short result: what changed, the verification output, anything that needs a decision. Check the brief against the project's rules first; a brief that asks for something they reject costs a review round.
+- **Name the cleanup in each brief.** Give the agent the absolute log path, its own scratch directory and the processes it must stop. Remove only files it created and stop only processes it started, by verified process ID. Never use a broad glob in a shared folder. Check for leftovers at handoff, even if an agent failed or nothing will be merged.
 - **Keep heavy environments small.** A builder starts only the services its task needs, runs the tests for what it changed rather than the full suite, and shuts down what it started.
 - **A concurrency cap never skips a check.** When the limit is reached, run the remaining reviews one after another; a check skipped to fit the cap comes back as a failed review.
 
