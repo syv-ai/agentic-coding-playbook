@@ -17,7 +17,9 @@ You own this task end to end: planning, the design decisions that come up during
    - **Models for subagents:** "Pick the model per task (the strongest for building and judgment, a faster one for search and mechanical edits), or the strongest model for every subagent?" Recommend per task; the strongest everywhere costs several times more on a long run.
    - **Landing:** may you push, open pull requests, merge them, and trigger releases? If merges release, in what window?
    - **The done gate:** what must hold before the work counts as done. Propose it from what the project has: the **check command**, one command that fails when the work isn't ready (a `preflight.sh` or `ci.sh`, `make check`, a `check` script, the CI steps; if there is none, offer one chaining test, lint, typecheck and build, added as the first commit), and the **reviews** the change needs (by default the final fresh-context review; ask whether the project wants more, such as **improve-code-design**, **review-tests**, a security review or a person on the PR). Ask how to enforce it: these instructions alone, the goal command, a stop hook, or CI on the pull request; [GATE.md](GATE.md) compares them and sets up the hook. Write the agreed gate at the top of `design-decisions.md` ([DECISIONS.md](DECISIONS.md)).
-4. **Set up the run** so it doesn't stall: routine commands run without permission prompts, the whole done gate is the goal if the harness has a goal command (not just the tests), the machine stays awake or the run happens in the cloud, and a background check watches disk and memory. [HARNESSES.md](HARNESSES.md) has the settings for each harness.
+4. **Set up the run** so it doesn't stall: routine commands run without permission prompts, if using a goal command, set the whole done gate as the goal (not just the tests), the machine stays awake or the run happens in the cloud, and a background check watches disk and memory. [HARNESSES.md](HARNESSES.md) has the settings for each harness.
+
+**If the user delegated work for a specific interval**, set up [timed continuation](HARNESSES.md#timed-continuation) yourself before starting, even for a short plan. Confirm the deadline and leave time for verification and handoff. Keep the original deadline across compaction. A progress report isn't a reason to stop, and time remaining isn't a reason to invent work.
 
 From here on, work without check-ins.
 
@@ -51,11 +53,12 @@ Commit before the final review, so it reviews a known commit. Give reviewers the
 
 If accidental complexity blocks the task (logic duplicated where you'd have to change it twice, a shallow abstraction the feature would have to work around), fix that first, scoped to what blocks you, as its own commit, with behaviour unchanged (add characterisation tests if the area has none), and log it.
 
-Three things differ from executing-plans in autonomous mode:
+In autonomous mode, adjust the executing-plans loop:
 
 - **Blockers and ambiguities don't stop you.** Choose the most reasonable option, log it, and carry on. Mark what you're unsure of *provisional* so the user reviews it first.
 - **Plan deviations and "Declined to judge" outcomes** go in `design-decisions.md`, not a separate progress record.
-- **Stop only for** destructive, irreversible or outward-facing actions the user didn't authorise at kick-off (pushing, deploying, migrating shared data, deleting things you didn't create); a discovery that invalidates the plan's goal; verification that still fails after two genuinely different approaches; or a failed release. Finish everything else first, then put the question at the end of your report, so the user comes back to one question rather than a stalled session.
+- **Respect a user stop or deadline.** Hand back unfinished work as unfinished. Neither the clock nor a continuation grants permission or satisfies the done gate.
+- **Otherwise, stop early only for** destructive, irreversible or outward-facing actions the user didn't authorise at kick-off (pushing, deploying, migrating shared data, deleting things you didn't create); a discovery that invalidates the plan's goal; verification that still fails after two genuinely different approaches; or a failed release. Finish everything else first, then put the question at the end of your report, so the user comes back to one question rather than a stalled session.
 
 ## 5. Land the work, if authorised
 
@@ -74,4 +77,4 @@ Each change goes up as its own pull request, green, with the project's title and
 3. Leave a report where the user will look first, by default a `REPORT-<date>.md` next to the decision log: each PR with its link, merge commit and release run; other people's PRs you touched and the comments you left; the gate evidence (the check command, its exit code and the tail of its output on the final tree) and the review record; what you refactored first and why; then what is left for the user: provisional decisions, incidents, anything that needs their go. Give the full absolute paths of the report and of `design-decisions.md`. If the run hit the same trouble repeatedly, suggest the **retro** skill.
 4. If you weren't authorised to land the work, offer the integration options as **executing-plans** describes.
 
-If the plan has only a few steps, skip the delegation and the run setup and just do the work, but still log the decisions you made on the user's behalf and hold the done gate.
+If the plan has only a few steps, skip delegation and optional setup and just do the work, but still log the decisions you made on the user's behalf and hold the done gate.
