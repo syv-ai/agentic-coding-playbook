@@ -68,7 +68,7 @@ Play each part back in 200–300 words as soon as you understand it well enough 
 
 When the shape is easier to see than to read, show a page instead of describing it: a map of the idea and its angles, the decision tree with settled and open branches, the approaches set against each other, a flow, a screen. Offer it the first time one of these would help, as its own message, and don't offer again if they decline. A single either-or choice stays in text, and so does a screen whose look isn't theirs to decide: a few lines sketching what they'd see are enough there. Read [visual-companion.md](visual-companion.md) before the first page.
 
-If a question can only be settled by running something (does this state model hold up, which layout feels right), offer a throwaway prototype that answers that one question. Build it only with the user’s agreement, then bring the result back here.
+If a question can only be settled by running something (does this state model hold up, which layout feels right), build a throwaway prototype that answers that one question and bring the result back here.
 
 ## Grill the open decisions
 
