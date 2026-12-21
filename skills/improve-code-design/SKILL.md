@@ -1,6 +1,6 @@
 ---
 name: improve-code-design
-description: Finds named design problems in a codebase — the anti-patterns coding agents produce most — and names the remedy for each. Use for a design review, when assessing agent-generated code, when changing one thing keeps breaking another, or when someone shares more than one file and asks for an opinion on it, even if they never say "design". Not for single-function bug hunts, formatting or performance work, or for finding module-deepening refactors across a codebase (improve-codebase-architecture).
+description: Finds named design problems in a codebase — the anti-patterns coding agents produce most — and names the remedy for each. Use for a design review, when assessing agent-generated code, when changing one thing keeps breaking another, or when someone shares more than one file and asks for an opinion on it, even if they never say "design". Not for single-function bug hunts, formatting or performance work, or for finding module-deepening refactors across a codebase.
 ---
 
 # Improve Code Design
@@ -92,11 +92,11 @@ The eight rules, so you can draft against them. The auditor prompt owns their de
 
 Two or more candidates rated Strong after the gate → offer the report page; if the user declines, or you're running autonomously, give the same content in the conversation. Fewer → say it in the conversation and stop. Never build the report to justify the review.
 
-For the page, fetch and follow [the collection's page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md); then, in Claude Code, load the `artifact-design` skill and publish it; elsewhere, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path. REPORT.md maps the report onto the shared page template. Every candidate carries: a title in the codebase's own nouns · family · standard name · what it costs · the named remedy · what the remedy costs and how you'd know it was wrong. Coverage and the gate tally (drafted, kept, downgraded, dropped) go above the findings. No agent instructions in the report, and no refactoring yet.
+For the page, fetch and follow [the collection's page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md); then use the harness’s native artifact publishing tools when available and authorised; otherwise, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path. REPORT.md maps the report onto the shared page template. Every candidate carries: a title in the codebase's own nouns · family · standard name · what it costs · the named remedy · what the remedy costs and how you'd know it was wrong. Coverage and the gate tally (drafted, kept, downgraded, dropped) go above the findings. No agent instructions in the report, and no refactoring yet.
 
 ## 7. Grill
 
-Ask which candidate to work through, then walk the tree: what varies and what doesn't, which callers are affected, what the tests look like afterwards, what the remedy costs. The **grill-me** skill, a relentless interview through the decision tree, is a good companion.
+Ask which candidate to work through, then walk the tree: what varies and what doesn't, which callers are affected, what the tests look like afterwards, what the remedy costs. Work through prerequisite-ready decisions in rounds, looking up technical facts yourself and giving recommendations for the choices that belong to the user.
 
 When it's unclear whether two things are one thing, leaving them apart is the reversible choice (LANGUAGE.md, on DRY and YAGNI); say so even if you proposed merging them.
 

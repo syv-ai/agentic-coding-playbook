@@ -17,17 +17,17 @@ description: Executes a written implementation plan task by task, verifying each
 For each task:
 
 1. Mark it in progress and re-read the task's text, even if you remember it: your memory is a summary, the task has the exact names and values.
-2. Follow the steps. Where a step says to use a skill (for example **tdd**, the test-first loop), use it.
+2. Follow the steps. For testable behaviour, write a test that fails for the required outcome, implement the smallest change that passes, then refactor with tests green.
 3. Run the verification the task specifies and read the output.
 4. Mark it complete only when all of this is true, with evidence from this session: every test the task names exists, ran, and you read its output; the final run passed; each expected result in the task was compared against the real output; any deviation is recorded. Tick the progress record in the same step as the work (the same command as the commit, say), not in a batch later.
 
 **Small plan errors** (a misnamed function, a wrong path, a step that contradicts the spec in a minor way): choose the smallest change that satisfies the spec, record it in the progress record as `deviation: <what> — <why> — <cost if wrong>`, and continue.
 
-Use **systematic-debugging**, the root-cause process, when a verification failure isn't obvious.
+When a verification failure is not obvious, reproduce it with a fast feedback loop, gather runtime evidence and test a root-cause hypothesis before changing code.
 
 **Stop and ask** instead of guessing when you hit a real blocker (a missing dependency, an instruction you don't understand, a plan gap that prevents progress, a choice only the user can make) or when verification keeps failing. Return to section 1 if the user updates the plan or the approach needs rethinking.
 
-**After two failed attempts at the same fix**, stop. Tell the user what you learned and suggest continuing in a fresh session; the **handoff** skill writes the starting point down.
+**After two failed attempts at the same fix**, stop. Tell the user what you learned and suggest continuing in a fresh session. Write down the goal, plan location, current state, failed approaches and evidence so the next session can continue without repeating them.
 
 ## 3. Verify the whole change
 
@@ -49,7 +49,7 @@ Before reporting the work as done, get a review of the diff in a fresh context. 
   - report **only gaps that affect correctness or the requirements**.
 - **Without subagents:** do a deliberate self-review with the same checklist, reading the diff as if someone else wrote it, and say in your report that the review was a self-review.
 
-**Grade the findings yourself**, as **receiving-code-review** describes: severity by what a user gets if it ships, not by the reviewer's label. Decide each "Declined to judge" line the same way: it becomes a finding, or a recorded deviation saying why it stands. Fix the Critical and Important findings in one pass, each with a test that fails first, then run the full suite. List Minor findings as Deferred instead of fixing them.
+**Grade the findings yourself**: verify each claim against the code and requirements, and judge severity by what a user gets if it ships, not by the reviewer's label. Decide each "Declined to judge" line the same way: it becomes a finding, or a recorded deviation saying why it stands. Fix the Critical and Important findings in one pass, each with a test that fails first, then run the full suite. List Minor findings as Deferred instead of fixing them.
 
 ## 5. Finish
 
@@ -58,5 +58,5 @@ Summarise what was built, the verification evidence, every deviation and decisio
 ## Harness notes
 
 - **Keep going until verification passes:** a goal command (`/goal <condition>` in Claude Code and Codex; in Copilot CLI `/goal` starts autopilot with an objective) or, in Claude Code, a Stop hook as a deterministic gate.
-- **No check-ins:** the user can start **work-autonomously** to run a plan end to end; it is a command only they can start.
+- **No check-ins:** only when the user explicitly requests an unattended run, settle scope, completion checks, decision logging and landing permissions up front, then execute end to end within those limits.
 - **Workflows:** in Claude Code, a large plan with independent tasks can run as a workflow, but only when the user opts in, by typing `ultracode` in a prompt or asking for a workflow.

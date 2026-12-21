@@ -97,4 +97,3 @@ Following [Evaluating skill output quality](https://agentskills.io/skill-creatio
 ## Tools
 
 - In Claude Code, `claude plugin eval` runs a plugin's eval suite. Each case is a directory under `evals/` with a `prompt.md` (frontmatter for run limits, body for the request) and graders in `graders/<name>.md`. Grader types are `regex`, `tool_used`, `tool_order`, `file_exists`, `llm` and `baseline`; a `tool_used` grader on `Skill` shows whether the skill fired. Each case runs three times by default, with and without the plugin, and reports the difference; `--ablation none` runs only the with-plugin arm. `claude plugin eval init` drafts cases and graders for you. See [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals).
-- Anthropic's **skill-creator** skill automates the trigger and output loops inside a session, with its own `evals/evals.json` format. Neither tool reads the other's case files.

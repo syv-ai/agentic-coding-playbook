@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: Thinks an idea through with the user before anything is built — new angles and radical alternatives, their thoughts organised and drawn, every open decision settled — and ends in an agreed design. Use when a feature or behaviour change is underspecified, when several approaches are plausible, when the user wants to explore an idea or think a design through, or wants their thinking organised or mapped. To only be questioned on a plan that already exists, use grill-me.
+description: Thinks an idea through with the user before anything is built — new angles and radical alternatives, their thoughts organised and drawn, every open decision settled — and ends in an agreed design. Use when a feature or behaviour change is underspecified, when several approaches are plausible, when the user wants to explore an idea or think a design through, or wants their thinking organised or mapped. For an existing plan that only needs stress-testing, focus on interviewing through its open decisions rather than widening the idea.
 ---
 
 # Brainstorming
@@ -68,11 +68,11 @@ Play each part back in 200–300 words as soon as you understand it well enough 
 
 When the shape is easier to see than to read, show a page instead of describing it: a map of the idea and its angles, the decision tree with settled and open branches, the approaches set against each other, a flow, a screen. Offer it the first time one of these would help, as its own message, and don't offer again if they decline. A single either-or choice stays in text, and so does a screen whose look isn't theirs to decide: a few lines sketching what they'd see are enough there. Read [visual-companion.md](visual-companion.md) before the first page.
 
-If a question can only be settled by running something (does this state model hold up, which layout feels right), use the **prototype** skill (a throwaway build that answers one question) and bring the result back here.
+If a question can only be settled by running something (does this state model hold up, which layout feels right), offer a throwaway prototype that answers that one question. Build it only with the user’s agreement, then bring the result back here.
 
 ## Grill the open decisions
 
-Settle the decisions that are theirs with the **grill-me** skill (an interview that works the decision tree in rounds, each question with your recommended answer, until nothing is silently assumed). Load it before your first round of questions and follow it for how questions are asked, starting with its choice between menus and open questions. Cover the whole tree: the tree is as large as the work, so a small change has a handful of decisions and a project has many.
+Interview the user through the decision tree until nothing is silently assumed. Before the first round, ask once whether they prefer menus through the harness’s question tool or open questions in plain text; without a question tool, use open questions. Keep that choice for the session. Ask each round’s prerequisite-ready decisions together, giving your recommended answer except for the open-ended why question. Look up facts yourself instead of asking the user. Recompute the open decisions after each round, then summarise the decisions for confirmation. Challenge vague terms and conflicts with the project’s glossary, check claims against the code, and stress-test domain relationships with concrete scenarios. Update an existing glossary as definitions are settled, without adding implementation notes; do not create one unasked. Where the project keeps ADRs, offer one only for a hard-to-reverse decision whose real trade-off would otherwise surprise a future reader. Cover the whole tree: the tree is as large as the work, so a small change has a handful of decisions and a project has many.
 
 Three things are particular to grilling inside a brainstorm:
 
@@ -111,4 +111,4 @@ Then hand over the spec with a short list of the calls you made.
 
 ## Next step
 
-Once the design is approved, continue with **writing-plans** (which turns the design into an implementation plan) in this session, or use **handoff** (which writes the context down for a fresh session) to start a new one. A small change with an approved short design can go straight to implementation.
+Once the design is approved, turn it into an implementation plan with ordered tasks, dependencies, affected files and verification steps. Continue in this session, or write a fresh-session handoff with the goal, agreed decisions, relevant paths and remaining work. A small change with an approved short design can go straight to implementation.

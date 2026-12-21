@@ -18,7 +18,7 @@ It has to work in a fresh session with no memory of the review, so every task na
 
 ## Test fixes
 
-Tasks for **executing-plans**. Each changes tests only; run the project's test command after each.
+Implementation tasks. Each changes tests only; run the project's test command after each.
 
 ### T1: <title in the codebase's own nouns>  (<family> · <Strong | Worth exploring>)
 
@@ -31,7 +31,7 @@ Tasks for **executing-plans**. Each changes tests only; run the project's test c
 
 ## Removals
 
-Tasks for **executing-plans**. Each deletes production code together with the tests that kept it alive. Same fields as a test fix; **Wrong if** names the reference that would prove it is used (another package, a string registration, a config file).
+Implementation tasks. Each deletes production code together with the tests that kept it alive. Same fields as a test fix; **Wrong if** names the reference that would prove it is used (another package, a string registration, a config file).
 
 ### T3: <title>  (Dead code kept alive · <strength>)
 
@@ -44,7 +44,7 @@ Tasks for **executing-plans**. Each deletes production code together with the te
 
 ## Design leads
 
-For **improve-code-design** (run it on the listed paths) or a plan. The tests are evidence only; fix the design first, then the tests listed under **Then**.
+Design leads to resolve on the listed paths before implementation. The tests are evidence only; fix the design first, then the tests listed under **Then**.
 
 ### T2: <title>  (<family> · <strength>)
 
@@ -68,6 +68,6 @@ Order findings within each section by strength, then by cost. Leave out a sectio
 Offered at two or more Strong findings (see SKILL.md), named like the findings file (`review-tests-<repo>-<YYYY-MM-DD>.html`) when written locally, with the same findings and IDs, for reading rather than acting. Fetch [the page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md) and start from [the shared template](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/page-template.html), filling only its JSON.
 
 - **Question line:** the scope, files read and not examined, and the gate tally.
-- **A `cards` view**, one card per finding, Strong first: kind = the family, note = the ID and strength (Strong pulses), text = the cost in one sentence. The details carry the test and production excerpts as `code`, the named remedy and what it costs, *wrong if*, and which skill takes it next.
+- **A `cards` view**, one card per finding, Strong first: kind = the family, note = the ID and strength (Strong pulses), text = the cost in one sentence. The details carry the test and production excerpts as `code`, the named remedy and what it costs, *wrong if*, and the next implementation step.
 
 No agent instructions on the page. The findings file carries those.

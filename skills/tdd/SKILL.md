@@ -55,4 +55,4 @@ A test that is hard to write is a finding about the design: huge setup means the
 - The project's full test command passes and the output is clean. Report every failure by name, including ones you didn't cause.
 - Edge cases and error paths that matter to callers are covered, and nothing tests a case that cannot happen.
 
-Show the command and its output rather than asserting the tests pass. When a test exposes a bug whose cause isn't obvious, switch to **systematic-debugging** to find the root cause before fixing.
+Show the command and its output rather than asserting the tests pass. When a test exposes a bug whose cause isn't obvious, build a reproducible feedback loop, gather runtime evidence and test a root-cause hypothesis before fixing it.

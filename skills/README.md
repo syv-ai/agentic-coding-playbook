@@ -70,8 +70,8 @@ up on their own when a task matches a skill's description.
   you want menus (quicker, but preset options can steer you toward the agent's
   assumptions) or open questions answered in your own words.
 - Skills that can show you a page (reports, plan reviews, mockups) ask first,
-  unless you already asked for one. In Claude Code the page is published;
-  elsewhere it's a local HTML file. Either way you get the link or full path.
+  unless you already asked for one. Native artifact tools publish the page when
+  available and authorised; otherwise it is a local HTML file. Either way you get the link or full path.
 
 ### Then, in your project
 
@@ -89,8 +89,8 @@ section, and updating the collection never touches it.
 ## The catalog
 
 **Alignment & planning**
-- [`brainstorming`](brainstorming/) — think an idea through before building: new angles and radical alternatives, your thoughts organised and mapped in the browser, every open decision settled with `grill-me`, then an agreed design or spec.
-- [`grill-me`](grill-me/) — the agent interviews you relentlessly until the idea or plan is unambiguous. The interview inside `brainstorming`, and usable on its own against a plan you already have.
+- [`brainstorming`](brainstorming/) — think an idea through before building: new angles and radical alternatives, your thoughts organised and mapped in the browser, every open decision settled through a decision-tree interview, then an agreed design or spec.
+- [`grill-me`](grill-me/) — the agent interviews you relentlessly until the idea or plan is unambiguous. Works on its own against an idea or a plan you already have.
 - [`track-work`](track-work/) — record what's being built (PRD, spec, feature description) and break it into work items with explicit dependencies, in whatever tracker the project uses. *(User-only command.)*
 - [`writing-plans`](writing-plans/) — turn a spec into a detailed implementation plan, with an optional review page (diagrams, file map, open questions) for high-stakes plans.
 - [`prototype`](prototype/) — build a throwaway prototype to settle a design decision before committing: an HTML demo for logic and state, or several UI variations side by side.
@@ -108,7 +108,7 @@ section, and updating the collection never touches it.
 **Architecture, lifecycle & meta**
 - [`improve-codebase-architecture`](improve-codebase-architecture/) — find shallow modules, propose deeper ones.
 - [`improve-code-design`](improve-code-design/) — name the anti-pattern a piece of code is an instance of, the principle it violates, and the pattern that fixes it. Its sibling above asks "is this module deep?"; this one asks "does this violate a named principle, and is there a named remedy?" Enumeration is delegated to a `design-inventory` subagent and the suppression gate to `design-auditor`; both prompts ship inside the skill.
-- [`review-tests`](review-tests/) — read the test suite as evidence about the design: tests that pin a poor design, near-duplicate tests that reveal duplicated code, tests that freeze an over-specialised shape, and tests that keep dead code alive. Bundled scripts find the candidates, a `test-auditor` subagent gates them, and the result is a Markdown findings file: test fixes as tasks for `executing-plans`, design leads as scope for `improve-code-design`.
+- [`review-tests`](review-tests/) — read the test suite as evidence about the design: tests that pin a poor design, near-duplicate tests that reveal duplicated code, tests that freeze an over-specialised shape, and tests that keep dead code alive. Bundled scripts find the candidates, a `test-auditor` subagent gates them, and the result is a Markdown findings file: test fixes as executable tasks and design leads to resolve before implementation.
 - [`retro`](retro/) — after a session that was harder than it should have been, propose changes to the agent's environment (checks, pointers, review rules, tool access) so the next run goes better. *(User-only command.)*
 - [`handoff`](handoff/) — write a handoff doc for a fresh session, as specific as the remaining work calls for, and get back a `Read @<path>` line to paste.
 - [`write-a-skill`](write-a-skill/) — create or revise agent skills: structure, a description that triggers, progressive disclosure and bundled resources.
@@ -127,8 +127,10 @@ section, and updating the collection never touches it.
   committed plans. They follow the project's instructions file, infer from the
   repo, and ask when still unsure.
 - **Scale to the task.** A change that fits in one sentence skips the ceremony.
-- **Self-contained.** Every skill stands on its own or depends only on *other
-  skills in this collection* — never on an external plugin that may come or go.
+- **Independently usable.** Install any skill on its own. Follow-up activities
+  are described directly so an available specialised skill can naturally match
+  the task, but no other skill is required. Bundled references, scripts and
+  subagent prompts remain part of the owning skill.
 - **English bodies.** Skill instructions are in English for model performance;
   workshop slide-facing copy is localized separately.
 - **Progressive disclosure.** Keep `SKILL.md` tight; push depth into referenced

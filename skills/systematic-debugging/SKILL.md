@@ -72,11 +72,11 @@ Tag every line you add (for example `[DEBUG-a4f2]`) so cleanup is one search. To
 
 ## 6. Fix with a regression test
 
-Turn the minimised repro into a test at a seam that reproduces the real triggering pattern; use the **tdd** skill's red-green loop. A test too shallow to trigger the bug gives false confidence, and if no such seam exists, record that as a finding. Watch the test fail first. If you forced the red by changing code or a fixture, diff against a pristine copy to prove the change landed. Then apply one fix at the root cause, with no bundled refactoring.
+Turn the minimised repro into a test at a seam that reproduces the real triggering pattern; use a red-green-refactor loop: watch the regression fail, make the smallest root-cause fix, watch it pass, then refactor while keeping it green. A test too shallow to trigger the bug gives false confidence, and if no such seam exists, record that as a finding. Watch the test fail first. If you forced the red by changing code or a fixture, diff against a pristine copy to prove the change landed. Then apply one fix at the root cause, with no bundled refactoring.
 
 Don't weaken, skip or delete tests to hide a failure, or special-case test inputs in production code. If a test looks wrong, check its expectation against the requirements and public behaviour, never against the implementation alone. Correct a demonstrably wrong test within scope, keeping its coverage, and name every test you changed in your report with the requirement that shows the old expectation was wrong. If the intended behaviour is unclear, ask.
 
-**If the fix doesn't hold,** revert it, note it in the debug log, and return to step 4 with the new evidence (to step 2 if the repro itself was wrong). **After two failed fixes, stop patching and reassess.** Repeated failures usually mean the approach or the architecture is wrong, not the latest hypothesis. Continue only with a materially different hypothesis the evidence supports; otherwise report the blocker rather than making more speculative changes. If the context is full of failed attempts, the **handoff** skill writes the starting point for a fresh session.
+**If the fix doesn't hold,** revert it, note it in the debug log, and return to step 4 with the new evidence (to step 2 if the repro itself was wrong). **After two failed fixes, stop patching and reassess.** Repeated failures usually mean the approach or the architecture is wrong, not the latest hypothesis. Continue only with a materially different hypothesis the evidence supports; otherwise report the blocker rather than making more speculative changes. If the context is full of failed attempts, write a fresh-session handoff with the repro command, confirmed evidence, ruled-out hypotheses, current changes and remaining questions.
 
 ## 7. Verify and clean up
 
@@ -87,7 +87,7 @@ Show the evidence rather than claiming the fix:
 - Compare old and new behaviour on a few nearby inputs. Passing tests don't prove a fix is correct.
 - If the user did the repro, they confirm the fix.
 
-Then remove the instrumentation (search for the tag; for a repro the user ran, only after they confirm the fix), delete throwaway harnesses, record the confirmed cause where the project records such things (commit, PR, work item), and delete the debug log. Ask what would have prevented the bug; if the answer is structural (no good seam, hidden coupling), suggest the **improve-codebase-architecture** skill, which looks for shallow modules to deepen.
+Then remove the instrumentation (search for the tag; for a repro the user ran, only after they confirm the fix), delete throwaway harnesses, record the confirmed cause where the project records such things (commit, PR, work item), and delete the debug log. Ask what would have prevented the bug; if the answer is structural (no good seam, hidden coupling), offer an architecture review that identifies shallow modules, traces their dependencies and proposes deeper interfaces that would prevent recurrence.
 
 ## When there's no root cause
 

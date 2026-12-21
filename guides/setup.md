@@ -15,8 +15,8 @@ Check each item, fix what you can, and end with one short table: item, state, fi
 | **Skills visible** | The collection's skills appear in your skill list. | All of `skills` in `.claude-plugin/plugin.json` are there. |
 | **Instructions file read** | The harness loads AGENTS.md (see step 5 for the harnesses that need help). | AGENTS.md, or a file importing it, is in your context. |
 | **Question tool** | You have a tool to ask the user structured questions. | Present, or the user accepts plain-text interviews. |
-| **Subagents with a chosen model** | You can start a subagent and set its model. | Both, or note that **work-autonomously** and **improve-code-design** will run inline. |
-| **Unattended runs** | A permission mode that runs routine commands without prompts while blocking risky ones (Claude Code auto mode, Codex auto-review, Cursor Auto-review, Copilot `/allow-all`). | Available, for **work-autonomously**. |
+| **Subagents with a chosen model** | You can start a subagent and set its model. | Both, or note that unattended execution and design reviews will run inline. |
+| **Unattended runs** | A permission mode that runs routine commands without prompts while blocking risky ones (Claude Code auto mode, Codex auto-review, Cursor Auto-review, Copilot `/allow-all`). | Available for explicitly requested unattended runs. |
 | **Pages** | Whether the harness can publish a page (Claude Code with the artifacts tools) or only open a local HTML file. | Either; note which. |
 | **Tracker access** | The CLI or MCP server for the project's tracker (`gh`, `az boards`, a Jira or Linear MCP) is installed and logged in. | A read command succeeds. |
 
@@ -26,7 +26,7 @@ Read the instructions files (AGENTS.md, CLAUDE.md, GEMINI.md), process docs (CON
 
 ## 3. Interview
 
-In the style of **grill-me**: recommended answer first, skip what step 2 settled, treat arguments the user passed as answers given.
+Interview through the open decisions in rounds: ask prerequisite-ready questions together, give your recommended answer first, skip what step 2 settled and treat arguments the user passed as answers given. Look up technical facts yourself rather than asking the user.
 
 1. **Tracker**: GitHub Issues, Azure DevOps, Jira, Linear, markdown files, or none.
 2. **What describes a piece of work**: PRD, spec, feature description, epic, user stories, or nothing formal; whether it's broken into items.
@@ -60,4 +60,4 @@ Copilot, Codex, Cursor and Pi read AGENTS.md directly.
 
 ## 7. Orient
 
-A few lines: what the harness check found, which skills now follow the section, and that **brainstorming** or **grill-me** is a good place to start. For needs the collection doesn't cover (a security audit, say), **recommended-skills** lists packages Syv.ai recommends.
+A few lines: what the harness check found, which installed skills now follow the section, and that exploring an idea or stress-testing a plan through its open decisions is a good place to start. For needs the collection does not cover (a security audit, say), consult [the recommended packages registry](registry.md).

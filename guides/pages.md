@@ -1,6 +1,6 @@
 # Pages the skills make
 
-Skills in this collection fetch this file before making an HTML page for a person: an architecture review, a design or test report, a plan to review, a brainstorming map, a prototype. It sets the look and behaviour; in Claude Code, the `artifact-design` skill still sets the publishing mechanics (what the page may load, what the publisher adds). Where the two disagree on look, this file wins.
+Skills in this collection fetch this file before making an HTML page for a person: an architecture review, a design or test report, a plan to review, a brainstorming map, a prototype. It sets the look and behaviour. For publication, use the harness’s native artifact tools when available and authorised, following their constraints on scripts and assets. Otherwise deliver a self-contained HTML file from the OS temp directory, open it and give its full resolved path.
 
 A page is for seeing, not reading. If a sentence describes something a picture could show, draw it instead.
 

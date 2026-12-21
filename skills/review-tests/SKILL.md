@@ -1,6 +1,6 @@
 ---
 name: review-tests
-description: Critically reviews what a test suite says about the design — tests that pin implementation, near-duplicates, tests that freeze an over-specialised design, and tests that keep dead code alive — and names a remedy for each. Use after an agent has added or changed tests, to audit a suite, when asked whether tests are any good, or when tests break on every refactor. Not for writing tests (tdd) or production design with no test angle (improve-code-design).
+description: Critically reviews what a test suite says about the design — tests that pin implementation, near-duplicates, tests that freeze an over-specialised design, and tests that keep dead code alive — and names a remedy for each. Use after an agent has added or changed tests, to audit a suite, when asked whether tests are any good, or when tests break on every refactor. Not for writing tests or reviewing production design with no test angle.
 ---
 
 # Review Tests
@@ -60,7 +60,7 @@ Give each finding a remedy kind:
 
 Test fixes and removals are mechanical enough to hand straight to an executor; design fixes need a design conversation first. Name the remedy (Extract Function, Parameterize Function, Strategy, Dependency Injection, Inline, delete). "Refactor this" is not a remedy.
 
-Weak assertions in general (tautologies, change detectors) belong to the **tdd** skill's test guidance; mention them in one line only when they sit inside a finding.
+Assess assertions against required observable behaviour, not the current implementation: tautologies and tests that merely detect code changes give weak protection. Mention these in one line only when they sit inside a finding, rather than expanding into a general test-writing review.
 
 ## 4. Gate
 
@@ -77,14 +77,20 @@ Give the auditor read-only tools where the harness lets you. Each candidate goes
 Read REPORT.md before writing. Each kept finding gets an ID (T1, T2…) that both outputs share.
 
 - **No findings:** say so in the conversation, with the coverage. Write nothing.
-- **One or more:** write the Markdown findings file where the project's instructions file (AGENTS.md or CLAUDE.md) says plans or reviews go, otherwise in the OS temp directory, and give the full absolute path. Test fixes and removals are written as tasks **executing-plans** can run; design fixes as leads **improve-code-design** can take as its scope.
-- **Two or more Strong:** offer an HTML page of the findings for reading; running autonomously, skip it and say it's available. For the page, fetch and follow [the collection's page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md); then, in Claude Code, load the `artifact-design` skill and publish it; elsewhere, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path.
+- **One or more:** write the Markdown findings file where the project's instructions file (AGENTS.md or CLAUDE.md) says plans or reviews go, otherwise in the OS temp directory, and give the full absolute path. Write test fixes and removals as executable tasks, and design fixes as leads that identify the affected paths and decisions to resolve before implementation.
+- **Two or more Strong:** offer an HTML page of the findings for reading; running autonomously, skip it and say it's available. For the page, fetch and follow [the collection's page guide](https://raw.githubusercontent.com/syv-ai/agentic-coding-playbook/main/guides/pages.md); then use the harness’s native artifact publishing tools when available and authorised; otherwise, write one self-contained HTML file to the OS temp directory, open it, and give its full resolved path.
 
 Make no edits to tests or production code during the review.
 
 ## 6. Walk through it
 
-Ask which findings to act on, and walk each one: what varies and what doesn't, which callers move, what the tests look like afterwards, what must not break. The **grill-me** skill, a relentless interview through the decision tree, is a good companion. Then hand off: test fixes and removals to **executing-plans** with the findings file, design leads to **improve-code-design** on the listed paths, or fix a small one in place with the **tdd** skill's red-green loop.
+Ask which findings to act on, and walk each one: what varies and what doesn't,
+which callers move, what the tests look like afterwards, what must not break.
+Once the user authorises follow-up work, execute the agreed plan using the
+findings file as the implementation brief, in this session or a fresh one.
+Resolve design leads before their dependent test fixes, and verify each change
+with the project's relevant checks. A small fix can be implemented directly;
+no particular planning or execution skill is required.
 
 ---
 
