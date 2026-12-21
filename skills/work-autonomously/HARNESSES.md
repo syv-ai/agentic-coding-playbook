@@ -23,7 +23,10 @@ Confirm with the user that the harness can run the task's routine commands witho
 
 Use one mechanism that can actually start another turn if the agent tries to finish early. A timer that only writes to a log can't do that. If the harness offers no such mechanism, say so rather than promising unattended continuation.
 
-In Pi, if an installed extension exposes `set_work_interval`, call it with the requested duration in minutes (for example, `{"minutes": 90}` for an hour and a half). Check the returned deadline. Don't ask the user to run a second command or add a watchdog alongside it. Pass `{"minutes": 0}` to end continuation early on verified completion, a user stop or a blocker from §4 of SKILL.md. The tool is optional, not built into Pi. It keeps a live session going, not a crashed process, and doesn't interrupt an operation at the deadline.
+## Pi
+
+- **Timed work:** the [optional Pi extension](https://github.com/syv-ai/agentic-coding-playbook/tree/main/integrations/pi/work-autonomously) provides `set_work_interval`. After kick-off, call it with minutes from the user's go-ahead to the agreed deadline (`{"minutes": 90}` for an hour and a half). Check the returned deadline. Don't ask for a second command, start Goal or add a watchdog. Pass `{"minutes": 0}` on verified completion, a user stop or a blocker from §4 of SKILL.md. A new user prompt cancels continuation. If asked to resume, keep the original deadline. The tool neither restarts Pi nor interrupts an operation at expiry.
+- **Delegation:** if `@gotgenes/pi-subagents` is installed, pass the agreed `provider/modelId` to `subagent` and use `inherit_context: false`. Check for a locked model. Use `run_in_background: true` for independent tasks, then wait for results with `get_subagent_result`. Agents share the working directory: assign distinct scratch paths, serialise overlapping edits and check cleanup.
 
 ## Subagent model
 
