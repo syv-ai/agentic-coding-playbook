@@ -1,145 +1,177 @@
-// Usage: node smoke-test.mjs /path/to/installed/pi-goal (or its dist/index.js)
+// Run with PI_INSTALL_ROOT=$(npm root -g)/@earendil-works/pi-coding-agent node smoke-test.mjs
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
-import { createServer } from "node:http";
+import { mkdtempSync, rmSync } from "node:fs";
+import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
-
-assert(process.argv[2], "Pass the path to @narumitw/pi-goal@0.58.3");
-const adapter = fileURLToPath(new URL(".", import.meta.url));
-const skill = fileURLToPath(new URL("../../../skills/work-autonomously", import.meta.url));
-const goal = resolve(process.argv[2]);
-const temp = await mkdtemp(join(tmpdir(), "pi-work-autonomously-"));
-const agent = join(temp, "agent");
-await mkdir(agent);
-const log = (enforcement) => `# Design decisions\n\nPlan/spec: plan.md\n\n## Done gate\n\n- **Check command:** \`make check\`\n- **Reviews:** fresh review of final commit\n- **Enforcement:** ${enforcement}\n\n## D1. Unrelated decision\n`;
-const kickoff = "May I use Goal for the gate?";
-const handoff = "work_autonomously_start_goal";
-const call = (name, args) => ({ tool_calls: [{ index: 0, id: `call_${name}`, type: "function", function: { name, arguments: JSON.stringify(args) } }] });
-let reply;
-let providerError;
-const server = createServer(async (req, res) => {
-  try {
-    let body = "";
-    for await (const chunk of req) body += chunk;
-    const delta = reply(JSON.parse(body).messages);
-    res.writeHead(200, { "Content-Type": "text/event-stream" });
-    const chunk = { id: "chatcmpl-fixture", object: "chat.completion.chunk", model: "smoke", created: 0 };
-    res.write(`data: ${JSON.stringify({ ...chunk, choices: [{ index: 0, delta: { role: "assistant", ...delta }, finish_reason: null }] })}\n\n`);
-    res.write(`data: ${JSON.stringify({ ...chunk, choices: [{ index: 0, delta: {}, finish_reason: delta.tool_calls ? "tool_calls" : "stop" }] })}\n\n`);
-    res.end("data: [DONE]\n\n");
-  } catch (error) {
-    providerError = error;
-    res.writeHead(400).end(JSON.stringify({ error: { message: String(error) } }));
-  }
+import { setTimeout as wait } from "node:timers/promises";
+const cwd = mkdtempSync(join(tmpdir(), "interval-"));
+process.env.HOME = cwd;
+const agentDir = (process.env.PI_CODING_AGENT_DIR = join(cwd, "agent"));
+process.env.PI_OFFLINE = "1";
+const root = process.env.PI_INSTALL_ROOT;
+const { createAgentSession, DefaultResourceLoader, ModelRuntime, SessionManager, SettingsManager } =
+	await import(join(root, "dist/index.js"));
+const {
+	InMemoryModelsStore,
+	InMemoryCredentialStore,
+	fauxProvider,
+	fauxAssistantMessage: say,
+	fauxToolCall,
+} = await import(join(root, "node_modules/@earendil-works/pi-ai/dist/index.js"));
+const ext = fileURLToPath(new URL(".", import.meta.url));
+const settingsManager = SettingsManager.inMemory({
+	compaction: { enabled: false },
+	retry: { enabled: false },
+	cacheWarming: "off",
 });
-await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
-
-async function session({ loadGoal = true, enabled = true } = {}, run) {
-  providerError = undefined;
-  await writeFile(join(agent, "pi-goal.json"), JSON.stringify({
-    rpc: { enabled }, completionSummary: { enabled: false },
-  }));
-  const child = spawn("pi", ["--agent-dir", agent, "--offline", "--no-mcp", "--no-approve", "--no-session",
-    "--mode", "rpc", "--provider", "fixture", "--model", "smoke", "--skill", skill,
-    "-e", adapter, ...(loadGoal ? ["-e", goal] : [])], { cwd: temp });
-  let stderr = "";
-  child.stderr.setEncoding("utf8").on("data", (text) => { stderr += text; });
-  const closed = new Promise((ok) => child.once("close", ok));
-  const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
-  const timer = setTimeout(() => child.kill("SIGKILL"), 15_000);
-  async function prompt(message) {
-    child.stdin.write(`${JSON.stringify({ type: "prompt", message })}\n`);
-    const records = [];
-    for (;;) {
-      const line = await lines.next();
-      if (providerError) throw providerError;
-      assert(!line.done, stderr || `Pi stopped before agent_settled: ${records.slice(-12).map((e) => e.type).join(", ")}; ${output(records).slice(-1000)}`);
-      const event = JSON.parse(line.value);
-      if (event.type === "response") assert(event.success, JSON.stringify(event));
-      if (event.type === "agent_settled") return records;
-      records.push(event);
-    }
-  }
-  try {
-    await run(prompt);
-    assert.equal(stderr, "");
-  } finally {
-    clearTimeout(timer);
-    child.kill("SIGKILL");
-    await closed;
-  }
+const faux = fauxProvider({
+	provider: "offline-faux",
+	models: [{ id: "scripted", contextWindow: 32000, maxTokens: 512 }],
+});
+const modelRuntime = await ModelRuntime.create({
+	credentials: new InMemoryCredentialStore(),
+	modelsPath: null,
+	modelsStore: new InMemoryModelsStore(),
+	allowModelNetwork: false,
+	refreshOnCreate: false,
+});
+modelRuntime.registerNativeProvider(faux.provider);
+const sm = SessionManager.create(cwd, cwd),
+	errors = [],
+	statuses = [];
+let onWork;
+let calls = 0,
+	compact = true,
+	delay = 0;
+const resourceLoader = new DefaultResourceLoader({
+	cwd,
+	agentDir,
+	settingsManager,
+	additionalExtensionPaths: [ext],
+	noContextFiles: true,
+	noSkills: true,
+	additionalSkillPaths: [fileURLToPath(new URL("../../../skills/work-autonomously", import.meta.url))],
+	noPromptTemplates: true,
+	noThemes: true,
+	systemPromptOverride: () => "Offline test.",
+	extensionFactories: [
+		(pi) => {
+			pi.registerTool({
+				name: "fixture",
+				label: "fixture",
+				description: "test",
+				parameters: { type: "object", properties: {} },
+				async execute(id, args, signal) {
+					calls++;
+					onWork?.();
+					await wait(delay, undefined, { signal });
+					return { content: [{ type: "text", text: "did work" }], details: {} };
+				},
+			});
+			pi.on("turn_end", (e) => {
+				if (compact && statuses.length && !e.toolResults.length) {
+					compact = false;
+					return {
+						entries: [...e.entries, { type: "compaction", summary: "Work remains", firstKeptEntryId: null }],
+					};
+				}
+			});
+		},
+	],
+});
+await resourceLoader.reload();
+assert.deepEqual(resourceLoader.getExtensions().errors, []);
+const { session } = await createAgentSession({
+	cwd,
+	agentDir,
+	model: faux.getModel(),
+	modelRuntime,
+	resourceLoader,
+	sessionManager: sm,
+	settingsManager,
+	tools: ["set_work_interval", "fixture"],
+});
+await session.bindExtensions({
+	mode: "rpc",
+	onError: (err) => errors.push(err),
+	uiContext: { setStatus: (_, s) => statuses.push(s) },
+});
+const interval = (minutes) => say([fauxToolCall("set_work_interval", { minutes })]);
+const work = () => say([fauxToolCall("fixture", {})]);
+const prompts = [];
+async function ask(text, ...steps) {
+	faux.setResponses(
+		steps.map((step) => (c) => {
+			prompts.push(c);
+			return step;
+		}),
+	);
+	await session.prompt(text, { source: "rpc" });
+	await session.waitForIdle();
+	assert.equal(faux.getPendingResponseCount(), 0);
+	assert.deepEqual(errors, []);
+	assert.equal(session.getLastAssistantText(), steps.at(-1).content[0].text);
 }
-
-const output = (events) => JSON.stringify(events.filter((e) => e.type === "tool_execution_end"));
 try {
-  await writeFile(join(agent, "models.json"), JSON.stringify({ providers: { fixture: {
-    baseUrl: `http://127.0.0.1:${server.address().port}/v1`, api: "openai-completions", apiKey: "fixture",
-    models: [{ id: "smoke" }],
-  } } }));
-  const invoke = "/skill:work-autonomously plan.md";
-  const handoffCall = call(handoff, { decisionsPath: "design-decisions.md" });
-  await writeFile(join(temp, "design-decisions.md"), log("goal command"));
-
-  await session({}, async (prompt) => {
-    reply = (messages) => {
-      assert.match(JSON.stringify(messages), /Kick-off: the only planned conversation/);
-      return { content: kickoff };
-    };
-    assert.match(JSON.stringify(await prompt(invoke)), /May I use Goal/);
-    let turn = 0;
-    reply = (messages) => {
-      if (turn++ === 0) return handoffCall;
-      if (turn === 3) return { content: "Finished." };
-      assert.equal(turn, 2, "Unexpected additional Goal turns");
-      const transcript = messages.flatMap(({ content }) => typeof content === "string" ? [content] : (content ?? []).map((part) => part.text ?? "")).join("\n");
-      assert.match(JSON.stringify(messages.filter((m) => m.role === "tool")), /Goal acknowledged activation/);
-      assert.match(transcript, /make check/);
-      assert.match(transcript, /fresh review of final commit/);
-      assert.match(transcript, /agreed scope in plan\.md/);
-      assert.doesNotMatch(transcript, /Unrelated decision/);
-      const goalId = transcript.match(/<goal_id>\s*([^<\s]+)/)?.[1];
-      assert(goalId, "Expected the Goal contract without a second command");
-      return call("goal_complete", { goal_id: goalId, summary: "Fixture: checks and review passed." });
-    };
-    const events = await prompt("Yes, use Goal.");
-    assert.match(output(events), /Goal complete: Fixture/);
-    assert(turn === 2 || turn === 3);
-    reply = (messages) => messages.at(-1)?.role === "tool" ? { content: "Not started." } : handoffCall;
-    assert.match(output(await prompt("Try the handoff again.")), /No unused explicit/);
-  });
-
-  await session({}, async (prompt) => {
-    let turn = 0;
-    reply = () => {
-      turn++;
-      if (turn === 1) return handoffCall;
-      if (turn === 2) return call("work_autonomously_pause_goal", { reason: "Fixture: gate blocked." });
-      assert.fail("A paused Goal must not start another model turn");
-    };
-    const events = await prompt(invoke);
-    assert.match(output(events), /Goal paused without marking the gate complete/);
-    assert.doesNotMatch(output(events), /Goal complete:/);
-    assert.equal(turn, 2);
-  });
-
-  reply = (messages) => messages.at(-1)?.role === "tool" ? { content: "Not started." } : handoffCall;
-  await session({ enabled: false }, async (prompt) => {
-    assert.match(output(await prompt(invoke)), /managed-run RPC is disabled/i);
-  });
-  await session({ loadGoal: false }, async (prompt) => {
-    assert.match(output(await prompt(invoke)), /did not acknowledge activation/);
-  });
-  await writeFile(join(temp, "design-decisions.md"), log("instructions only"));
-  await session({}, async (prompt) => {
-    assert.match(output(await prompt("Start a goal.")), /No unused explicit/);
-    assert.match(output(await prompt(invoke)), /agreed Goal enforcement/);
-  });
-  console.log("PASS: single invocation, kickoff then Goal, exact gate, no duplicate, blocked gate pauses, Goal disabled/missing, and instructions-only gate");
+	await ask("/skill:work-autonomously plan.md — work for two hours after kickoff", say("Confirm the scope."));
+	assert.match(JSON.stringify(prompts.shift().messages), /Kick-off: the only planned conversation/);
+	assert.equal(statuses.length, 0);
+	await ask(
+		"Agreed. Work autonomously for 2 hours",
+		interval(120),
+		say("interim"),
+		work(),
+		interval(120),
+		interval(0),
+		say("done"),
+	);
+	assert.equal(calls, 1);
+	assert.match(JSON.stringify(prompts[2].messages), /Work remains/);
+	assert.match(JSON.stringify(prompts[2].messages), /interim report/);
+	const messages = sm
+		.getBranch()
+		.filter((e) => e.type === "message")
+		.map((e) => e.message);
+	const ends = messages
+		.filter((m) => m.role === "toolResult" && m.toolName === "set_work_interval")
+		.map((m) => m.details.deadline);
+	assert.equal(ends[0], ends[1]);
+	assert.equal(ends[2], 0);
+	assert.ok(Math.abs(ends[0] - messages.findLast((m) => m.role === "user").timestamp - 7200000) < 1000);
+	assert.equal(statuses.at(-1), undefined);
+	await ask("Discuss autonomous work for an hour", say("ordinary answer"));
+	delay = 900;
+	await ask("Short assignment", interval(0.01), work(), say("expired"));
+	assert.equal(statuses.at(-1), undefined);
+	delay = 4000;
+	faux.setResponses([interval(30), work()]);
+	const started = new Promise((resolve) => {
+		onWork = resolve;
+	});
+	const pending = session.prompt("Interruptible task", { source: "rpc" });
+	await started;
+	assert.equal(calls, 3);
+	await session.abort();
+	await pending;
+	assert.equal(statuses.at(-1), undefined);
+	await ask("Ordinary message after interrupt", say("ok"));
+	delay = 150;
+	const working = new Promise((resolve) => {
+		onWork = resolve;
+	});
+	faux.setResponses([interval(30), work(), say("Stopped.")]);
+	const active = session.prompt("Work for 30 minutes", { source: "rpc" });
+	await working;
+	await session.prompt("Stop and discuss instead.", { source: "rpc", streamingBehavior: "steer" });
+	await active;
+	assert.equal(session.getLastAssistantText(), "Stopped.");
+	assert.equal(statuses.at(-1), undefined);
+	assert.deepEqual(errors, []);
+	console.log(
+		"PASS immediate continuation, compaction, real tool work, fixed deadline, early completion, expiry, abort and ordinary prompts",
+	);
 } finally {
-  server.close();
-  await rm(temp, { recursive: true, force: true });
+	session.dispose();
+	rmSync(cwd, { recursive: true, force: true });
 }

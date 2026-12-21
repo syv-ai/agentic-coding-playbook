@@ -1,28 +1,32 @@
-# Work autonomously in Pi
+# Timed continuation in Pi
 
-The adapter hands the agreed done gate to Goal after the skill's normal kickoff. It does not choose the gate, run the checks, or grant permissions. It works with Pi 1.10.0 and `@narumitw/pi-goal@0.58.3`; the Goal managed-run protocol is unversioned, so verify the handoff before updating that package.
+The [skill](../../../skills/work-autonomously/SKILL.md) owns kick-off, permissions and verification. This optional extension keeps the live session going when an interim answer would otherwise end it. It doesn't need Goal, a watchdog or a background service.
 
-## One-time setup
+## Install once
 
-Review the extensions before loading them. They run with the same permissions as Pi. From this checkout:
+Review the extension before installing it: it runs with Pi's permissions. From a stable checkout with Pi 1.10.0:
 
 ```sh
-pi install "$PWD"
-pi install npm:@gotgenes/pi-subagents@27.0.0  # optional, for delegation
-pi install npm:@narumitw/pi-goal@0.58.3     # required for the adapter
-pi install "$PWD/integrations/pi/work-autonomously"
+pi install "$PWD"                                      # if not already loading these skills
+pi install "$PWD/integrations/pi/work-autonomously"     # if not already providing set_work_interval
 ```
 
-The first command loads the playbook's skills. Omit it if you already load them from this checkout. Don't load two copies of the skill. If the skills come from a stable checkout, use that checkout for both local installs.
+Don't load a second copy of the skill or tool. Restart or `/reload`. Subagents are optional and separate.
 
-Enable **Managed run RPC** in Goal's settings once: `/goal` → **Settings…**. Alternatively, merge `{ "rpc": { "enabled": true } }` into `pi-goal.json` in your Pi agent directory and `/reload`. The event bus is shared with every loaded extension; only enable managed RPC in a trusted extension setup. Consider configuring Goal's automatic response limit before unattended use. A Goal token budget is not a hard spending cap and does not cap delegation costs.
+## Delegate
 
-## Per run
+For example: `/skill:work-autonomously docs/plan.md — work for 90 minutes after we agree the scope`. Answer the kick-off questions. The agent calls `set_work_interval` itself. Confirm that the reported deadline and footer match the agreement. If not, interrupt and clarify. Don't run a competing goal loop. An untimed request needs no interval.
 
-From the project in Pi, run `/skill:work-autonomously docs/plan.md`. Answer the skill's kickoff questions once. If you choose Goal as part of the done gate, the agent starts it from the `Plan/spec:` and `## Done gate` it recorded in the project's `design-decisions.md`. There is no separate per-run `/goal` command. Use Goal's status and pause controls as needed. If you choose instructions only, a stop hook, or CI without Goal, the handoff is not used.
+The tool counts from the latest user message, not the moment of the tool call. Repeating the call during that interval doesn't extend it. Before Pi settles, `agent_before_settle` requests another turn while time remains. Compaction retains the deadline. The agent can end continuation with zero for verified completion or a genuine blocker. A new human prompt, abort, terminal error, branch navigation or session shutdown clears it. It doesn't survive a restart.
 
-The skill still owns scope, landing authorization, cleanup, and verification. On a stop condition it can pause its managed Goal without claiming completion. Goal is a continuation mechanism, not a permission barrier or proof that the checks ran. Don't use it as the only enforcement for a consequential unattended run.
+Activation and completion are model decisions, not permission or verification checks. The deadline stops automatic continuation, not a running tool or an ordinary chain of model calls. Allow time for handoff. Provider charges still apply. This is not a spending limit.
 
 ## Smoke test
 
-Run `node integrations/pi/work-autonomously/smoke-test.mjs /path/to/installed/pi-goal` from the checkout. The script runs Pi and the installed Goal package against a local scripted model in an isolated agent directory. No model credentials or paid requests are needed.
+With npm-installed Pi, run from the checkout root:
+
+```sh
+PI_INSTALL_ROOT="$(npm root -g)/@earendil-works/pi-coding-agent" node integrations/pi/work-autonomously/smoke-test.mjs
+```
+
+The test uses Pi's offline scripted provider and a disposable workspace. It exercises the skill invocation and extension lifecycle, not whether a live model will choose the right tool.
