@@ -41,18 +41,18 @@ Don't interview the user about the feature itself; that is what **grill-me** and
 
 ## 3. Describe
 
-Follow [DESCRIBE.md](DESCRIBE.md). Draft in the project's format, show it to the user, then publish it to the agreed place. When both jobs run, publish the description first so the items can link to it as their parent.
+Follow [DESCRIBE.md](DESCRIBE.md). Write in the project's format and follow the tracker-writing rules below. When both jobs run, publish the description first so the items can link to it as their parent.
 
 ## 4. Break down
 
-Follow [BREAKDOWN.md](BREAKDOWN.md) for slicing, sizing, the review with the user and publishing order. Publish nothing until the user approves the breakdown.
+Follow [BREAKDOWN.md](BREAKDOWN.md) for slicing, sizing, checking the breakdown and publishing order.
 
 ## Rules for writing to a tracker
 
-- Show what you will create before creating it. Creating items is visible to the whole team.
+- A request to create or publish tracking artefacts authorises those writes without another approval. A draft or review request authorises no tracker writes. Ask only when the target, scope, intended behaviour or a consequential action is not settled by the request or project conventions.
 - Use the tracker's own tool (`gh issue create`, `az boards work-item create`, a Jira or Linear CLI or MCP server). If none is available, produce the text for the user to paste and say so.
 - Use the tracker's native fields, item types and links (parent, blocked-by, related) rather than imitating them in the body.
-- Don't close, edit or re-parent existing items without asking.
+- Close, edit or re-parent existing items only when authorised by the request; otherwise leave them unchanged.
 - When done, list what was created with identifiers or links.
 
 ## Scale to the task

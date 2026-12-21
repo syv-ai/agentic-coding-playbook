@@ -17,7 +17,7 @@ Skip it, and say so in one line, for throwaway prototypes, configuration, genera
 
 ## Plan (scaled to the task)
 
-For anything larger than a one-sentence change, agree on these with the user before writing code:
+Determine these from the request, requirements and existing code before writing code. Resolve routine technical choices yourself; ask only when intended behaviour, scope or a consequential trade-off remains unclear:
 
 - The interface change: what callers will see and use.
 - The behaviours worth testing, in priority order. You cannot test everything; favour critical paths and logic that is easy to get wrong.

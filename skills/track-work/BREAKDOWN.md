@@ -27,7 +27,7 @@ A wide refactor is the exception to vertical slicing. It is one mechanical chang
 
 If even the batches can't stay green on their own, keep the sequence but have them share an integration branch, with a final integrate-and-verify item blocked by all of them. Only that last item has to pass.
 
-## Propose, then iterate
+## Check the breakdown
 
 Present the breakdown as a numbered list. For each slice show:
 
@@ -36,7 +36,7 @@ Present the breakdown as a numbered list. For each slice show:
 - **Blocked by** — other slices that must land first
 - **Covers** — which user stories or requirements it addresses, if the source has them
 
-Ask whether the granularity is right, whether each slice depends only on slices that genuinely gate it, whether any slices should be merged or split, and whether AFK and HITL are marked correctly. Iterate until the user approves.
+Check the granularity, remove dependencies that do not genuinely gate a slice, merge or split slices as needed, and verify AFK and HITL classifications. Follow the tracker-writing rules in SKILL.md rather than requiring a separate breakdown approval.
 
 Unneeded dependencies serialise work that could run in parallel. Whoever picks up items works the frontier: any item whose blockers are all done. For a purely linear chain that means top to bottom.
 
