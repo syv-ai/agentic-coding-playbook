@@ -19,6 +19,12 @@ Confirm with the user that the harness can run the task's routine commands witho
 
 `/goal` in Claude Code and Codex; in Copilot CLI, `/goal` starts autopilot with an objective. Use the plan's end-to-end verification as the goal.
 
+## Timed continuation
+
+Use one mechanism that can actually start another turn if the agent tries to finish early. A timer that only writes to a log can't do that. If the harness offers no such mechanism, say so rather than promising unattended continuation.
+
+In Pi, if an installed extension exposes `set_work_interval`, call it with the requested duration in minutes (for example, `{"minutes": 90}` for an hour and a half). Check the returned deadline. Don't ask the user to run a second command or add a watchdog alongside it. Pass `{"minutes": 0}` to end continuation early on verified completion, a user stop or a blocker from §4 of SKILL.md. The tool is optional, not built into Pi. It keeps a live session going, not a crashed process, and doesn't interrupt an operation at the deadline.
+
 ## Subagent model
 
 Set it per subagent rather than relying on a default: the `model` parameter on each Agent call in Claude Code (built-in agents such as Explore otherwise inherit the session's model), `agents.default_subagent_model` or a custom agent's `model` in Codex, a custom agent's `model` frontmatter or `/subagents` in Copilot CLI. Claude Code can also cap spawning with `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` and `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`.
