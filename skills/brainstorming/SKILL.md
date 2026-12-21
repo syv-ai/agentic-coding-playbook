@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: Thinks an idea through with the user before anything is built — new angles and radical alternatives, their thoughts organised and drawn, every open decision settled — and ends in an agreed design. Use when a feature or behaviour change is underspecified, when several approaches are plausible, when the user wants to explore an idea or think a design through, or wants their thinking organised or mapped. For an existing plan that only needs stress-testing, focus on interviewing through its open decisions rather than widening the idea.
+description: Thinks an idea through with the user before anything is built — new angles and radical alternatives, their thoughts organised and drawn, every open decision settled — and ends in an agreed design. Use when a feature or behaviour change is underspecified, when several approaches are plausible, when the user wants to explore an idea or think a design through, or wants their thinking organised or mapped. Do not use this skill when the user only wants to stress-test an existing plan through questions, without exploring alternatives or developing a design.
 ---
 
 # Brainstorming
