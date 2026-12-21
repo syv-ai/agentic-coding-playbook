@@ -17,20 +17,11 @@ Confirm with the user that the harness can run the task's routine commands witho
 
 ## Goal
 
-`/goal` in Claude Code and Codex; in Copilot CLI, `/goal` starts autopilot with an objective. Use the whole agreed done gate as the goal, including the final checks and reviews. For Pi, use the handoff below rather than asking the user to type a second command.
+`/goal` in Claude Code and Codex; in Copilot CLI, `/goal` starts autopilot with an objective. Use the plan's end-to-end verification as the goal.
 
 ## Subagent model
 
 Set it per subagent rather than relying on a default: the `model` parameter on each Agent call in Claude Code (built-in agents such as Explore otherwise inherit the session's model), `agents.default_subagent_model` or a custom agent's `model` in Codex, a custom agent's `model` frontmatter or `/subagents` in Copilot CLI. Claude Code can also cap spawning with `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` and `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`.
-
-## Pi
-
-The skill and subagents work without Goal. For same-session Goal continuation, install the optional [Pi adapter](../../integrations/pi/work-autonomously/README.md) once. Run `/skill:work-autonomously <plan>` from the project; there's no second command for each run.
-
-- **Delegation:** when it clearly pays, `@gotgenes/pi-subagents` provides `subagent` and `get_subagent_result`. Set `model` to the exact `provider/modelId` for the policy chosen at kickoff (don't let built-in Explore pick it implicitly). Pass `inherit_context: false`; use `run_in_background: true` for independent tasks. Await notifications or wait for the results instead of polling. The core shares the working directory: serialize overlapping edits and collect every required review.
-- **After kickoff:** only if the user chose Goal, write `design-decisions.md` with the `Plan/spec:` line, `## Done gate`, `Check command`, `Reviews` and `goal command` in `Enforcement`. Then call `work_autonomously_start_goal` directly and alone with the decisions path. Pass `tokenBudget` only if agreed at kickoff. The adapter sends the recorded gate to Goal; don't run `/goal` via a shell or ask the user to repeat the objective.
-- **If Goal isn't available:** mention that in the kickoff batch and agree on another enforcement method. If the handoff errors, don't claim Goal started or silently downgrade; use a fallback only if the user already agreed to it. An unacknowledged start has unknown status: check it before continuing under a fallback.
-- **Permissions:** Goal does not grant permissions or enforce the stop-for list. Keep the project's normal controls and stop for unauthorised actions. If the gate is blocked, record `## Gate blocked` and write the handoff report before calling `work_autonomously_pause_goal` directly and alone. Pass the blocker and the report path as the reason: pausing an adapter-started Goal ends the turn. Never call `goal_complete` on a blocked gate.
 
 ## Cloud or awake
 
