@@ -87,7 +87,7 @@ Show the evidence rather than claiming the fix:
 - Compare old and new behaviour on a few nearby inputs. Passing tests don't prove a fix is correct.
 - If the user did the repro, they confirm the fix.
 
-Then remove the instrumentation (search for the tag; for a repro the user ran, only after they confirm the fix), delete throwaway harnesses, record the confirmed cause where the project records such things (commit, PR, work item), and delete the debug log. Ask what would have prevented the bug; if the answer is structural (no good seam, hidden coupling), suggest the **improve-codebase-architecture** skill, which looks for shallow modules to deepen.
+Then remove the instrumentation (search for the tag; for a repro the user ran, only after they confirm the fix), delete throwaway harnesses, record the confirmed cause where the project records such things (commit, PR, work item), and delete the debug log. Assess what would have prevented the bug; if the answer is structural (no good seam, hidden coupling), suggest the **improve-codebase-architecture** skill, which looks for shallow modules to deepen.
 
 ## When there's no root cause
 
